@@ -12,6 +12,14 @@
         <p class="inline-flex rounded-md px-2.5 py-1 eyebrow font-mono text-[12px] uppercase tracking-wider bg-(--tone-weak)">Changelog</p>
         <h1 class="text-4xl md:text-[42px] font-medium tracking-tight leading-[1.2] text-balance text-textStrong">What we shipped, month by month</h1>
         <p class="max-w-[65ch] text-[17.5px] leading-[1.65] text-textWeak text-pretty">New features, fixes and speedups in monoscope, written for the people who use it. Every entry links to the details.</p>
+        {% assign now = "now" | date: "%s" | plus: 0 %}{% assign live = nil %}
+        {% assign sessions = file_list | where_glob: 'file_path', "./events/changelog-live-*/index.md" | sort: "frontmatter.date" %}
+        {% for e in sessions %}{% assign t = e.frontmatter.end | date: "%s" | plus: 0 %}{% if t > now %}{% assign live = e %}{% break %}{% endif %}{% endfor %}
+        <a href="{% if live %}{{live.permalink}}{% else %}/events/changelog-live/{% endif %}" class="card inline-flex items-center gap-3 rounded-full border border-strokeWeak py-2 ps-2 pe-4 text-[15px] text-textStrong hover:border-strokeStrong transition-colors">
+          <span class="rounded-full bg-fillBrand-strong px-2.5 py-0.5 font-mono text-[12px] uppercase tracking-wider text-textInverse-strong">Live</span>
+          <span>See it demoed at Changelog Live{% if live %}, <span data-local-time="{{live.frontmatter.start}}">{{live.frontmatter.date | date: "%a %-d %b"}}</span>{% endif %}</span>
+          <span aria-hidden="true" class="text-textBrand">→</span>
+        </a>
       </div>
     </div>
   </section>

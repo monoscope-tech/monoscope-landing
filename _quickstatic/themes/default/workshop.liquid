@@ -33,12 +33,17 @@
           <ul class="space-y-2 text-[15px] leading-relaxed text-textWeak">{% for o in fm.outcomes %}<li class="flex gap-2.5"><svg class="mt-[5px] size-4 shrink-0 text-textBrand" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>{{o}}</li>{% endfor %}</ul>
         </section>
       </div>
-      <div data-ws-body class="prose prose-lg dark:prose-invert max-w-[70ch] prose-p:text-textWeak prose-li:text-textWeak prose-strong:text-textStrong prose-headings:text-textStrong prose-headings:font-semibold prose-h2:text-2xl prose-h2:scroll-mt-24 prose-a:text-textBrand prose-a:underline-offset-4 prose-pre:text-[14px] prose-code:before:content-none prose-code:after:content-none">
+      <div data-ws-body data-code-root class="prose prose-lg dark:prose-invert max-w-[70ch] prose-p:text-textWeak prose-p:leading-relaxed prose-li:text-textWeak prose-strong:text-textStrong prose-headings:text-textStrong prose-headings:font-semibold prose-h2:text-2xl prose-h2:scroll-mt-24 prose-a:text-textBrand prose-a:underline-offset-4 prose-pre:p-0 prose-pre:rounded-xl prose-pre:bg-transparent prose-pre:code:bg-transparent prose-code:text-[0.9em] prose-code:bg-fillWeak prose-code:text-textStrong prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none">
         {{ this.content }}
       </div>
     </article>
   </div>
 </main>
+<link rel="stylesheet" href="/assets/deps/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="/assets/deps/highlightjs/atom-one-dark.min.css">
+<script defer src="/assets/deps/highlightjs/highlight.min.js"></script>
+<script defer src="/assets/deps/highlightjs/javascript.min.js"></script>
+<script defer src="/assets/js/code-blocks.js"></script>
 <script>
   // Step list from numbered h2s, with per-step "done" state kept in this browser.
   (() => {
