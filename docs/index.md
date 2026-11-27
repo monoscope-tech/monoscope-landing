@@ -89,6 +89,18 @@ monoscope auth login
     </ul>
   </nav>
 
+  <nav class="mt-10 not-prose" aria-label="Workshops">
+    <p class="font-semibold">Learn by doing</p>
+    <p class="mt-1 text-textWeak">Hands-on <a class="underline" href="/workshops/">workshops</a> take 15 to 30 minutes each, in your own project.</p>
+    <ul class="mt-3 space-y-2">
+      <li><a class="underline" href="/workshops/first-trace-nodejs/">Send your first trace from a Node.js API</a></li>
+      <li><a class="underline" href="/workshops/kql-queries-to-dashboards/">From KQL query to dashboard and alert</a></li>
+      <li><a class="underline" href="/workshops/investigate-from-terminal/">Investigate a production error from your terminal</a></li>
+      <li><a class="underline" href="/workshops/coding-agent-mcp/">Give your coding agent production context with MCP</a></li>
+      <li><a class="underline" href="/workshops/routines-and-ai-sre/">Set up the AI SRE and your first routine</a></li>
+    </ul>
+  </nav>
+
   <figure class="mt-20 md:mt-24 max-w-3xl not-prose border-l-2 border-strokeBrand-weak pl-6">
     <blockquote class="text-textStrong font-medium tracking-tight" style="font-size:clamp(1.125rem, 1.6vw, 1.5rem); line-height:1.45;">
       <span class="text-fillBrand-strong mr-0.5" aria-hidden="true">&ldquo;</span>The best observability tool we use today at Woodcore — monoscope notifies us about any slight change or issue that happens on the system.<span class="text-fillBrand-strong ml-0.5" aria-hidden="true">&rdquo;</span>
