@@ -63,3 +63,7 @@
 /blog/categories/product-updates* /blog/categories/company/ 301
 /blog/categories/case-studies* /customers/ 301
 /categories/* /blog/ 301
+/blog/how-apitoolkit-can-help-you-gain%20-insights-into-your-api-usage/* /blog/how-apitoolkit-can-help-you-gain-insights-into-your-api-usage/ 301
+/brand /press/ 301
+/brand/ /press/ 301
+/blog/how-apitoolkit-can-help-you-gain%20-insights-into-your-api-usage /blog/how-apitoolkit-can-help-you-gain-insights-into-your-api-usage/ 301
