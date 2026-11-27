@@ -3,10 +3,8 @@ title: "Load Testing vs Stress Testing: What's the Difference and Why It Matters
 featured_image: api-load-testing-stress-testing.png
 date: 2023-08-10T09:00:09+02:00
 author: anthony 
-categories:
-  - API Testing 
 description: "Dive deep into the distinctions between Load Testing and Stress Testing, understand the importance, and explore illustrative examples to decode the critical differences. Learn why distinguishing them truly matters."
-
+category: api-testing
 ---
 
 # Load Testing vs Stress Testing: What's the Difference and Why It Matters?

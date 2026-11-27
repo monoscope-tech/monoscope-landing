@@ -4,8 +4,7 @@ featured_image: api-logs-metrics.png
 date: 2023-06-16T12:36:58+02:00
 author: collins
 description: API logs and metrics are two types of data that can help developers and operators understand the behavior and performance of an API.
-categories:
-  - API Management
+category: logs-and-metrics
 ---
 
 # How to Analyze API Logs and Metrics for Better Performance

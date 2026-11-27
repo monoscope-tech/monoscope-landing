@@ -52,6 +52,17 @@ authors:
     name: "Patrick Odey"
     picture: "https://avatars.githubusercontent.com/u/44481680?s=96&v=4"
 
+blog_categories:
+  - { slug: guides, title: Product guides, blurb: "Step-by-step setups and walkthroughs: SDKs, OpenTelemetry, redaction and the features you use every day." }
+  - { slug: observability, title: Observability, blurb: "Monitoring, tracing, SLOs and real user monitoring for APIs and the services behind them." }
+  - { slug: errors, title: Error monitoring, blurb: "Finding the root cause of errors, anomalies and downtime before customers report them." }
+  - { slug: logs-and-metrics, title: Logs & metrics, blurb: "What to log, which metrics matter and how to alert on them without drowning in noise." }
+  - { slug: api-design, title: API design, blurb: "REST, SOAP, modeling, integration and the practices that keep APIs easy to change." }
+  - { slug: api-docs, title: API documentation, blurb: "Writing, generating and maintaining API docs people trust, including OpenAPI and Swagger." }
+  - { slug: api-testing, title: API testing, blurb: "Automated, load and contract testing, and the defects they catch." }
+  - { slug: alternatives, title: Tools & alternatives, blurb: "Honest comparisons of API monitoring, observability and documentation tools." }
+  - { slug: company, title: Company & product, blurb: "Newsletters, year-in-review posts and stories from the monoscope team." }
+
 monoscope_supported_frameworks:
   - id: express_btn
     title: Expressjs SDK

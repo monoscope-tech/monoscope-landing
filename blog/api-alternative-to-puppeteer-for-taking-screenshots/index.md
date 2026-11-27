@@ -4,8 +4,7 @@ date: 2022-10-18T08:00:00+00:00
 author: dmytro
 description: "Efficient Screenshot API Alternative to Puppeteer - Customizable and Reliable Solutions for Your Screenshot Automation Needs"
 featured_image: screenshotone.png
-categories:
-  - API
+category: alternatives
 ---
 
 # API alternative to Puppeteer for taking screenshots

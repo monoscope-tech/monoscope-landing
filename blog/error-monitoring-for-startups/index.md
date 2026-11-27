@@ -3,8 +3,7 @@ title: "Error Monitoring for Startups: Why it's Essential for Early-stage Compan
 featured_images: error-monitoring-for-startups.png
 date: 2024-01-09T01:21:39+02:00
 author: jessica
-categories:
-  - Error Monitoring
+category: errors
 ---
 
 # Error Monitoring for Startups: Why it's Essential for Early-stage Companies 

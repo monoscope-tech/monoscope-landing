@@ -5,8 +5,7 @@ seo_title: Why Developers Need the Plug-and-play API Observability and Monitorin
 date: 2022-05-07T16:02:02+02:00
 author: irhose
 description: Every website experiences downtimes. Downtimes could cost thousands of dollars in losses. monoscope ensures you’re notified the moment an API breaks
-categoties:
-  - API observability
+category: alternatives
 ---
 
 # Top 8 Reasons Why Your Team Should Use A Plug & Play API Monitoring Tool — monoscope.io

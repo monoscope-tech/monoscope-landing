@@ -1,0 +1,13 @@
+{% comment %}Filterable card for blog posts, events and resources. Params: href, title, desc, eyebrow, meta, img (optional), type, cat, tone (optional), external (optional), wide (optional: image beside text on lg).{% endcomment %}
+<li data-card data-type="{{type}}" data-cat="{{cat}}" data-q="{{title | downcase | escape}} {{desc | downcase | escape}} {{eyebrow | downcase | escape}}" class="{% if wide %}md:col-span-2 lg:col-span-3{% endif %}">
+  <a href="{{href}}"{% if external %} target="_blank" rel="noopener noreferrer"{% endif %} class="card group flex h-full flex-col overflow-hidden rounded-2xl border border-strokeWeak bg-bgBase{% if wide %} lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]{% endif %}">
+    {% if img and img != "" %}<img src="{{img}}" alt="" loading="lazy" decoding="async" class="aspect-[2/1] w-full object-cover border-b border-strokeWeak{% if wide %} lg:aspect-auto lg:h-full lg:border-b-0 lg:border-e{% endif %}">
+    {% else %}<span aria-hidden="true" class="tone-{{tone}} aspect-[2/1] w-full border-b border-strokeWeak bg-(--tone-panel) flex items-end p-5{% if wide %} lg:aspect-auto lg:h-full{% endif %}"><span class="font-mono text-[12px] uppercase tracking-wider eyebrow">{{eyebrow}}</span></span>{% endif %}
+    <span class="flex flex-1 flex-col gap-3 p-5 md:p-6">
+      {% if eyebrow %}<span class="tone-{{tone}} font-mono text-[12px] uppercase tracking-wider eyebrow">{{eyebrow}}</span>{% endif %}
+      <span class="block {% if wide %}text-2xl md:text-[28px] tracking-tight{% else %}text-lg{% endif %} font-semibold leading-[1.35] text-textStrong text-pretty group-hover:text-textBrand transition-colors">{{title}}</span>
+      {% if desc %}<span class="block text-base leading-relaxed text-textWeak text-pretty {% if wide %}line-clamp-4{% else %}line-clamp-3{% endif %}">{{desc}}</span>{% endif %}
+      {% if meta %}<span class="mt-auto pt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-textWeak">{{meta}}</span>{% endif %}
+    </span>
+  </a>
+</li>

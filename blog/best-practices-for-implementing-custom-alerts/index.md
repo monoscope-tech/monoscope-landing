@@ -3,8 +3,7 @@ title: Best Practices for Implementing Custom Alerts in API Management
 featured_image: best-practices-for-implementing-custom-alerts.png
 date: 2024-02-06T10:48:25+01:00
 author: 'jessica'
-category:
-  - 'Custom Alerts'
+category: logs-and-metrics
 ---
 
 # Best Practices for Implementing Custom Alerts in API Management

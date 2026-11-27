@@ -1,313 +1,64 @@
 {% render "default/components/head", this:this, config:config %}
 {% render "default/components/nav", this:this, config:config %}
+{% assign current = this.frontmatter.category %}
+{% assign cats = config.raw.blog_categories %}
+{% assign cat = cats | where: "slug", current | first %}
+{% assign all = file_list | where_glob: 'file_path', "./blog/*/index.md" | sort: "frontmatter.date" | reverse %}
+{% assign posts = "" | split: "" %}{% assign published = "" | split: "" %}
+{% for p in all %}{% unless p.frontmatter.draft %}
+  {% assign published = published | push: p %}
+  {% if cat == nil or p.frontmatter.category == current %}{% assign posts = posts | push: p %}{% endif %}
+{% endunless %}{% endfor %}
 
-<main class="text-center">
-  <section class="max-w-8xl px-3 mx-auto text-left">
-    <div class="pt-16 pb-20 lg:pt-24 lg:pb-28">
-      <div class="relative mx-auto divide-y-2 divide-gray-200 dark:divide-gray-700">
-        <div>
-          <h1 class="text-4xl font-normal leading-tight text-textStrong sm:text-5xl lg:text-6xl">
-            The monoscope <span class="text-textDisabled">blog</span>
-          </h1>
-          <p class="pt-4 pb-5 text-2xl leading-normal text-textWeak">Sharing knowledge about building and maintaining impeccable systems.</p>
-        </div>
-        <div>
-          <div class="mt-6 md:gap-4">
-            <p class="pl-2 sm:pl-3 pb-3 text-lg text-textWeak">
-            Get articles and updates in your inbox on what we learn while building Monoscope.
-            </p>
-            <div class="15d365ef1d">
-              <script async data-uid="15d365ef1d" src="https://monoscope.kit.com/15d365ef1d/index.js"></script>
-            </div>
-          </div>
-        </div>
-        <section class="mt-6 pt-10 ">
-          {% if this.frontmatter.title != "Blog" and this.frontmatter.title != "" %}
-          <h2 class="text-2xl font-normal pb-3 text-textStrong"> ❯ &nbsp; {{ this.frontmatter.title }}</h2>
-          {% endif %}
+<main id="main">
+  {% if cat %}
+    {% render "default/components/page-panel", tone: "brand", art: "page-docs.webp", eyebrow: "Blog category", title: cat.title, lead: cat.blurb %}
+  {% else %}
+    {% render "default/components/page-panel", tone: "brand", art: "page-docs.webp", eyebrow: "Blog", title: "The monoscope blog", lead: "What we learn building and running observability: API design, debugging production, logs, traces and the tools around them." %}
+  {% endif %}
 
-          {% assign blog_posts = file_list | where_glob: 'file_path', "./blog/*/index.md" | sort: "frontmatter.date" | reverse %}
-          
-          <!-- Category menu -->
-          <div class="mb-8">
-            <!-- Mobile dropdown -->
-            <div class="md:hidden">
-              <div class="relative">
-                <button id="category-dropdown-btn" class="w-full bg-fillWeak border border-strokeWeak rounded-lg px-4 py-3 flex items-center justify-between hover:bg-fillBrand-weak transition-colors">
-                  <span id="selected-category">{% if this.frontmatter.title == 'Blog' or this.frontmatter.title == '' %}All Posts{% else %}{{ this.frontmatter.title }}{% endif %}</span>
-                  <svg class="w-5 h-5 ml-2 transition-transform" id="dropdown-arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-                <div id="category-dropdown" class="hidden absolute top-full left-0 right-0 mt-2 bg-bgRaised border border-strokeWeak rounded-lg shadow-lg z-10 overflow-hidden">
-                  <a href="/blog/" class="block px-4 py-3 hover:bg-fillBrand-weak {% if this.frontmatter.title == 'Blog' or this.frontmatter.title == '' %}bg-bgOverlay !text-textBrand{% endif %}">
-                    All Posts
-                  </a>
-                  <a href="/blog/categories/engineering" class="block px-4 py-3 hover:bg-fillBrand-weak {% if this.frontmatter.title == 'Engineering' %}bg-bgOverlay !text-textBrand{% endif %}">
-                    Engineering
-                  </a>
-                  <a href="/blog/categories/api-design" class="block px-4 py-3 hover:bg-fillBrand-weak {% if this.frontmatter.title == 'API Design' %}bg-bgOverlay !text-textBrand{% endif %}">
-                    API Design
-                  </a>
-                  <a href="/blog/categories/monitoring" class="block px-4 py-3 hover:bg-fillBrand-weak {% if this.frontmatter.title == 'Monitoring' %}bg-bgOverlay !text-textBrand{% endif %}">
-                    Monitoring
-                  </a>
-                  <a href="/blog/categories/tutorials" class="block px-4 py-3 hover:bg-fillBrand-weak {% if this.frontmatter.title == 'Tutorials' %}bg-bgOverlay !text-textBrand{% endif %}">
-                    Tutorials
-                  </a>
-                  <a href="/blog/categories/product-updates" class="block px-4 py-3 hover:bg-fillBrand-weak {% if this.frontmatter.title == 'Product Updates' %}bg-bgOverlay !text-textBrand{% endif %}">
-                    Product Updates
-                  </a>
-                  <a href="/blog/categories/case-studies" class="block px-4 py-3 hover:bg-fillBrand-weak {% if this.frontmatter.title == 'Case Studies' %}bg-bgOverlay !text-textBrand{% endif %}">
-                    Case Studies
-                  </a>
-                </div>
-              </div>
-            </div>
-            
-            <!-- Desktop inline menu -->
-            <div class="hidden md:block">
-              <div class="inline-flex justify-center bg-fillWeak border border-strokeWeak rounded-lg
-                *:px-4 *:py-3 *:inline-flex *:items-center *:gap-2">
-                <a href="/blog/" class="category-filter rounded-lg {% if this.frontmatter.title == 'Blog' or this.frontmatter.title == '' %}active border border-strokeBrand-strong bg-bgOverlay shadow !text-textBrand{% else %}hover:bg-fillBrand-weak{% endif %}">
-                  All Posts
-                </a>
-                <a href="/blog/categories/engineering" class="category-filter rounded-lg {% if this.frontmatter.title == 'Engineering' %}active border border-strokeBrand-strong bg-bgOverlay shadow !text-textBrand{% else %}hover:bg-fillBrand-weak{% endif %}">
-                  Engineering
-                </a>
-                <a href="/blog/categories/api-design" class="category-filter rounded-lg {% if this.frontmatter.title == 'API Design' %}active border border-strokeBrand-strong bg-bgOverlay shadow !text-textBrand{% else %}hover:bg-fillBrand-weak{% endif %}">
-                  API Design
-                </a>
-                <a href="/blog/categories/monitoring" class="category-filter rounded-lg {% if this.frontmatter.title == 'Monitoring' %}active border border-strokeBrand-strong bg-bgOverlay shadow !text-textBrand{% else %}hover:bg-fillBrand-weak{% endif %}">
-                  Monitoring
-                </a>
-                <a href="/blog/categories/tutorials" class="category-filter rounded-lg {% if this.frontmatter.title == 'Tutorials' %}active border border-strokeBrand-strong bg-bgOverlay shadow !text-textBrand{% else %}hover:bg-fillBrand-weak{% endif %}">
-                  Tutorials
-                </a>
-                <a href="/blog/categories/product-updates" class="category-filter rounded-lg {% if this.frontmatter.title == 'Product Updates' %}active border border-strokeBrand-strong bg-bgOverlay shadow !text-textBrand{% else %}hover:bg-fillBrand-weak{% endif %}">
-                  Product Updates
-                </a>
-                <a href="/blog/categories/case-studies" class="category-filter rounded-lg {% if this.frontmatter.title == 'Case Studies' %}active border border-strokeBrand-strong bg-bgOverlay shadow !text-textBrand{% else %}hover:bg-fillBrand-weak{% endif %}">
-                  Case Studies
-                </a>
-              </div>
-            </div>
-          </div>
-          
-          <script>
-            // Category dropdown functionality
-            document.addEventListener('DOMContentLoaded', function() {
-              const dropdownBtn = document.getElementById('category-dropdown-btn');
-              const dropdown = document.getElementById('category-dropdown');
-              const arrow = document.getElementById('dropdown-arrow');
-              
-              if (dropdownBtn && dropdown) {
-                dropdownBtn.addEventListener('click', function(e) {
-                  e.stopPropagation();
-                  dropdown.classList.toggle('hidden');
-                  arrow.classList.toggle('rotate-180');
-                });
-                
-                // Close dropdown when clicking outside
-                document.addEventListener('click', function() {
-                  dropdown.classList.add('hidden');
-                  arrow.classList.remove('rotate-180');
-                });
-                
-                // Prevent dropdown from closing when clicking inside
-                dropdown.addEventListener('click', function(e) {
-                  e.stopPropagation();
-                });
-              }
-            });
-          </script>
-          
-          <!-- First 3 posts with special layout -->
-          {% if blog_posts.size > 0 %}
-          <div class="bg-fillWeak/30 rounded-xl p-4 md:p-6 mb-12">
-            <div class="grid gap-x-6 gap-y-12 grid-cols-1 lg:grid-cols-2">
-            <!-- First post takes half the row -->
-            {% assign first_post = blog_posts[0] %}
-            <div class="blog-card overflow-hidden flex flex-col content-between justify-between rounded-lg p-4 -m-4">
-              <div>
-                <div class="blog-card-image rounded-md">
-                  <img data-src="{% if first_post.frontmatter.featured_image %}{{first_post.permalink}}{{first_post.frontmatter.featured_image}}{% endif %}" class="lazy aspect-7/3 rounded-md object-cover border border-strokeWeak block" />
-                </div>
-                <a href="{{first_post.permalink}}" class="">
-                  <h3 class="text-lg sm:text-xl font-normal text-textStrong pt-4">{{first_post.frontmatter.title }}</h3>
-                  <p class="mt-3 text-textWeak leading-relaxed">{{first_post.markdown_body | markdownify | strip_html | truncatewords: 16, "..."}}</p>
-                </a>
-                <a href="{{first_post.permalink}}"
-                  class="mt-2 inline-block text-sm font-medium text-textBrand hover:underline hover:underline-offset-2">
-                  Read ❯
-                </a>
-                {% if first_post.frontmatter.author %}
-                  {% assign author = config.raw.authors[first_post.frontmatter.author] %}
-                  <div class="pt-6 flex items-center justify-between">
-                    <div class="flex items-center space-x-2">
-                      <img class="w-5 h-5 rounded-full" src='{{author.picture}}' />
-                      <span class="text-xs font-normal text-textWeak">By 
-                          <span class="underline">{{author.name}}</span>
-                      </span>
-                    </div>
-                    <span class="text-xs text-textDisabled">{{ first_post.frontmatter.date | date: "%B %d, %Y"}}</span>
-                  </div>
-                {% else %}
-                  <div class="pt-6">
-                    <span class="text-xs text-textDisabled">{{ first_post.frontmatter.date | date: "%B %d, %Y"}}</span>
-                  </div>
-                {% endif %}
-              </div>
-            </div>
-            
-            <!-- Posts 2 and 3 stacked in the other half -->
-            <div class="flex flex-col gap-y-8">
-              {% if blog_posts.size > 1 %}
-                {% assign second_post = blog_posts[1] %}
-                <div class="blog-card overflow-hidden flex gap-4 rounded-lg p-3 -m-3">
-                  <div class="blog-card-image w-1/3 h-32 rounded-md flex-shrink-0">
-                    <img data-src="{% if second_post.frontmatter.featured_image %}{{second_post.permalink}}{{second_post.frontmatter.featured_image}}{% endif %}" class="lazy w-full h-full rounded-md object-cover border border-strokeWeak" />
-                  </div>
-                  <div class="flex-1 flex flex-col">
-                    <a href="{{second_post.permalink}}" class="">
-                      <h3 class="text-base font-normal text-textStrong">{{second_post.frontmatter.title }}</h3>
-                      <p class="mt-2 text-sm text-textWeak leading-relaxed line-clamp-2">{{second_post.markdown_body | markdownify | strip_html | truncatewords: 12, "..."}}</p>
-                    </a>
-                    <div class="mt-auto pt-3">
-                      <a href="{{second_post.permalink}}"
-                        class="text-xs font-medium text-textBrand hover:underline hover:underline-offset-2">
-                        Read ❯
-                      </a>
-                      {% if second_post.frontmatter.author %}
-                        {% assign author = config.raw.authors[second_post.frontmatter.author] %}
-                        <div class="mt-2 flex items-center justify-between">
-                          <div class="flex items-center space-x-2">
-                            <img class="w-4 h-4 rounded-full" src='{{author.picture}}' />
-                            <span class="text-xs font-normal text-textWeak">By 
-                                <span class="underline">{{author.name}}</span>
-                            </span>
-                          </div>
-                          <span class="text-xs text-textDisabled">{{ second_post.frontmatter.date | date: "%B %d, %Y"}}</span>
-                        </div>
-                      {% else %}
-                        <div class="mt-2">
-                          <span class="text-xs text-textDisabled">{{ second_post.frontmatter.date | date: "%B %d, %Y"}}</span>
-                        </div>
-                      {% endif %}
-                    </div>
-                  </div>
-                </div>
-              {% endif %}
-              
-              {% if blog_posts.size > 2 %}
-                {% assign third_post = blog_posts[2] %}
-                <div class="blog-card overflow-hidden flex gap-4 rounded-lg p-3 -m-3">
-                  <div class="blog-card-image w-1/3 h-32 rounded-md flex-shrink-0">
-                    <img data-src="{% if third_post.frontmatter.featured_image %}{{third_post.permalink}}{{third_post.frontmatter.featured_image}}{% endif %}" class="lazy w-full h-full rounded-md object-cover border border-strokeWeak" />
-                  </div>
-                  <div class="flex-1 flex flex-col">
-                    <a href="{{third_post.permalink}}" class="">
-                      <h3 class="text-base font-normal text-textStrong">{{third_post.frontmatter.title }}</h3>
-                      <p class="mt-2 text-sm text-textWeak leading-relaxed line-clamp-2">{{third_post.markdown_body | markdownify | strip_html | truncatewords: 12, "..."}}</p>
-                    </a>
-                    <div class="mt-auto pt-3">
-                      <a href="{{third_post.permalink}}"
-                        class="text-xs font-medium text-textBrand hover:underline hover:underline-offset-2">
-                        Read ❯
-                      </a>
-                      {% if third_post.frontmatter.author %}
-                        {% assign author = config.raw.authors[third_post.frontmatter.author] %}
-                        <div class="mt-2 flex items-center justify-between">
-                          <div class="flex items-center space-x-2">
-                            <img class="w-4 h-4 rounded-full" src='{{author.picture}}' />
-                            <span class="text-xs font-normal text-textWeak">By 
-                                <span class="underline">{{author.name}}</span>
-                            </span>
-                          </div>
-                          <span class="text-xs text-textDisabled">{{ third_post.frontmatter.date | date: "%B %d, %Y"}}</span>
-                        </div>
-                      {% else %}
-                        <div class="mt-2">
-                          <span class="text-xs text-textDisabled">{{ third_post.frontmatter.date | date: "%B %d, %Y"}}</span>
-                        </div>
-                      {% endif %}
-                    </div>
-                  </div>
-                </div>
-              {% endif %}
-            </div>
-            </div>
-          </div>
-          {% endif %}
-          
-          <!-- Remaining posts in regular grid -->
-          <div class="grid gap-x-6 gap-y-12 grid-cols-1 md:grid-cols-3 lg:grid-cols-12">
-          {% for post in blog_posts offset:3 %}
-            {% assign adjusted_index = forloop.index | plus: 3 %}
-            <div
-              class="blog-card overflow-hidden flex flex-col content-between justify-between rounded-lg p-3 -m-3 {% if adjusted_index <= 15 %}md:col-span-3 lg:col-span-4{% else %}md:col-span-3 lg:col-span-3{% endif %}">
-              <div>
-
-                {% if adjusted_index <= 15 %}
-                  <div class="blog-card-image rounded-md">
-                    <img data-src="{% if post.frontmatter.featured_image %}{{post.permalink}}{{post.frontmatter.featured_image}}{% endif %}" class="lazy aspect-7/3 rounded-md object-cover border border-strokeWeak block" />
-                  </div>
-                {% endif %}
-
-                <a href="{{post.permalink}}" class="">
-                  <h3 class="{% if adjusted_index <= 15 %}text-lg sm:text-xl{% else %}text-base{% endif %} font-normal text-textStrong {% if adjusted_index <= 15 %}pt-4{% else %}pt-2{% endif %}">{{post.frontmatter.title }}</h3>
-                  {% if adjusted_index <= 9 %}
-                    <p class="mt-3 text-textWeak leading-relaxed">{{post.markdown_body | markdownify | strip_html | truncatewords: 16, "..."}}</p>
-                  {% endif %}
-                </a>
-
-                {% if adjusted_index <= 9 %}
-                  <a href="{{post.permalink}}"
-                    class="mt-2 inline-block text-sm font-medium text-textBrand hover:underline hover:underline-offset-2">
-                    Read ❯
-                  </a>
-                {% endif %}
-
-                {% if adjusted_index <= 15 %}
-                  {% if post.frontmatter.author %}
-                    {% assign author = config.raw.authors[post.frontmatter.author] %}
-                    <div class="pt-6 flex items-center justify-between">
-                      <div class="flex items-center space-x-2">
-                        <img class="w-5 h-5 rounded-full" src='{{author.picture}}' />
-                        <span class="text-xs font-normal text-textWeak">By 
-                            <span class="underline">{{author.name}}</span>
-                        </span>
-                      </div>
-                      <span class="text-xs text-textDisabled">{{ post.frontmatter.date | date: "%B %d, %Y"}}</span>
-                    </div>
-                  {% else %}
-                    <div class="pt-6">
-                      <span class="text-xs text-textDisabled">{{ post.frontmatter.date | date: "%B %d, %Y"}}</span>
-                    </div>
-                  {% endif %}
-                {% else %}
-                  <div class="pt-6">
-                    <span class="text-xs text-textDisabled">{{ post.frontmatter.date | date: "%B %d, %Y"}}</span>
-                  </div>
-                {% endif %}
-
-                <!---{% if post.frontmatter.categories %}
-                  {% for category in post.frontmatter.categories %}
-                  <a href="/categories/{{category | slugify}}"
-                    class="inline-block  text-xs pt-4 text-blue-900 dark:text-info  hover:scale-x-105 ">{{category}}
-                    &nbsp; ❯</a>
-                  {% endfor %}
-                {% endif %}-->
-
-              </div>
-            </div>
+  <div data-filter class="wrap max-w-[80rem] pt-12 md:pt-16 pb-24 md:pb-32 space-y-10">
+    <div class="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8 justify-between">
+      <nav aria-label="Blog categories" class="-mx-1 overflow-x-auto [scrollbar-width:none]">
+        <ul class="flex lg:flex-wrap gap-2 px-1 pb-1 w-max lg:w-auto">
+          <li><a href="/blog/" {% unless cat %}aria-current="page"{% endunless %} class="chip">All posts <span class="chip-count">{{published.size}}</span></a></li>
+          {% for c in cats %}{% assign n = 0 %}{% for p in published %}{% if p.frontmatter.category == c.slug %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+          <li><a href="/blog/categories/{{c.slug}}/" {% if c.slug == current %}aria-current="page"{% endif %} class="chip">{{c.title}} <span class="chip-count">{{n}}</span></a></li>
           {% endfor %}
-          </div>
-
-        </section>
-      </div>
+          <li><a href="/customers/" class="chip">Customer stories <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </nav>
+      <label class="relative shrink-0 lg:w-72">
+        <span class="sr-only">Search posts</span>
+        <svg class="absolute start-3 top-1/2 -translate-y-1/2 size-4 text-textWeak" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#search"></use></svg>
+        <input data-filter-q type="search" placeholder="Search {{posts.size}} posts" class="w-full rounded-lg border border-strokeWeak bg-bgBase ps-9 pe-3 py-2.5 text-base text-textStrong placeholder:text-textWeak focus-visible:outline-2 focus-visible:outline-strokeFocus">
+      </label>
     </div>
-  </section>
-</main>
 
-{% render "default/components/foot", this:this %}
+    <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {% for post in posts %}{% assign fm = post.frontmatter %}
+        {% assign pc = cats | where: "slug", fm.category | first %}
+        {% assign author = config.raw.authors[fm.author] %}
+        {% capture img %}{% if fm.featured_image %}{{post.permalink}}{{fm.featured_image}}{% endif %}{% endcapture %}
+        {% capture desc %}{% if fm.description %}{{fm.description}}{% else %}{{post.markdown_body | markdownify | strip_html | truncatewords: 28, "…"}}{% endif %}{% endcapture %}
+        {% capture meta %}{% if author %}<span class="inline-flex items-center gap-2"><img src="{{author.picture}}" alt="" class="size-5 rounded-full" loading="lazy">{{author.name}}</span>{% endif %}<time datetime="{{fm.date | date: '%Y-%m-%d'}}">{{fm.date | date: "%-d %b %Y"}}</time>{% endcapture %}
+        {% if forloop.first and cat == nil %}{% assign wide = true %}{% else %}{% assign wide = false %}{% endif %}
+        {% render "default/components/post-card", href: post.permalink, title: fm.title, desc: desc, eyebrow: pc.title, meta: meta, img: img, cat: fm.category, type: "blog", wide: wide, tone: "brand", external: false %}
+      {% endfor %}
+    </ul>
+    <div data-filter-empty hidden class="rounded-2xl border border-dashed border-strokeWeak p-10 text-center space-y-3">
+      <p class="text-lg text-textStrong">No posts match that search.</p>
+      <button type="button" data-filter-reset class="text-base font-medium text-textBrand underline underline-offset-4">Clear the search</button>
+    </div>
+
+    <section id="subscribe" class="card rounded-2xl border border-strokeWeak p-6 md:p-8 grid lg:grid-cols-[1fr_minmax(0,26rem)] gap-6 lg:gap-12 items-center">
+      <div class="space-y-2">
+        <h2 class="text-2xl font-semibold tracking-tight text-textStrong">Get new posts by email</h2>
+        <p class="text-base leading-relaxed text-textWeak text-pretty max-w-[60ch]">One email when we publish: what we learned building monoscope, plus the occasional product update. Unsubscribe from any email.</p>
+      </div>
+      <div class="15d365ef1d"><script async data-uid="15d365ef1d" src="https://monoscope.kit.com/15d365ef1d/index.js"></script></div>
+    </section>
+  </div>
+</main>
+<script src="/assets/js/filter.js" defer></script>
+{% render "default/components/foot", this:this, config:config %}

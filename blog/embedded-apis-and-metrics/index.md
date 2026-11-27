@@ -4,8 +4,7 @@ featured_image: embedded-api.png
 date: 2023-12-19T12:36:58+02:00
 author: jessica
 description: Discover key strategies for embedded API efficiency in our guide. Learn about API logs, metrics, and visualization with embeddable charts and dashboards to enhance performance and user experience
-categories:
-  - API Logs and Metrics
+category: logs-and-metrics
 ---
 
 # A Guide to Embedded API Logs and Metrics

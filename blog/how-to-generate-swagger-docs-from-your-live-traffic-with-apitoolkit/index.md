@@ -4,8 +4,7 @@ featured_image: How%20to%20Generate%20Swagger%20Docs%20from%20your%20Live%20traf
 date: 2023-12-13T08:20:58+00:00
 author: elliot
 description: "By analyzing your live API traffic, monoscope automatically generates accurate and up-to-date Swagger Docs, so you can spend more time building great projects."
-categories:
-  - API Documentation
+category: guides
 ---
 
 # Generate Swagger Docs Easily with Monoscope's Live Traffic

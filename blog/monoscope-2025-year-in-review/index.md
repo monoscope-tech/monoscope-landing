@@ -4,9 +4,7 @@ featured_image: conferences-2025.jpg
 date: 2025-12-17T00:00:00+00:00
 description: "Reflecting on Monoscope's journey in 2025: from rebranding to going open source, unifying observability, and launching AI-powered features that changed how teams monitor their systems."
 author: anthony
-categories:
-  - Newsletter
-  - Product Updates
+category: company
 ---
 
 # Monoscope 2025: A Year in Review

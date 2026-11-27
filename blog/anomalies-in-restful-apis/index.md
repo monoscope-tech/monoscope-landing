@@ -4,8 +4,7 @@ featured_image: api-devloper-looking-at-computer.jpg
 date: 2023-06-01T18:01:58+02:00
 author: collins
 description: "The right strategies you can use to tackle API anomalies in RESTful APIs."
-categories:
-  - API Management
+category: errors
 --- 
 
 # How to Tackle Anomalies in RESTful APIs (the Right Way)

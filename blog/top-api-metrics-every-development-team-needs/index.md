@@ -4,8 +4,7 @@ date: 2024-03-01T11:10:00+00:00
 featured_image: api-metrics-for-developers.png
 description: "API metrics can be instrumental in optimizing resource allocation and ensuring the overall health of your infrastructure."
 author: elliot
-categories:
-  - API metrics
+category: logs-and-metrics
 --- 
 ![alt](./api-metrics-for-developers.png)
 Most developer teams leverage API metrics to configure and deploy their infrastructure effectively. API performance metrics play a crucial role in ensuring the successful delivery of operational functionalities within a project. These metrics are assessed in a hierarchical structure, with operational API metrics forming the foundation.

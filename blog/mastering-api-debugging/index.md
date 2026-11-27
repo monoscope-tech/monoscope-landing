@@ -3,8 +3,7 @@ title: "Mastering API Debugging and Monitoring: Best Practices for Seamless Inte
 featured_image: debugging.png
 date: 2023-09-14T12:36:58+02:00
 author: jessica
-categories:
-  - API Debugging
+category: errors
 ---
 
 # Mastering API Debugging and Monitoring: Best Practices for Seamless Integration

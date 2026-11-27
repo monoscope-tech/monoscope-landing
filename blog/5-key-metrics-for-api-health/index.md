@@ -4,8 +4,7 @@ date: 2024-03-01T11:10:00+00:00
 featured_image: 5 Key Metrics for API health.png
 description: "Maintaining a healthy API is crucial for ensuring its smooth operation, user satisfaction, and overall business success."
 author: elliot
-categories:
-  - API
+category: logs-and-metrics
 ---
 
 # 5 Key Metrics for API health

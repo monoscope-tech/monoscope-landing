@@ -4,8 +4,7 @@ featured_image: scalability.jpeg
 date: 2023-07-16T12:36:58+02:00
 author: anthony 
 description: Scalability has become a buzzword in the software industry, often touted as the golden standard for any system worth its salt. But what exactly does it mean, and how does it relate to REST APIs?  
-categories:
-  - API
+category: api-design
 ---
 
 # REST APIs and Their Scalability Feature

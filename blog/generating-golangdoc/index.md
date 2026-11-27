@@ -4,8 +4,7 @@ featured_image: generating-golang-api-with-go-swagger.png
 date: 2023-09-01T08:00:00+00:00
 description: In the context of Golang, Swagger simplifies the process of generating API documentation, enhancing the developer experience.
 author: jessica
-categories:
-  - APIs
+category: api-docs
 --- 
 
 # Generating Golang API Doc with Swagger

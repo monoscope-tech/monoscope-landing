@@ -1771,6 +1771,13 @@ html:has(body[data-theme="dark"]) {
 body { --card-bg: #fff; --card-shadow: 0 1px 2px oklch(0 0 0 / .04); }
 [data-theme="dark"] { --card-bg: color-mix(in oklab, var(--color-bgBase), var(--color-bgRaised) 55%); --card-shadow: none; }
 .card { background: var(--card-bg); box-shadow: var(--card-shadow); }
+/* Filter chips: links (aria-current) or toggle buttons (aria-pressed) */
+.chip { @apply inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-strokeWeak bg-bgBase px-3.5 py-1.5 text-[15px] text-textWeak transition-colors; }
+.chip:hover { @apply text-textStrong border-strokeStrong; }
+.chip:focus-visible { @apply outline-2 outline-offset-2 outline-strokeFocus; }
+.chip[aria-current="page"], .chip[aria-pressed="true"] { @apply border-textStrong bg-textStrong text-bgBase; }
+.chip-count { @apply font-mono text-[12px] tabular-nums opacity-60; }
+[data-card][hidden], [data-filter-group][hidden] { display: none; }
 /* routine cards and the comparison table break out of the reading column; their headings and links stay in it */
 @media (min-width: 1360px) { .bleed { --w: min(96rem, 100vw - 2 * (var(--inset) + var(--gutter))); width: var(--w); max-width: none; margin-inline: calc((100% - var(--w)) / 2); } }
 

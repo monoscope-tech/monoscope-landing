@@ -4,8 +4,7 @@ featured_image: treblle-alternative.png
 date: 2024-01-25T12:36:58+02:00
 author: jessica
 description: Explore the transformation in API monitoring with monoscope, an innovative alternative to Treblle, and discover its role in advancing software development practices.
-categories:
-  - API Platform
+category: alternatives
 --- 
 
 # monoscope: Treblle Alternative for API Monitoring and Observability

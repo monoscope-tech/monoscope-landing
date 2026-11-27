@@ -4,8 +4,7 @@ featured_image: 5-common-api-issues-and-how-to-fix-them.jpeg
 date: 2025-03-21T04:11:14+02:00
 author: patrick
 description: ​Explore five common API issues, such as security vulnerabilities and documentation challenges and discover effective solutions to improve your API management strategies.
-categories:
-  - API Management
+category: api-design
 ---
 
 # 5 Common API Issues (and How to Fix Them)

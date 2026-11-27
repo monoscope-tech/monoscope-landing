@@ -3,8 +3,7 @@ title: Enhancing Customer Experience Through API Log Insights
 featured_image: customer-experience.png
 date: 2023-11-30T01:21:39+02:00
 author: jessica
-categories:
-  - APIs Logs Insight
+category: logs-and-metrics
 ---
 
 # Enhancing Customer Experience Through API Log Insights

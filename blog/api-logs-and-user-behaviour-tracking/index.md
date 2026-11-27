@@ -4,8 +4,7 @@ featured_image: bridging-the-gap.png
 date: 2023-11-22T12:36:58+02:00
 author: jessica
 description: Explore the integration of API logs and user behavior tracking to enhance software development, user experience, and system performance.
-categories:
-  - API Log Explorer
+category: logs-and-metrics
 ---
 
 # Bridging the Gap Between API Logs and User Behavior Tracking

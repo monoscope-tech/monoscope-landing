@@ -4,8 +4,7 @@ featured_image: How%20to%20Prevent%20Sending%20sensitive%20Data%20to%20monoscope
 date: 2024-02-12T06:44:56+02:00
 description: "By implementing these techniques, you gain peace of mind knowing your sensitive data is shielded within monoscope's captured traffic."
 author: elliot
-categories:
-  - Data Redacting
+category: guides
 ---
 
 # How to Prevent Sending sensitive Data to monoscope during integration

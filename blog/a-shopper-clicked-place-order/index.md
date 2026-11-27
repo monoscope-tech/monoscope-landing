@@ -4,9 +4,7 @@ featured_image: hero.jpg
 date: 2026-10-30T00:00:00+00:00
 description: "A checkout page crashed with a JSON parse error. The real failure was the shipping service. Here's how Monoscope showed it, in three screens."
 author: anthony
-categories:
-  - Newsletter
-  - Product Updates
+category: company
 ---
 
 <!--

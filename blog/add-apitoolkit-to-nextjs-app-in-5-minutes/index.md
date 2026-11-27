@@ -4,8 +4,7 @@ featured_image: monoscope-in-5-minutes.png
 date: 2025-03-06T04:03:05+02:00
 author: patrick
 description: Quickly enhance your Next.js API with monoscope in just 5 minutes using OpenTelemetry to capture performance data, monitor errors, and gain easy insights for smoother operations.
-categories:
-  - API Management
+category: guides
 ---
 
 # Add monoscope To Your Next.js Application In 5 Minutes

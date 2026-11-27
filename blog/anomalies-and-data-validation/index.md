@@ -3,8 +3,7 @@ title: Anomalies Detection and Data Validation of API Projects
 featured_image: anomalies.jpeg
 date: 2022-12-05T08:00:00+00:00
 author: jessica
-categories:
-  - API
+category: errors
 --- 
 
 # Anomalies Detection And Data Validation Of API Projects

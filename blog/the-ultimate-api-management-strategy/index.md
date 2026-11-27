@@ -3,8 +3,7 @@ title: "A Comprehensive API Management Strategy for Businesses"
 featured_image: image1.jpg
 date: 2022-05-24T08:05:56+02:00
 author: irhose
-categories:
-  - APIs
+category: api-design
 ---
 
 # A Comprehensive API Management Strategy for Businesses

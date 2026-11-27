@@ -3,9 +3,8 @@ title: "Top 8 API Documentation Tools for Developers for 2024"
 featured_image: tools.jpg
 date: 2023-08-28T08:05:56+02:00
 author: jessica
-categories:
-  - API Documentation
 description: "We have compiled a list of top 8  API documentation tools for developers. Find out what works best for you!"
+category: alternatives
 ---
 
 # Top 8 API Documentation Tools for Developers for 2024

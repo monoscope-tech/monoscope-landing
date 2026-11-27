@@ -55,3 +55,11 @@
 /datadog-alternative /compare/datadog/ 301
 /sentry-alternative /compare/sentry/ 301
 /new-relic-alternative /compare/newrelic/ 301
+/blog/categories /blog/ 301
+/blog/categories/ /blog/ 301
+/blog/categories/engineering* /blog/ 301
+/blog/categories/monitoring* /blog/categories/observability/ 301
+/blog/categories/tutorials* /blog/categories/guides/ 301
+/blog/categories/product-updates* /blog/categories/company/ 301
+/blog/categories/case-studies* /customers/ 301
+/categories/* /blog/ 301

@@ -4,8 +4,7 @@ featured_image: how-to-troubleshoot-and-debug-with-api-observability-tools.png
 date: 2023-08-18T18:36:58+02:00
 author: jessica
 description: "Here is how to Troubleshoot and Debug Your APIs using monoscope"
-categories:
-  - API Observability
+category: errors
 --- 
 
 # How to Troubleshoot and Debug Your APIs with API Observability Tools

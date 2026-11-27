@@ -4,8 +4,7 @@ featured_image: api-observability.png
 date: 2023-08-24T08:00:00+00:00
 description: "Keeping a close eye on API health, performance, and usage through collecting and examining relevant data is called API observability."
 author: jessica
-categories:
-  - APIs Observability
+category: guides
 --- 
 
 # How monoscope Can Help You Achieve API Observability Across Your Entire API Lifecycle 

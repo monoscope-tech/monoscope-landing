@@ -4,9 +4,8 @@ featured_image: monitoring.webp
 description: "The true value of any API is its ecosystem value"
 author: anthony 
 date: 2022-11-11T07:25:03+02:00
-categories:
-  - Newsletter 
 draft: true
+category: company
 ---
 
 # Newsletter 11/11: API Metrics and Montoring

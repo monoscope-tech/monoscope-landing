@@ -4,8 +4,7 @@ featured_image: monitoring-your-express-app-with-opentelemetry-and-monoscope.jpe
 date: 2025-02-27T04:08:58+02:00
 author: patrick
 description: With APITookit, you can efficiently identify and diagnose failing endpoints, minimizing downtime and ensuring a seamless user experience.
-categories:
-  - API Management
+category: guides
 ---
 
 # Monitoring your Express.js application using OpenTelemetry with monoscope

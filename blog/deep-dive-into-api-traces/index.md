@@ -4,8 +4,7 @@ featured_image: deep-dive-into-traces.jpeg
 date: 2025-09-17T04:36:58+02:00
 author: patrick
 description: Explore how monoscope records and displays API traces in real time, assisting you in quicker troubleshooting and effortless performance enhancement.
-categories:
-  - API Management
+category: guides
 ---
 
 # Deep Dive into API Traces: How monoscope Captures and Displays Them.

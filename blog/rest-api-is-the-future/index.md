@@ -3,9 +3,8 @@ title: "REST APIs are the Future: Compared to RPC, GraphQL, etc"
 featured_image: scalability.png
 date: 2023-08-05T08:05:56+02:00
 author: anthony 
-categories: 
-  - APIs
 description: "Discover the incredible advantages of REST APIs compared to RPC and GraphQL. Learn how REST APIs are shaping the future of web development, offering flexibility, scalability, and ease of use. Find out why embracing REST APIs is essential for your business success."
+category: api-design
 ---
 
 # REST APIs are the Future: Compared to RPC, GraphQL, etc

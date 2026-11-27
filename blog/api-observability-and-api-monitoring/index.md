@@ -4,12 +4,11 @@ featured_image: image1.jpg
 date: 2022-06-08T09:35:51+02:00
 description: "Learn the key aspects of API observability and API monitoring"
 author: irhose
-categories: 
-  - API Observability 
 tags:
   - monitoring
   - apis
   - observability
+category: observability
 ---
 
 # API Observability and Monitoring: What’s the Difference?

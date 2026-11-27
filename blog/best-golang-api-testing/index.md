@@ -3,8 +3,7 @@ title: The Best GoLang API Testing Framework for Your Project
 featured_image: go-testing.png
 date: 2023-10-16T10:48:25+01:00
 author: 'jessica'
-category:
-  - 'GoLang API Testing'
+category: alternatives
 ---
 
 # The Best GoLang API Testing Framework for Your Project
