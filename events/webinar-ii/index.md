@@ -2,6 +2,10 @@
 title: "Webinar II: Backend Performance and Error Monitoring with monoscope"
 description: "Recording of our webinar on backend performance bottlenecks, error monitoring and third-party API integrations."
 layout: default/event.liquid
+type: webinar
+series: ""
+register: ""
+recording: "https://bit.ly/monoscope-webinarii"
 kind: Webinar II
 headline: Backend Performance and Error Monitoring with monoscope
 date: 2024-06-28
@@ -10,7 +14,6 @@ duration: 1 hour
 location: Online
 banner: ./banner.png
 banner_alt: Webinar II banner
-link: { label: Watch the recording, href: "https://bit.ly/monoscope-webinarii" }
 ogImage: https://raw.githubusercontent.com/monoscope/.github/main/images/webinar-ii.png
 ---
 

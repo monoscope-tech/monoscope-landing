@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//monoscope//events//EN
+X-WR-CALNAME:monoscope events
+X-WR-CALDESC:Changelog Live and community calls from the monoscope team
+{% assign events = file_list | where_glob: 'file_path', "./events/*/index.md" %}{% for e in events %}{% assign fm = e.frontmatter %}{% if fm.start %}BEGIN:VEVENT
+UID:{{fm.start | date: "%Y%m%dT%H%M%SZ"}}-{{e.permalink | remove: "/"}}@monoscopehq.com
+DTSTAMP:{{fm.start | date: "%Y%m%dT%H%M%SZ"}}
+DTSTART:{{fm.start | date: "%Y%m%dT%H%M%SZ"}}
+DTEND:{{fm.end | date: "%Y%m%dT%H%M%SZ"}}
+SUMMARY:{{fm.title | replace: ",", "\," | replace: ";", "\;"}}
+DESCRIPTION:{{fm.description | replace: ",", "\," | replace: ";", "\;"}} Join link: https://monoscopehq.com{{e.permalink}}
+URL:https://monoscopehq.com{{e.permalink}}
+LOCATION:https://monoscopehq.com{{e.permalink}}
+END:VEVENT
+{% endif %}{% endfor %}END:VCALENDAR

@@ -1,0 +1,14 @@
+{% comment %}Add-to-calendar menu for a session with start/end. Params: e (event page), compact (smaller trigger).{% endcomment %}
+{% assign fm = e.frontmatter %}
+{% capture where %}{% if fm.register != "" %}{{fm.register}}{% else %}https://monoscopehq.com{{e.permalink}}{% endif %}{% endcapture %}
+{% capture details %}{{fm.description}} Details and join link: https://monoscopehq.com{{e.permalink}}{% endcapture %}
+<details class="relative group/cal">
+  <summary class="btn btn-secondary list-none cursor-pointer {% if compact %}py-2 px-3.5 text-[15px]{% else %}w-full justify-center py-2.5 px-5{% endif %} rounded-lg inline-flex items-center gap-2 [&::-webkit-details-marker]:hidden">
+    <svg class="size-4" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#calendar"></use></svg>Add to calendar
+  </summary>
+  <div class="absolute end-0 z-20 mt-2 w-56 rounded-xl border border-strokeWeak bg-bgRaised p-1.5 shadow-lg flex flex-col text-[15px] *:rounded-lg *:px-3 *:py-2 *:text-textStrong *:hover:bg-fillWeak">
+    <a target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text={{fm.title | url_encode}}&dates={{fm.start | date: '%Y%m%dT%H%M%SZ'}}/{{fm.end | date: '%Y%m%dT%H%M%SZ'}}&details={{details | url_encode}}&location={{where | strip | url_encode}}">Google Calendar</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject={{fm.title | url_encode}}&startdt={{fm.start | date: '%Y-%m-%dT%H:%M:%SZ'}}&enddt={{fm.end | date: '%Y-%m-%dT%H:%M:%SZ'}}&body={{details | url_encode}}&location={{where | strip | url_encode}}">Outlook</a>
+    <button type="button" class="text-start" data-ics data-title="{{fm.title | escape}}" data-start="{{fm.start | date: '%Y%m%dT%H%M%SZ'}}" data-end="{{fm.end | date: '%Y%m%dT%H%M%SZ'}}" data-url="https://monoscopehq.com{{e.permalink}}" data-desc="{{details | escape}}">Apple / .ics file</button>
+  </div>
+</details>

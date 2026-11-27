@@ -1,26 +1,62 @@
 {% render "default/components/head", this:this, config:config %}
 {% render "default/components/nav", this:this, config:config %}
-{% assign fm = this.frontmatter %}{% assign when = fm.date | date: "%-d %B %Y" %}
+{% assign fm = this.frontmatter %}{% assign s = nil %}{% if fm.series %}{% assign s = config.raw.event_series | where: "slug", fm.series | first %}{% endif %}
+{% assign now = "now" | date: "%s" | plus: 0 %}{% assign at = fm.date | date: "%s" | plus: 86400 %}{% if fm.start %}{% assign at = fm.end | date: "%s" | plus: 0 %}{% endif %}
+{% if at > now %}{% assign upcoming = true %}{% else %}{% assign upcoming = false %}{% endif %}
 <main>
-  {% render "default/components/page-panel", tone: "brand", art: "fix-lighthouse.webp", eyebrow: fm.kind, title: fm.headline %}
-  <div class="wrap max-w-[80rem] pt-12 md:pt-16 pb-24 md:pb-32 grid lg:grid-cols-[minmax(0,1fr)_20rem] gap-10 lg:gap-16 items-start">
-    <aside class="lg:col-start-2 lg:row-start-1 lg:sticky lg:top-24 card rounded-2xl border border-strokeWeak p-6 space-y-5">
-      {% assign day = fm.date | date: "%Y-%m-%d" %}{% assign today = "now" | date: "%Y-%m-%d" %}{% if day < today %}<p class="tone-warning w-fit rounded-md px-2 py-0.5 bg-(--tone-weak) eyebrow font-mono text-[12px] uppercase tracking-wider">This event has passed</p>{% endif %}
+  {% if s %}{% assign tone = s.tone %}{% else %}{% assign tone = "brand" %}{% endif %}
+  {% render "default/components/page-panel", tone: tone, art: "fix-lighthouse.webp", eyebrow: fm.kind, title: fm.headline, lead: fm.description %}
+  <div class="wrap max-w-[80rem] pt-12 md:pt-16 pb-24 md:pb-32 grid lg:grid-cols-[minmax(0,1fr)_22rem] gap-10 lg:gap-16 items-start">
+    <aside class="tone-{{tone}} lg:col-start-2 lg:row-start-1 lg:sticky lg:top-24 card rounded-2xl border border-strokeWeak p-6 space-y-5">
+      <p class="w-fit rounded-md px-2 py-0.5 bg-(--tone-weak) eyebrow font-mono text-[12px] uppercase tracking-wider">{% if upcoming %}Upcoming{% elsif fm.recording and fm.recording != "" %}Recording available{% else %}This event has passed{% endif %}</p>
       <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-base">
-        <dt class="text-textWeak">Date</dt><dd class="text-textStrong">{{when}}</dd>
-        {% if fm.time %}<dt class="text-textWeak">Time</dt><dd class="text-textStrong">{{fm.time}}</dd>{% endif %}
+        <dt class="text-textWeak">Date</dt><dd class="text-textStrong">{{fm.date | date: "%A %-d %B %Y"}}</dd>
+        {% if fm.time %}<dt class="text-textWeak">Time</dt><dd class="text-textStrong">{% if fm.start %}<span data-local-time="{{fm.start}}">{{fm.time}}</span>{% else %}{{fm.time}}{% endif %}</dd>{% endif %}
         {% if fm.duration %}<dt class="text-textWeak">Length</dt><dd class="text-textStrong">{{fm.duration}}</dd>{% endif %}
         <dt class="text-textWeak">Where</dt><dd class="text-textStrong">{{fm.location}}</dd>
+        {% if fm.hosts %}<dt class="text-textWeak">Hosts</dt><dd class="space-y-2">{% for h in fm.hosts %}{% assign a = config.raw.authors[h] %}<span class="flex items-center gap-2 text-textStrong"><img src="{{a.picture}}" alt="" class="size-6 rounded-full">{{a.name}}</span>{% endfor %}</dd>{% endif %}
       </dl>
-      {% if fm.link %}<a href="{{fm.link.href}}" target="_blank" rel="noopener noreferrer" class="btn w-full justify-center py-2.5 px-5 rounded-lg bg-fillBrand-strong text-textInverse-strong">{{fm.link.label}} <span aria-hidden="true">↗</span></a>{% endif %}
-      <a href="/events/" class="inline-flex items-center gap-2 text-base font-medium text-textBrand underline-offset-4 hover:underline"><span aria-hidden="true">←</span> All events</a>
+      <div class="space-y-3">
+        {% if upcoming %}
+          {% if fm.register and fm.register != "" %}<a href="{{fm.register}}" target="_blank" rel="noopener noreferrer" class="btn w-full justify-center py-2.5 px-5 rounded-lg bg-fillBrand-strong text-textInverse-strong">Register <span aria-hidden="true">↗</span></a>{% endif %}
+          {% if fm.start %}{% render "default/components/add-to-calendar", e: this, compact: false %}{% endif %}
+          {% if fm.register == "" %}<p class="text-sm leading-relaxed text-textWeak text-pretty">The join link goes up on this page and to newsletter subscribers on the day. Add it to your calendar now and the event links back here.</p>{% endif %}
+        {% elsif fm.recording and fm.recording != "" %}
+          <a href="{{fm.recording}}" target="_blank" rel="noopener noreferrer" class="btn w-full justify-center py-2.5 px-5 rounded-lg bg-fillBrand-strong text-textInverse-strong">Watch the recording <span aria-hidden="true">↗</span></a>
+        {% endif %}
+        {% if fm.link %}<a href="{{fm.link.href}}" target="_blank" rel="noopener noreferrer" class="btn w-full justify-center py-2.5 px-5 rounded-lg {% if upcoming %}btn-secondary{% else %}bg-fillBrand-strong text-textInverse-strong{% endif %}">{{fm.link.label}} <span aria-hidden="true">↗</span></a>{% endif %}
+      </div>
+      <div class="flex flex-col gap-2 border-t border-strokeWeak pt-4 text-base">
+        {% if s %}<a href="/events/{{s.slug}}/" class="inline-flex items-center gap-2 font-medium text-textBrand underline-offset-4 hover:underline">All {{s.title}} sessions <span aria-hidden="true">→</span></a>{% endif %}
+        <a href="/events/" class="inline-flex items-center gap-2 font-medium text-textBrand underline-offset-4 hover:underline"><span aria-hidden="true">←</span> All events</a>
+      </div>
     </aside>
-    <article class="lg:col-start-1 lg:row-start-1 space-y-10">
-      <img src="{{fm.banner}}" alt="{{fm.banner_alt}}" class="w-full max-w-3xl rounded-2xl outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">
+    <article class="lg:col-start-1 lg:row-start-1 space-y-12">
+      {% if fm.banner %}<img src="{{fm.banner}}" alt="{{fm.banner_alt}}" class="w-full max-w-3xl rounded-2xl outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10">{% endif %}
+      {% if fm.agenda %}
+      <section class="space-y-5 max-w-3xl">
+        <h2 class="text-2xl font-semibold tracking-tight text-textStrong">Agenda</h2>
+        <ol class="card rounded-2xl border border-strokeWeak divide-y divide-strokeWeak overflow-hidden">
+          {% for item in fm.agenda %}<li class="flex gap-4 px-5 py-4 text-base leading-relaxed text-textStrong text-pretty"><span class="font-mono text-[13px] tabular-nums text-textWeak pt-0.5">{{forloop.index | prepend: "0" | slice: -2, 2}}</span>{{item}}</li>{% endfor %}
+        </ol>
+      </section>
+      {% endif %}
       <div class="prose prose-lg dark:prose-invert max-w-[65ch] prose-p:text-textWeak prose-li:text-textWeak prose-strong:text-textStrong prose-headings:text-textStrong prose-headings:font-semibold prose-h2:text-2xl prose-a:text-textBrand prose-a:underline-offset-4">
         {{ this.content }}
       </div>
+      {% if s %}
+        {% assign sessions = file_list | where_glob: 'file_path', "./events/*/index.md" | sort: "frontmatter.date" %}
+        {% assign more = "" | split: "" %}
+        {% for e in sessions %}{% if e.frontmatter.series == s.slug and e.frontmatter.type != "series" and e.permalink != this.permalink %}{% assign t = e.frontmatter.end | date: "%s" | plus: 0 %}{% if t > now %}{% assign more = more | push: e %}{% endif %}{% endif %}{% endfor %}
+        {% if more.size > 0 %}
+        <section class="space-y-5">
+          <h2 class="text-2xl font-semibold tracking-tight text-textStrong">More {{s.title}} sessions</h2>
+          <ul class="space-y-3">{% for e in more limit: 3 %}{% render "default/components/event-row", e: e, series: config.raw.event_series %}{% endfor %}</ul>
+        </section>
+        {% endif %}
+      {% endif %}
     </article>
   </div>
 </main>
+<script src="/assets/js/events.js" defer></script>
 {% render "default/components/foot", this:this, config:config %}

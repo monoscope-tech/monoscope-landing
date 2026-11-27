@@ -1,0 +1,23 @@
+{% comment %}Upcoming session row with a calendar date block. Params: e (event page), series (event_series list).{% endcomment %}
+{% assign fm = e.frontmatter %}{% assign s = nil %}{% if fm.series %}{% assign s = series | where: "slug", fm.series | first %}{% endif %}
+<li data-card data-type="{{fm.type}}" data-q="{{fm.headline | downcase | escape}} {{fm.kind | downcase | escape}}" class="tone-{% if s %}{{s.tone}}{% else %}brand{% endif %}">
+  <article class="card relative grid grid-cols-[4.5rem_1fr] md:grid-cols-[5.5rem_1fr_auto] gap-x-5 md:gap-x-8 gap-y-4 items-center rounded-2xl border border-strokeWeak p-4 md:p-5 transition-colors hover:border-strokeStrong">
+    <time datetime="{{fm.start}}" class="row-span-2 md:row-span-1 flex flex-col items-center justify-center self-stretch rounded-xl bg-(--tone-panel) border border-(--tone-weak) py-3">
+      <span class="font-mono text-[12px] uppercase tracking-wider eyebrow">{{fm.date | date: "%b"}}</span>
+      <span class="text-3xl md:text-4xl font-medium tracking-tight tabular-nums text-textStrong leading-none pt-1">{{fm.date | date: "%-d"}}</span>
+      <span class="text-[12px] text-textWeak pt-1">{{fm.date | date: "%a"}}</span>
+    </time>
+    <div class="space-y-1.5 min-w-0">
+      <p class="font-mono text-[12px] uppercase tracking-wider eyebrow">{{fm.kind}}</p>
+      <h3 class="text-lg md:text-xl font-semibold leading-snug text-textStrong text-pretty"><a href="{{e.permalink}}" class="after:absolute after:inset-0 after:rounded-2xl">{{fm.headline}}</a></h3>
+      <p class="flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-textWeak">
+        <span class="inline-flex items-center gap-1.5"><svg class="size-4" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#clock"></use></svg><span data-local-time="{{fm.start}}">{{fm.time}}</span></span>
+        {% if fm.duration %}<span>{{fm.duration}}</span>{% endif %}
+        <span>{{fm.location}}</span>
+      </p>
+    </div>
+    <div class="col-start-2 md:col-start-3 relative z-10 flex flex-wrap gap-2">
+      {% render "default/components/add-to-calendar", e: e, compact: true %}
+    </div>
+  </article>
+</li>

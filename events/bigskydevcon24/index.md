@@ -2,6 +2,10 @@
 title: Big Sky Dev Con 2024
 description: "Anthony Alaribe at Big Sky Dev Con 2024: You can't build interactive web apps except SPA, and other myths."
 layout: default/event.liquid
+type: conference
+series: ""
+register: ""
+recording: ""
 kind: Conference talk
 headline: You Can’t Build Interactive Web Apps Except SPA and Other Myths
 date: 2024-06-08

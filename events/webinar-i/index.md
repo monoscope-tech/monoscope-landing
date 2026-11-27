@@ -2,6 +2,10 @@
 title: "Webinar I: Building Resilient Backend System: Navigating Challenges with Integration"
 description: "Webinar with Anthony Alaribe on building resilient backend systems around third-party API integrations."
 layout: default/event.liquid
+type: webinar
+series: ""
+register: ""
+recording: ""
 kind: Webinar I
 headline: "Building Resilient Backend System: Navigating Challenges with Integration"
 date: 2024-03-29

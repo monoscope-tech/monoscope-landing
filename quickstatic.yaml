@@ -63,6 +63,39 @@ blog_categories:
   - { slug: alternatives, title: Tools & alternatives, blurb: "Honest comparisons of API monitoring, observability and documentation tools." }
   - { slug: company, title: Company & product, blurb: "Newsletters, year-in-review posts and stories from the monoscope team." }
 
+# Recurring event series. Cadence and time are set here once; each session is a page under events/ with `series: <slug>`.
+event_series:
+  - slug: changelog-live
+    title: Changelog Live
+    type: changelog
+    tone: brand
+    icon: repeat
+    cadence: First Thursday of every month
+    time: "16:00 UTC · 30 min"
+    blurb: "Every month the engineers who built it demo what shipped in monoscope, show what's next on the roadmap and answer questions live."
+  - slug: community-calls
+    title: Community Call
+    type: community
+    tone: success
+    icon: users
+    cadence: Third Wednesday of every month
+    time: "16:00 UTC · 45 min"
+    blurb: "An open call for people running or contributing to monoscope: a user demo, open-source contributions, roadmap questions and help with your setup."
+  - slug: workshops
+    title: On-demand workshops
+    type: workshop
+    tone: violet
+    icon: book-open
+    cadence: Any time, at your own pace
+    time: "15–30 min each"
+    blurb: "Hands-on workshops you work through on your own time: send your first trace, investigate from the terminal, give your coding agent production context."
+event_types:
+  - { slug: changelog, title: Changelog Live }
+  - { slug: community, title: Community calls }
+  - { slug: workshop, title: Workshops }
+  - { slug: webinar, title: Webinars }
+  - { slug: conference, title: Conferences }
+
 monoscope_supported_frameworks:
   - id: express_btn
     title: Expressjs SDK
@@ -250,9 +283,13 @@ main_nav:
         url: /docs/dashboard
         sprite: layout
         description: Learn everything you need to navigate the platform
-  - title: Blog
-    url: /blog
-  - title: Changelog
-    url: /changelog
+  - title: Resources
+    dropdown:
+      - { title: Blog, url: /blog/, sprite: rss, description: "Debugging production, APIs, logs and traces" }
+      - { title: Changelog, url: /changelog/, sprite: repeat, description: "What shipped, month by month" }
+      - { title: Events, url: /events/, sprite: calendar, description: "Changelog Live, community calls and talks" }
+      - { title: Workshops, url: /workshops/, sprite: book-open, description: Hands-on guides at your own pace }
+      - { title: Customers, url: /customers/, sprite: users, description: Results from teams on monoscope }
+      - { title: Compare, url: /compare/, sprite: grid, description: How monoscope differs from other tools }
   - title: Pricing
     url: /pricing

@@ -2,6 +2,10 @@
 title: API Conference 2024
 description: "Talk and booth at API Conference Lagos 2024: the power of observability in API-driven applications."
 layout: default/event.liquid
+type: conference
+series: ""
+register: ""
+recording: ""
 kind: Conference talk and booth
 headline: The Power of Observability in API-Driven Applications
 date: 2024-07-20

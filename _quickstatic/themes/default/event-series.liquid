@@ -1,0 +1,63 @@
+{% render "default/components/head", this:this, config:config %}
+{% render "default/components/nav", this:this, config:config %}
+{% assign fm = this.frontmatter %}{% assign s = config.raw.event_series | where: "slug", fm.series | first %}
+{% assign now = "now" | date: "%s" | plus: 0 %}
+{% assign sessions = file_list | where_glob: 'file_path', "./events/*/index.md" | sort: "frontmatter.date" %}
+{% assign upcoming = "" | split: "" %}{% assign past = "" | split: "" %}
+{% for e in sessions %}{% if e.frontmatter.series == s.slug and e.frontmatter.type != "series" %}{% assign t = e.frontmatter.end | date: "%s" | plus: 0 %}{% if t > now %}{% assign upcoming = upcoming | push: e %}{% else %}{% assign past = past | unshift: e %}{% endif %}{% endif %}{% endfor %}
+<main>
+  {% render "default/components/page-panel", tone: s.tone, art: fm.art, eyebrow: s.cadence, title: fm.headline, lead: s.blurb %}
+  <div class="wrap max-w-[80rem] pt-12 md:pt-16 pb-24 md:pb-32 space-y-20 md:space-y-24">
+    <section class="grid lg:grid-cols-[minmax(0,1fr)_22rem] gap-10 lg:gap-16 items-start">
+      <div class="space-y-6">
+        <h2 class="text-2xl md:text-3xl font-medium tracking-tight text-textStrong">What happens on the call</h2>
+        <ul class="grid sm:grid-cols-2 gap-4">
+          {% for x in fm.expect %}<li class="tone-{{s.tone}} card rounded-2xl border border-strokeWeak p-5 space-y-2">
+            <span class="font-mono text-[12px] tabular-nums eyebrow">{{forloop.index | prepend: "0" | slice: -2, 2}}</span>
+            <p class="text-lg font-semibold text-textStrong">{{x.title}}</p>
+            <p class="text-base leading-relaxed text-textWeak text-pretty">{{x.body}}</p>
+          </li>{% endfor %}
+        </ul>
+      </div>
+      <aside class="tone-{{s.tone}} lg:sticky lg:top-24 card rounded-2xl border border-strokeWeak p-6 space-y-5">
+        <p class="w-fit rounded-md px-2 py-0.5 bg-(--tone-weak) eyebrow font-mono text-[12px] uppercase tracking-wider">{{s.title}}</p>
+        <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-base">
+          <dt class="text-textWeak">When</dt><dd class="text-textStrong">{{s.cadence}}</dd>
+          <dt class="text-textWeak">Time</dt><dd class="text-textStrong">{{s.time}}</dd>
+          <dt class="text-textWeak">Where</dt><dd class="text-textStrong">Online, free</dd>
+          {% if upcoming.size > 0 %}{% assign n = upcoming | first %}<dt class="text-textWeak">Next</dt><dd class="text-textStrong"><a href="{{n.permalink}}" class="underline underline-offset-4"><span data-local-time="{{n.frontmatter.start}}">{{n.frontmatter.date | date: "%a %-d %b"}}</span></a></dd>{% endif %}
+        </dl>
+        <a href="/events/calendar.ics" class="btn btn-secondary w-full justify-center py-2.5 px-5 rounded-lg inline-flex items-center gap-2"><svg class="size-4" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#calendar"></use></svg>Subscribe to the calendar</a>
+        <p class="text-sm leading-relaxed text-textWeak text-pretty">The calendar feed adds every session and updates as we schedule more. Newsletter subscribers also get the join link on the day.</p>
+        <a href="/events/" class="inline-flex items-center gap-2 border-t border-strokeWeak pt-4 w-full text-base font-medium text-textBrand underline-offset-4 hover:underline"><span aria-hidden="true">←</span> All events</a>
+      </aside>
+    </section>
+
+    <section class="space-y-6">
+      <h2 class="text-2xl md:text-3xl font-medium tracking-tight text-textStrong">Upcoming sessions</h2>
+      {% if upcoming.size > 0 %}<ul class="space-y-3">{% for e in upcoming %}{% render "default/components/event-row", e: e, series: config.raw.event_series %}{% endfor %}</ul>
+      {% else %}<p class="text-base text-textWeak">The next sessions are being scheduled. Subscribe to the calendar to get them as soon as they're set.</p>{% endif %}
+    </section>
+
+    {% if past.size > 0 %}
+    <section class="space-y-6">
+      <h2 class="text-2xl md:text-3xl font-medium tracking-tight text-textStrong">Past sessions</h2>
+      <ul class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {% for e in past %}{% assign p = e.frontmatter %}
+          {% capture meta %}<span>{{p.date | date: "%-d %b %Y"}}</span>{% if p.recording != "" %}<span class="inline-flex items-center gap-1.5"><svg class="size-4" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#video"></use></svg>Recording</span>{% endif %}{% endcapture %}
+          {% render "default/components/post-card", href: e.permalink, title: p.headline, desc: p.description, eyebrow: p.kind, meta: meta, img: "", type: p.type, cat: "", wide: false, tone: s.tone, external: false %}
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    <section class="grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-16">
+      <h2 class="text-2xl md:text-3xl font-medium tracking-tight text-textStrong">Questions</h2>
+      <div class="divide-y divide-strokeWeak border-y border-strokeWeak">
+        {% for f in fm.faq %}<details class="group py-5"><summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium text-textStrong [&::-webkit-details-marker]:hidden">{{f.q}}<svg class="size-5 shrink-0 text-textWeak transition-transform group-open:rotate-180" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#chevron-down"></use></svg></summary><p class="pt-3 max-w-[65ch] text-base leading-relaxed text-textWeak text-pretty">{{f.a}}</p></details>{% endfor %}
+      </div>
+    </section>
+  </div>
+</main>
+<script src="/assets/js/events.js" defer></script>
+{% render "default/components/foot", this:this, config:config %}

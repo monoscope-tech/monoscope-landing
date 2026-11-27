@@ -1,0 +1,63 @@
+{% render "default/components/head", this:this, config:config %}
+{% render "default/components/nav", this:this, config:config %}
+{% assign fm = this.frontmatter %}
+<main>
+  {% render "default/components/page-panel", tone: "violet", art: "start-path.webp", eyebrow: "On-demand workshop", title: fm.headline, lead: fm.description %}
+  <div class="wrap max-w-[80rem] pt-10 md:pt-14 pb-24 md:pb-32 grid lg:grid-cols-[minmax(0,1fr)_20rem] gap-10 lg:gap-16 items-start">
+    <aside class="tone-violet lg:col-start-2 lg:row-start-1 lg:sticky lg:top-24 space-y-4">
+      <div class="card rounded-2xl border border-strokeWeak p-6 space-y-5">
+        <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3 text-base">
+          <dt class="text-textWeak">Time</dt><dd class="text-textStrong">{{fm.duration}}</dd>
+          <dt class="text-textWeak">Level</dt><dd class="text-textStrong">{{fm.level}}</dd>
+          <dt class="text-textWeak">Topics</dt><dd class="flex flex-wrap gap-1.5">{% for t in fm.topics %}<span class="rounded-md bg-(--tone-weak) px-2 py-0.5 text-sm eyebrow">{{t}}</span>{% endfor %}</dd>
+        </dl>
+        <div class="border-t border-strokeWeak pt-5 space-y-3">
+          <p class="flex items-center justify-between text-sm font-medium text-textStrong">Steps <span class="font-mono text-[12px] text-textWeak" data-ws-progress></span></p>
+          <ol data-ws-toc class="space-y-1 text-[15px]"></ol>
+        </div>
+      </div>
+      <div class="card rounded-2xl border border-strokeWeak p-6 space-y-3">
+        <p class="text-sm font-medium text-textStrong">Reference docs</p>
+        <ul class="space-y-2 text-[15px]">{% for d in fm.docs %}<li><a href="{{d.href}}" class="text-textBrand underline-offset-4 hover:underline">{{d.label}}</a></li>{% endfor %}</ul>
+      </div>
+      <a href="/workshops/" class="inline-flex items-center gap-2 px-1 text-base font-medium text-textBrand underline-offset-4 hover:underline"><span aria-hidden="true">←</span> All workshops</a>
+    </aside>
+    <article class="lg:col-start-1 lg:row-start-1 space-y-10 min-w-0">
+      <div class="grid md:grid-cols-2 gap-4">
+        <section class="card rounded-2xl border border-strokeWeak p-6 space-y-3">
+          <h2 class="text-base font-semibold text-textStrong">Before you start</h2>
+          <ul class="space-y-2 text-[15px] leading-relaxed text-textWeak list-disc ps-5 marker:text-textDisabled">{% for p in fm.prereqs %}<li>{{p}}</li>{% endfor %}</ul>
+        </section>
+        <section class="card rounded-2xl border border-strokeWeak p-6 space-y-3">
+          <h2 class="text-base font-semibold text-textStrong">By the end you'll have</h2>
+          <ul class="space-y-2 text-[15px] leading-relaxed text-textWeak">{% for o in fm.outcomes %}<li class="flex gap-2.5"><svg class="mt-[5px] size-4 shrink-0 text-textBrand" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg>{{o}}</li>{% endfor %}</ul>
+        </section>
+      </div>
+      <div data-ws-body class="prose prose-lg dark:prose-invert max-w-[70ch] prose-p:text-textWeak prose-li:text-textWeak prose-strong:text-textStrong prose-headings:text-textStrong prose-headings:font-semibold prose-h2:text-2xl prose-h2:scroll-mt-24 prose-a:text-textBrand prose-a:underline-offset-4 prose-pre:text-[14px] prose-code:before:content-none prose-code:after:content-none">
+        {{ this.content }}
+      </div>
+    </article>
+  </div>
+</main>
+<script>
+  // Step list from numbered h2s, with per-step "done" state kept in this browser.
+  (() => {
+    const key = 'ws:' + location.pathname, toc = document.querySelector('[data-ws-toc]'), prog = document.querySelector('[data-ws-progress]');
+    let done = {}; try { done = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+    const steps = [...document.querySelectorAll('[data-ws-body] h2')].filter((h) => /^\d+\./.test(h.textContent.trim()));
+    const render = () => { prog.textContent = `${steps.filter((h) => done[h.id]).length}/${steps.length}`; try { localStorage.setItem(key, JSON.stringify(done)); } catch {} };
+    steps.forEach((h, i) => {
+      h.id ||= 'step-' + (i + 1);
+      const label = h.textContent.replace(/^\d+\.\s*/, '');
+      const li = document.createElement('li');
+      li.className = 'flex items-start gap-2.5';
+      li.innerHTML = `<input type="checkbox" class="mt-1 size-4 shrink-0 accent-[var(--tone-fill)]" aria-label="Mark step ${i + 1} done"><a class="text-textWeak hover:text-textStrong" href="#${h.id}"></a>`;
+      li.querySelector('a').textContent = `${i + 1}. ${label}`;
+      const cb = li.querySelector('input'); cb.checked = !!done[h.id];
+      cb.addEventListener('change', () => { done[h.id] = cb.checked; render(); });
+      toc.append(li);
+    });
+    render();
+  })();
+</script>
+{% render "default/components/foot", this:this, config:config %}
