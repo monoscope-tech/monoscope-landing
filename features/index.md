@@ -9,6 +9,7 @@ pitch: "monoscope keeps every API request and response, yours and your suppliers
 hero_demo: /assets/demos/fix-b.html
 hero_frame: "Slack · app.monoscope.tech / ai / routines"
 art: page-product.webp
+show_all: true
 sections:
   - id: error-tracking
     icon: bug

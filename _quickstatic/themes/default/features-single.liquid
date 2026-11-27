@@ -28,6 +28,18 @@
 
   {% for s in fm.sections %}{% render "default/components/chapter", s:s, n:forloop.index %}{% endfor %}
 
+  {% if fm.show_all %}{% assign product = config.raw.main_nav | first %}
+  <section id="all" class="wrap max-w-[80rem] pt-28 md:pt-40 space-y-8 scroll-mt-24">
+    <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.2] text-balance text-textStrong">Everything in monoscope</h2>
+    <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      {% for i in product.dropdown %}<li><a href="{{i.url}}" class="card group flex h-full items-start gap-3 rounded-xl border border-strokeWeak p-4">
+        <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-fillBrand-weak"><svg class="size-4 text-iconBrand" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#{{i.sprite}}"></use></svg></span>
+        <span class="space-y-1"><span class="block text-base font-semibold text-textStrong group-hover:text-textBrand transition-colors">{{i.title}}</span><span class="block text-sm leading-snug text-textWeak text-pretty">{{i.description}}</span></span>
+      </a></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
   {% if fm.faqs %}
   <section id="faq" class="wrap max-w-[80rem] pt-28 md:pt-40 grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-16 scroll-mt-24">
     <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.2] text-balance text-textStrong">Questions</h2>

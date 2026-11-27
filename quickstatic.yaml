@@ -265,6 +265,18 @@ main_nav:
         url: /features/real-user-monitoring/
         sprite: monitor
         description: Web Vitals and errors tied to the backend
+      - title: Uptime monitoring
+        url: /features/uptime-monitoring/
+        sprite: clock
+        description: HTTP checks, cron monitors and status pages
+      - title: LLM observability
+        url: /features/llm-observability/
+        sprite: code
+        description: Agent conversations with tokens and cost
+      - title: Infrastructure
+        url: /features/infrastructure-monitoring/
+        sprite: server
+        description: Hosts, containers and Kubernetes
       - title: Your own bucket
         url: /features/byob-s3/
         sprite: database
