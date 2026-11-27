@@ -15,7 +15,7 @@
         {% assign now = "now" | date: "%s" | plus: 0 %}{% assign live = nil %}
         {% assign sessions = file_list | where_glob: 'file_path', "./events/changelog-live-*/index.md" | sort: "frontmatter.date" %}
         {% for e in sessions %}{% assign t = e.frontmatter.end | date: "%s" | plus: 0 %}{% if t > now %}{% assign live = e %}{% break %}{% endif %}{% endfor %}
-        <a href="{% if live %}{{live.permalink}}{% else %}/events/changelog-live/{% endif %}" class="card inline-flex items-center gap-3 rounded-full border border-strokeWeak py-2 ps-2 pe-4 text-[15px] text-textStrong hover:border-strokeStrong transition-colors">
+        <a href="{% if live %}{{live.permalink}}{% else %}/events/changelog-live/{% endif %}" class="card inline-flex flex-row items-center gap-3 rounded-full border border-strokeWeak py-2 ps-2 pe-4 text-[15px] text-textStrong hover:border-strokeStrong transition-colors">
           <span class="rounded-full bg-fillBrand-strong px-2.5 py-0.5 font-mono text-[12px] uppercase tracking-wider text-textInverse-strong">Live</span>
           <span>See it demoed at Changelog Live{% if live %}, <span data-local-time="{{live.frontmatter.start}}">{{live.frontmatter.date | date: "%a %-d %b"}}</span>{% endif %}</span>
           <span aria-hidden="true" class="text-textBrand">→</span>

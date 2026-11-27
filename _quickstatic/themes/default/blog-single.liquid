@@ -116,7 +116,8 @@
                     prose-li:text-textWeak prose-li:leading-relaxed
                     prose-table:border prose-table:border-strokeWeak prose-table:rounded-lg prose-table:overflow-hidden
                     prose-th:bg-fillWeak prose-th:font-semibold prose-th:text-textStrong
-                    prose-td:border-t prose-td:border-strokeWeak">
+                    prose-td:border-t prose-td:border-strokeWeak
+                    [&_h1]:hidden [&_h1+p:has(>img:only-child)]:hidden">
 
           {{ this.content }}
 
