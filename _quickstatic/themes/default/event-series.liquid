@@ -27,7 +27,7 @@
           <dt class="text-textWeak">Where</dt><dd class="text-textStrong">Online, free</dd>
           {% if upcoming.size > 0 %}{% assign n = upcoming | first %}<dt class="text-textWeak">Next</dt><dd class="text-textStrong"><a href="{{n.permalink}}" class="underline underline-offset-4"><span data-local-time="{{n.frontmatter.start}}">{{n.frontmatter.date | date: "%a %-d %b"}}</span></a></dd>{% endif %}
         </dl>
-        <a href="/events/calendar.ics" class="btn btn-secondary w-full justify-center py-2.5 px-5 rounded-lg inline-flex items-center gap-2"><svg class="size-4" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#calendar"></use></svg>Subscribe to the calendar</a>
+        <a href="webcal://monoscopehq.com/events/calendar.ics" class="btn btn-secondary w-full justify-center py-2.5 px-5 rounded-lg inline-flex items-center gap-2"><svg class="size-4" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#calendar"></use></svg>Subscribe to the calendar</a>
         <p class="text-sm leading-relaxed text-textWeak text-pretty">The calendar feed adds every session and updates as we schedule more. Newsletter subscribers also get the join link on the day.</p>
         <a href="/events/" class="inline-flex items-center gap-2 border-t border-strokeWeak pt-4 w-full text-base font-medium text-textBrand underline-offset-4 hover:underline"><span aria-hidden="true">←</span> All events</a>
       </aside>

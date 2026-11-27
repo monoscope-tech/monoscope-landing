@@ -54,7 +54,7 @@ ogImage: https://raw.githubusercontent.com/monoscope/.github/main/images/events-
     <section data-filter-group class="space-y-6" aria-labelledby="up-h">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <h2 id="up-h" class="text-2xl md:text-3xl font-medium tracking-tight text-textStrong">Upcoming</h2>
-        <a href="/events/calendar.ics" class="inline-flex items-center gap-2 text-[15px] font-medium text-textBrand underline-offset-4 hover:underline"><svg class="size-4" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#calendar"></use></svg>Subscribe to all sessions (.ics)</a>
+        <a href="webcal://monoscopehq.com/events/calendar.ics" class="inline-flex items-center gap-2 text-[15px] font-medium text-textBrand underline-offset-4 hover:underline"><svg class="size-4" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#calendar"></use></svg>Subscribe to all sessions (.ics)</a>
       </div>
       <ul class="space-y-3">{% for e in upcoming %}{% render "default/components/event-row", e: e, series: series %}{% endfor %}</ul>
     </section>

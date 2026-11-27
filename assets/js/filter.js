@@ -23,7 +23,7 @@ document.querySelectorAll('[data-filter]').forEach((root) => {
     root.querySelectorAll('[data-filter-hide-when-active]').forEach((e) => (e.hidden = !!term || Object.keys(sets).length > 0));
     root.querySelectorAll('[data-filter-count]').forEach((e) => (e.textContent = shown));
     const params = new URLSearchParams({ ...sets, ...(term && { q: term }) });
-    history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
+    history.replaceState(null, '', [...params].length ? `?${params}` : location.pathname);
   };
 
   const press = (b) => buttons.filter((o) => o.dataset.filterSet === b.dataset.filterSet).forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
