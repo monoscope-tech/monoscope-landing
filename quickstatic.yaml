@@ -285,6 +285,7 @@ main_nav:
         description: Learn everything you need to navigate the platform
   - title: Resources
     dropdown:
+      - { title: Resource library, url: /resources/, sprite: layout, description: "Workshops, recordings, posts and comparisons" }
       - { title: Blog, url: /blog/, sprite: rss, description: "Debugging production, APIs, logs and traces" }
       - { title: Changelog, url: /changelog/, sprite: repeat, description: "What shipped, month by month" }
       - { title: Events, url: /events/, sprite: calendar, description: "Changelog Live, community calls and talks" }
