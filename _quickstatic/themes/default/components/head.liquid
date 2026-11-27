@@ -10,6 +10,8 @@
       name="description"
       content="{% if this.frontmatter.description %}{{ this.frontmatter.description }}{% else %}Monoscope is open-source observability with an AI SRE built in. Every error, log, trace and metric comes with the exact request behind it, and the AI investigates, opens the fix and answers in Slack.{%- endif %}"
     >
+    <link rel="alternate" type="application/atom+xml" title="monoscope blog" href="/blog/feed.xml">
+    <link rel="alternate" type="application/atom+xml" title="monoscope changelog" href="/changelog/feed.xml">
     <link rel="canonical" href="https://monoscope.tech{{this.permalink}}">
     {% if this.frontmatter.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
     <meta charset="UTF-8">

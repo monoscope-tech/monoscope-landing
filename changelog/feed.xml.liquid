@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>monoscope changelog</title>
+  <link href="https://monoscopehq.com/changelog/feed.xml" rel="self"/>
+  <link href="https://monoscopehq.com/changelog/"/>
+  <id>https://monoscopehq.com/changelog/</id>
+  {% assign items = file_list | where_glob: 'file_path', "./changelog/*/index.md" | sort: "frontmatter.date" | reverse %}{% assign latest = items | first %}
+  <updated>{{ latest.frontmatter.date | date: "%Y-%m-%dT%H:%M:%SZ" }}</updated>
+  {% for p in items limit: 30 %}{% unless p.frontmatter.draft %}<entry>
+    <title>{{ p.frontmatter.title | escape }}</title>
+    <link href="https://monoscopehq.com{{ p.permalink }}"/>
+    <id>https://monoscopehq.com{{ p.permalink }}</id>
+    <updated>{{ p.frontmatter.date | date: "%Y-%m-%dT%H:%M:%SZ" }}</updated>
+    <summary>{% if p.frontmatter.description %}{{ p.frontmatter.description | escape }}{% endif %}</summary>
+  </entry>
+  {% endunless %}{% endfor %}
+</feed>
