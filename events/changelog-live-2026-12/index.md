@@ -1,11 +1,11 @@
 ---
-title: "Changelog Live: AI routines, impact reviews with proofs, and auto-fix"
-description: "The engineers who build monoscope show what shipped in November, live in a real project: routines, impact reviews with proofs, and auto-fix. Free, online, with live Q&A."
+title: "Changelog Live: PR proofs, auto-fix, and agents in Slack & WhatsApp"
+description: "The engineers who build monoscope demo November's release live in a real project: PR proofs and impact reviews, auto-fix and auto-improvement routines, and agents in Slack and WhatsApp. Free, online, with Q&A."
 layout: default/event.liquid
 series: changelog-live
 type: changelog
 kind: Changelog Live · November release
-headline: "AI routines, impact reviews with proofs, and auto-fix"
+headline: "PR proofs, auto-fix, and agents in Slack & WhatsApp"
 date: 2026-12-03
 start: 2026-12-03T14:00:00Z
 end: 2026-12-03T15:00:00Z
@@ -13,28 +13,38 @@ time: "9:00 AM EST · 14:00 UTC"
 duration: 1 hour
 location: Online
 banner: banner.webp
-banner_alt: "Changelog Live, November release: routines, impact reviews with proofs, and auto-fix. Thursday December 3, 9:00 AM EST"
+banner_alt: "Changelog Live, November release: PR proofs, auto-fix, and agents in Slack & WhatsApp. Thursday December 3, 9:00 AM EST"
 hosts: [victoria, anthony]
 register: "https://luma.com/15xpwl3v"
 recording: ""
 agenda:
-  - "Routines: AI reviews that run on a schedule and post what they found, with the queries behind it"
-  - "Impact reviews and proofs: a pull request checked against production telemetry, with the before and after recorded"
-  - "Auto-fix: the AI SRE reads the failing request, finds the cause and opens a pull request with the fix"
-  - "One real incident, from alert to merged PR"
+  - "PR proofs and impact reviews: monoscope runs your pull request and posts screenshots, recordings and telemetry as evidence"
+  - "Auto-fix: an error becomes a pull request with the fix"
+  - "Auto-improvement routines: slow queries, slow endpoints, N+1s and leaked secrets, found and fixed on a schedule"
+  - "Agents in Slack and WhatsApp, answering from your logs, traces and dashboards"
   - "Your questions, answered live"
 ---
 
-Every month the engineers who build monoscope show what shipped, live, in a real project. This month: three features that take an issue from "something's wrong" to a merged fix.
+Every month the engineers who build monoscope demo what shipped, live in a real project, no slides. November brought three big things.
 
-## What You'll See
+## PR Proofs and Impact Reviews
 
-- **Routines** are AI reviews that run on a schedule. One checks for errors that came back after a deploy, another for services that stopped sending data. Each posts what it found, with the queries behind it. [Read the docs](/docs/ai/routines/).
-- **Impact reviews and proofs.** On every pull request, monoscope reads the diff against production telemetry and flags reliability and performance risks. When a change needs evidence, comment `@monoscope prove it` and it runs the same request, test or browser flow on the base branch and on your branch, in separate VMs, and records the before and after. [Read the docs](/docs/ai/impact-reviews/).
-- **Auto-fix.** The [AI SRE](/features/ai-sre/) reads the failing request, finds the cause and opens a pull request with the fix.
+monoscope runs your pull request on the merge base and on your branch, then posts the evidence as PR comments: screenshots, screen recordings, telemetry and dashboard charts. You see that the UI looks right, the performance improvement is measurable, the API change returns what it should and the CLI change works. [Read the docs](/docs/ai/impact-reviews/).
 
-## Who It's For
+![monoscope PR comments with before-and-after evidence for UI, API, performance and CLI changes](proofs.gif)
 
-Teams already running monoscope who want to put these to work, and anyone evaluating monoscope who wants to see it on real data. Bring a setup question too: we'd rather debug it on the call than guess.
+## Auto-Fix and Auto-Improvement Routines
 
-Free. Everyone who registers gets the recording.
+When monoscope detects an error, it finds the request that caused it and opens a pull request with the fix. Routines keep finding more to improve, like slow queries, slow endpoints, N+1 queries and leaked secrets, on a schedule or when a prompt triggers them. [Read the docs](/docs/ai/routines/).
+
+![An error becomes an issue, monoscope opens the fix PR, and a weekly routine opens four more improvement PRs](autofix.gif)
+
+## Agents in Slack and WhatsApp
+
+Ask where your team already talks. The agent answers from your logs, metrics, traces, issues, dashboards and past conversations, with links to the evidence.
+
+![monoscope agent answering in Slack, then on WhatsApp](agents.gif)
+
+## Bring a Question
+
+Bring a noisy alert or a routine you'd like to automate, and we'll work through it in the Q&A. Free. Everyone who registers gets the recording.

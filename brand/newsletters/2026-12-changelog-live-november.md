@@ -1,57 +1,77 @@
 # Invite: Changelog Live, November release (Kit + Luma)
 
-| Field | Value |
-|---|---|
-| Subject | `[···] Live Dec 3: from alert to merged fix` |
-| Preview text | Routines, impact reviews with proofs, and auto-fix, shown on real data. 1 hour, free. |
-| From | Monoscope Team |
-| Send | Mon Nov 30 or Tue Dec 1, around 12:00 CET. Reminder on Dec 3 at 12:00 CET (2 h before) to non-registrants only if Kit can segment by link click. |
-| Register | https://luma.com/15xpwl3v |
-| Site page | https://monoscopehq.com/events/changelog-live-2026-12/ |
-| Status | Kit draft created: https://app.kit.com/campaigns/27341230/draft (unsent). Luma cover: brand/events/2026-12-changelog-live-luma-cover.jpg |
+| Field        | Value                                                                                                                                            |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Subject      | `[···] Live Dec 3: PR proofs, auto-fix and agents in Slack`                                                                                       |
+| Preview text | November's release, live: PRs that prove themselves, errors that fix themselves, agents in Slack and WhatsApp.                                 |
+| From         | Anthony at monoscope                                                                                                                                   |
+| Send         | Mon Nov 30 or Tue Dec 1, around 12:00 CET. Reminder on Dec 3 at 12:00 CET (2 h before) to non-registrants only if Kit can segment by link click. |
+| Register     | <https://luma.com/15xpwl3v>                                                                                                                      |
+| Site page    | <https://monoscopehq.com/events/changelog-live-2026-12/>                                                                                         |
+| Status       | Kit draft created: <https://app.kit.com/campaigns/27341230/draft> (unsent). Luma cover: brand/events/2026-12-changelog-live-luma-cover.jpg       |
 
 ---
 
-![Changelog Live, Dec 3: routines, impact reviews with proofs, and auto-fix](https://monoscopehq.com/events/changelog-live-2026-12/cover.jpg)
+![Changelog Live, Dec 3: PR proofs, auto-fix, and agents in Slack and WhatsApp](https://monoscopehq.com/events/changelog-live-2026-12/cover.jpg)
 
 Hi {{ subscriber.first_name | default: "there" }},
 
-On **Thursday, December 3 at 9:00 AM EST (15:00 CET)**, Victoria and I will show what shipped in monoscope in November, live, in a real project. One hour, free, with time for your questions.
+November was a busy month. We shipped three big things, and this Thursday, **December 3 at 9:00 AM EST (15:00 CET)**, Victoria and I will demo all of them live in a real project. No slides, one hour, with Q&A at the end.
 
-Three features, one path from "something's wrong" to a merged fix:
+**[Save your seat →](https://luma.com/15xpwl3v)**
 
-**Routines.** AI reviews that run on a schedule. One checks for errors that came back after a deploy, another for services that stopped sending data. Each posts what it found, with the queries behind it.
+Here's what we'll show:
 
-**Impact reviews and proofs.** On every pull request, monoscope reads the diff against production telemetry and flags reliability and performance risks. When a change needs evidence, comment `@monoscope prove it` and it runs the same request, test or browser flow on the base branch and on your branch, and records the before and after.
+**1. PR proofs and impact reviews**
 
-**Auto-fix.** The AI SRE reads the failing request, finds the cause and opens a pull request with the fix.
+monoscope runs your pull request on the merge base and on your branch, then posts the evidence as PR comments: screenshots, screen recordings, telemetry and dashboard charts. You see that:
 
-We'll take one real incident from alert to merged PR. Bring a setup question too: we'd rather debug it on the call than guess.
+- the UI looks the way it should
+- the performance improvement is measurable
+- the API change returns what it should
+- the CLI change works
+
+![monoscope PR comments with before-and-after evidence for UI, API, performance and CLI changes](https://monoscopehq.com/events/changelog-live-2026-12/proofs.gif)
+
+**2. Auto-fix and auto-improvement routines**
+
+When monoscope detects an error, it finds the request that caused it and opens a pull request with the fix. Routines keep finding more to improve, like slow queries, slow endpoints, N+1 queries and leaked secrets, on a schedule or when a prompt triggers them.
+
+![An error becomes an issue, monoscope opens the fix PR, and a weekly routine opens four more improvement PRs](https://monoscopehq.com/events/changelog-live-2026-12/autofix.gif)
+
+**3. monoscope agents in Slack and WhatsApp**
+
+The agents are now teammates you can put to work wherever your team is. Ask a question and they answer from your logs, metrics, traces, issues, dashboards and past conversations, with links to the evidence.
+
+![monoscope agent answering in Slack, then on WhatsApp](https://monoscopehq.com/events/changelog-live-2026-12/agents.gif)
+
+Bring a noisy alert or a routine you'd like to automate, and we'll work through it live. Or reply to this email with your questions and I'll answer directly.
 
 **[Save your seat →](https://luma.com/15xpwl3v)**
 
 Can't make it? Register anyway and we'll send you the recording.
 
+See you Thursday,
 Anthony
 
 ---
 
 ## Luma "Invite guests" message
 
-> Victoria and I are showing what shipped in monoscope in November, live: routines, impact reviews with proofs, and auto-fix, from alert to merged PR on real data. Thursday Dec 3, 9:00 AM EST, one hour, free. Register and you'll get the recording even if you can't make it. — Anthony
+> On Thursday, Dec 3 at 9:00 AM EST (15:00 CET), Victoria and I are demoing November's monoscope release live: PR proofs and impact reviews, auto-fix and auto-improvement routines, and agents in Slack and WhatsApp. One hour, free, no slides. Register to get the recording even if you can't make it. — Anthony
 
 ## Luma description (paste into the event)
 
-Every month the engineers who build monoscope show what shipped, live, in a real project. This month: three features that take an issue from "something's wrong" to a merged fix.
+Every month the engineers who build monoscope demo what shipped, live in a real project, no slides. This month:
 
-- **Routines:** AI reviews that run on a schedule. One checks for errors that came back after a deploy, another for services that stopped sending data. Each posts what it found, with the queries behind it.
-- **Impact reviews and proofs:** on every pull request, monoscope reads the diff against production telemetry and flags reliability and performance risks. When a change needs evidence, comment "@monoscope prove it" and it runs the same request, test or browser flow on the base branch and on your branch, in separate VMs, and records the before and after.
-- **Auto-fix:** the AI SRE reads the failing request, finds the cause and opens a pull request with the fix.
+- **PR proofs and impact reviews:** monoscope runs your pull request on the merge base and on your branch, then posts the evidence in the PR comments: UI screenshots and recordings, latency before and after, API response diffs and CLI checks. You see that it does what it says and doesn't break production.
+- **Auto-fix and auto-improvement routines:** when monoscope detects an error, it finds the request that caused it and opens a pull request with the fix. Routines keep finding more to improve, like slow queries, slow endpoints, N+1s and leaked secrets, on a schedule or triggered by a prompt.
+- **Agents in Slack and WhatsApp:** ask where your team already talks. The agent answers from your logs, metrics, traces, issues, dashboards and past conversations, with links to the evidence.
 
-We'll take one real incident from alert to merged PR, then answer your questions live. Bring a setup question too.
+Bring a noisy alert or a routine you'd like to automate, and we'll work through it in the Q&A.
 
-Free. Everyone who registers gets the recording.
+One hour, free. Everyone who registers gets the recording.
 
 Hosts: Victoria Lee and Anthony Alaribe (founder of monoscope).
 
-Suggested Luma title: **monoscope Changelog Live: routines, impact reviews with proofs, and auto-fix**
+Luma title: **monoscope Changelog Live: PR proofs, auto-fix, and Slack & WhatsApp agents**

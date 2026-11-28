@@ -1,0 +1,138 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(InterVariable.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:750px;height:500px;overflow:hidden;font-family:Inter,sans-serif;background:linear-gradient(160deg,#eef3ff 0%,#f6f4fb 55%,#fdf3ee 100%);color:#0f172a}
+.top{position:absolute;left:24px;right:24px;top:18px;display:flex;align-items:center;justify-content:space-between}
+.top img{height:17px}
+.step{font:600 10.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#1d4ed8;background:#dbe6ff;padding:6px 9px;border-radius:7px}
+.cap{position:absolute;left:24px;right:24px;top:50px;font-size:21px;font-weight:650;letter-spacing:-.02em;line-height:1.2}
+.cap small{display:block;font-size:13px;font-weight:450;color:#475569;letter-spacing:0;margin-top:6px}
+.stage{position:absolute;left:24px;right:24px;top:112px;bottom:12px}
+/* GitHub-style PR comment */
+.gh{height:100%;background:#0d1117;border:1px solid #30363d;border-radius:14px;color:#e6edf3;overflow:hidden;display:flex;flex-direction:column}
+.gh .hd{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#161b22;border-bottom:1px solid #30363d;font-size:12px;color:#9198a1}
+.av{width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#2563eb;font:700 9px ui-monospace,monospace}
+.gh .hd b{color:#e6edf3}.bot{border:1px solid #3d444d;border-radius:20px;padding:0 7px;font-size:12px}
+.claim{display:flex;align-items:center;gap:10px;padding:10px 14px 4px;font-size:16px;font-weight:650}
+.ok{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#3fb950;border:1px solid #238636;background:rgba(35,134,54,.15);border-radius:20px;padding:4px 10px}
+.why{padding:0 14px 8px;font-size:12px;color:#9198a1;line-height:1.45}
+.cols{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px 12px;min-height:0}
+.col{display:flex;flex-direction:column;gap:8px;min-height:0}
+.lbl{font-size:11px;color:#9198a1}.lbl code{color:#e6edf3;background:#262c36;border-radius:5px;padding:1px 6px}
+.ev{flex:1;border:1px solid #30363d;border-radius:10px;overflow:hidden;background:#161b22;display:flex;align-items:center;justify-content:center;min-height:0}
+.ev img{max-width:100%;max-height:100%;display:block}
+.ev.white{background:#fff}
+.json{font:12px/1.6 ui-monospace,Menlo,monospace;padding:12px;width:100%;color:#c9d1d9;align-self:stretch}
+.json .k{color:#79c0ff}.json .s{color:#a5d6ff}.json .n{color:#ffa657}.json .add{background:rgba(46,160,67,.22);display:block;margin:0 -12px;padding:0 12px;border-left:3px solid #3fb950}
+.json .req{color:#9198a1;margin-bottom:8px}
+.perf{width:100%;align-self:stretch;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.big{font-size:32px;font-weight:700;letter-spacing:-.02em}.big small{font-size:12px;font-weight:500;color:#9198a1;margin-left:8px}
+.bar{height:12px;border-radius:8px;background:#30363d;overflow:hidden}.bar i{display:block;height:100%;border-radius:8px}
+.kv{display:flex;justify-content:space-between;font-size:12px;color:#9198a1}.kv b{color:#e6edf3}
+.red{color:#f85149}.grn{color:#3fb950}
+/* light product cards */
+.card{height:100%;background:#fff;border:1px solid #e2e8f0;border-radius:14px;box-shadow:0 20px 50px -24px rgba(15,23,42,.25);overflow:hidden}
+.issue{padding:16px 18px;display:flex;flex-direction:column;gap:10px;height:100%}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;border-radius:20px;padding:3px 8px}
+.crit{color:#b91c1c;background:#fee2e2}.brand{color:#1d4ed8;background:#dbe6ff}.okp{color:#15803d;background:#dcfce7}
+.ititle{font-size:18px;font-weight:650;letter-spacing:-.01em}
+.meta{font-size:12px;color:#64748b}
+.spark{display:flex;align-items:flex-end;gap:5px;height:70px;padding:6px 0;border-bottom:1px solid #e2e8f0}
+.spark i{flex:1;background:#fca5a5;border-radius:3px 3px 0 0}
+.ai{background:#f1f5ff;border:1px solid #dbe6ff;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.5}
+.ai b{color:#1d4ed8}
+.rl{padding:0}.rl .rh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #e2e8f0}
+.rl .rh b{font-size:15px}.rl ul{list-style:none;padding:0}
+.rl li{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid #eef2f7;font-size:13px}
+.rl li .t{font-weight:600}.rl li .d{color:#64748b;font-size:11.5px;margin-top:3px}
+.pr{font:600 11.5px ui-monospace,Menlo,monospace;color:#15803d;background:#dcfce7;border-radius:8px;padding:6px 10px;white-space:nowrap}
+/* WhatsApp */
+.wa{height:100%;width:500px;margin:0 auto;border-radius:22px;overflow:hidden;background:#efe7de;border:1px solid #d6cfc6;display:flex;flex-direction:column;box-shadow:0 20px 50px -24px rgba(15,23,42,.35)}
+.wa .wh{background:#075e54;color:#fff;display:flex;align-items:center;gap:10px;padding:8px 12px}
+.wa .wh .av{width:26px;height:26px}.wa .wh b{display:block;font-size:13px}.wa .wh span{font-size:12px;opacity:.8}
+.wa .msgs{flex:1;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;gap:5px;font-size:12px;line-height:1.35;line-height:1.4}
+.b{max-width:82%;padding:6px 10px;border-radius:10px;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.b.me{align-self:flex-end;background:#d9fdd3}.b.it{align-self:flex-start;background:#fff}
+.b small{display:block;text-align:right;font-size:10px;color:#667781;margin-top:0}
+.mini{display:flex;align-items:flex-end;gap:2px;height:22px;margin:6px 0 4px;padding:6px;background:#f8fafc;border-radius:6px}
+.mini i{flex:1;background:#93c5fd;border-radius:2px}.mini i.r{background:#f87171}
+.shot{height:100%;border-radius:14px;overflow:hidden;border:1px solid #d0d7e2;box-shadow:0 20px 50px -24px rgba(15,23,42,.35);background:#0d1117;display:flex;align-items:flex-start;justify-content:center}
+.shot img{width:100%;display:block}
+.term{width:100%;align-self:stretch;padding:14px;font:12.5px/1.7 ui-monospace,Menlo,monospace;color:#c9d1d9}
+.term .c{color:#58a6ff}.term .m{color:#6e7681}.term .red{color:#f85149}.term .grn{color:#3fb950}.term .bad{color:#f85149;border:1px solid #f85149;border-radius:5px;padding:2px 6px;display:inline-block;margin-top:4px}.term .good{color:#3fb950;border:1px solid #3fb950;border-radius:5px;padding:2px 6px;display:inline-block;margin-top:4px}
+.slk{height:100%;background:#1a1d21;border:1px solid #34373b;border-radius:14px;color:#d1d2d3;overflow:hidden;display:flex;flex-direction:column}
+.slk .sh{padding:9px 14px;border-bottom:1px solid #34373b;font-weight:700;color:#fff;font-size:13px}
+.slk .m{display:grid;grid-template-columns:28px 1fr;gap:9px;padding:7px 14px;font-size:12.5px;line-height:1.5}
+.slk .m .a{width:28px;height:28px;border-radius:6px;display:grid;place-items:center;font:700 9px ui-monospace,monospace}
+.slk .n{font-weight:700;color:#fff}.slk .tag{font-size:9px;background:#2c2d30;color:#ababad;border-radius:3px;padding:1px 4px;margin:0 4px;font-weight:600}.slk .tm{color:#ababad;font-size:11px}
+.slk code{font:11px ui-monospace,Menlo,monospace;background:#2c2d30;color:#e8912d;border-radius:3px;padding:0 3px}
+.slk .btns{display:flex;gap:6px;margin-top:6px}.slk .btns span{border:1px solid #565856;border-radius:5px;padding:3px 9px;font-size:11px;font-weight:600;color:#fff}.slk .btns span.g{background:#007a5a;border-color:#007a5a}
+.chart{margin-top:6px;border:1px solid #34373b;border-radius:6px;padding:6px 8px;width:300px}
+.chart .ct{font-size:10px;color:#ababad;display:flex;justify-content:space-between}
+.chart .bars{display:flex;align-items:flex-end;gap:3px;height:28px;margin-top:4px}.chart .bars i{flex:1;background:#e01e5a;border-radius:2px 2px 0 0}
+.chart .ax{display:flex;justify-content:space-between;font-size:9px;color:#ababad;margin-top:2px}
+.ghpr{height:100%;background:#0d1117;border:1px solid #30363d;border-radius:14px;color:#e6edf3;padding:14px 16px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.ghpr .t{font-size:17px;font-weight:500}.ghpr .t span{color:#9198a1}
+.open{display:inline-flex;align-items:center;gap:5px;background:#238636;color:#fff;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600}
+.ghpr .sub{font-size:12px;color:#9198a1}.ghpr .sub b{color:#e6edf3}
+.ghpr .body{border:1px solid #30363d;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.55}
+.ghpr .body code{font:11.5px ui-monospace,Menlo,monospace;background:#262c36;border-radius:4px;padding:0 4px}
+.diff{font:11.5px/1.6 ui-monospace,Menlo,monospace;border:1px solid #30363d;border-radius:8px;overflow:hidden}
+.diff div{padding:0 10px;white-space:pre}.diff .f{background:#161b22;color:#9198a1;padding:4px 10px}.diff .d{background:rgba(248,81,73,.15)}.diff .a{background:rgba(46,160,67,.18)}
+.checks{font-size:12px;display:flex;flex-direction:column;gap:4px}.checks b{color:#3fb950}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-top:-6px}
+.foot{padding:12px 16px;font-size:12px;color:#64748b;background:#f8fafc}
+.term .red{color:#f85149}.term .grn{color:#3fb950}
+</style></head><body>
+<div class="top"><img src="logo_full_color.svg"><span class="step" id="step"></span></div>
+<div class="cap" id="cap"></div>
+<div class="stage" id="stage"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const AV = '<span class="av">[··]</span>';
+const gh = (claim, why, base, head, sha) => `<div class="gh"><div class="hd">${AV}<b>monoscope</b><span class="bot">bot</span> commented on this pull request</div>
+<div class="claim">${claim}<span class="ok">✓ Matches</span></div><div class="why">${why}</div>
+<div class="cols"><div class="col"><span class="lbl">Merge base</span>${base}</div><div class="col"><span class="lbl">This PR <code>${sha}</code></span>${head}</div></div></div>`;
+const json = (added) => `<div class="ev"><div class="json"><div class="req">GET /api/orders/8812 → 200</div>{<br>&nbsp;&nbsp;<span class="k">"id"</span>: <span class="n">8812</span>,<br>&nbsp;&nbsp;<span class="k">"status"</span>: <span class="s">"shipped"</span>,<br>&nbsp;&nbsp;<span class="k">"carrier"</span>: <span class="s">"acme"</span>${added ? ',<span class="add">&nbsp;&nbsp;<span class="k">"tracking_id"</span>: <span class="s">"ACM-55120"</span></span>}' : '<br>}'}</div></div>`;
+const perf = (p95, qn, w, cls) => `<div class="ev"><div class="perf"><div class="big ${cls}">${p95}<small>p95 · GET /orders</small></div><div class="bar"><i style="width:${w}%;background:${cls==='red'?'#f85149':'#3fb950'}"></i></div><div class="kv"><span>SQL queries per request</span><b>${qn}</b></div><div class="kv"><span>Requests in benchmark</span><b>500</b></div></div></div>`;
+const term = (lines) => `<div class="ev"><div class="term">${lines}</div></div>`;
+const P = (i) => ({ step: `PR proofs · ${i}/4`, cap: 'Every pull request comes with evidence<small>monoscope runs the change on the merge base and on your branch, and posts what it saw.</small>' });
+const WA = [`<div class="b me">Is checkout healthy right now?<small>14:12</small></div>`,
+`<div class="b it">Mostly. Checkout errors rose from 0.1% to 0.4% at 13:50, right after deploy a7e21c0. All are 502s from payments-service.<div class="mini">${[2,2,3,2,2,3,2,7,9,8,10,9].map((h,i)=>`<i class="${i>6?'r':''}" style="height:${h*9}%"></i>`).join('')}</div><span style="font-size:10px;color:#667781">POST /checkout 5xx · 13:30–14:12</span><br>Want me to open a revert PR?<small>14:12</small></div>`,
+`<div class="b me">Yes please<small>14:13</small></div>`,
+`<div class="b it">Opened PR #518: revert a7e21c0 in payments-service. CI is running.<small>14:13</small></div>`];
+const n = +(q.get('n') || 4);
+const S = {
+  'p-ui': { ...P(1), stage: gh('UI: members can open Company › People', 'The same browser check on both revisions. Before, a member is refused; on this PR they see active employees.',
+    term(`<span class="c">$ node proof-people.mjs</span><br>Member People page<br><span class="m">waiting for locator('#mainCtn')</span><br><span class="red">You don't have permission to access this.</span><br><span class="m">exit 1</span>`),
+    '<div class="ev white"><img src="ui-head-t.png"></div>', '5c467355') },
+  'p-api': { ...P(2), stage: gh('API: GET /api/orders/:id now returns tracking_id', 'The same request sent to both revisions. The new field is there and nothing else changed.', json(false), json(true), '4e1c9a02') },
+  'p-perf': { ...P(3), stage: gh('Performance: the order list is 4× faster', 'The same benchmark on both revisions: 500 requests to GET /orders. The N+1 query is gone.', perf('840 ms', '38', 96, 'red'), perf('210 ms', '2', 24, 'grn'), '9b03d1e7') },
+  'p-cli': { ...P(4), stage: gh('CLI: the migration drops the retired column', 'The schema check runs on both revisions. Module data is preserved.',
+    term(`<span class="c">$ psql -d app -f schema-check.sql</span><br>t <span class="m"># retired column exists</span><br>t <span class="m"># module state preserved</span><br><span class="red">retired column is still present</span>`),
+    term(`<span class="c">$ psql -d app -f schema-check.sql</span><br>f <span class="m"># retired column exists</span><br>t <span class="m"># module state preserved</span><br><span class="grn">migration checks passed</span>`), 'fb77d875') },
+  'f-issue': { step: 'Auto-fix · 1/3', cap: 'An error shows up. A fix shows up with it.<small>monoscope finds the request that caused it and opens the pull request.</small>',
+    stage: `<div class="card"><div class="issue"><div style="display:flex;gap:8px"><span class="pill crit">● Critical</span><span class="pill brand">orders-service</span></div><div class="ititle">Orders stuck in "processing" after Acme stopped sending tracking_id</div><div class="meta">#113627 · 41 orders affected · first seen 07:52</div><div class="spark">${[1,1,2,3,5,7,9,12,15,17,20,23,27,31,36,41].map(h=>`<i style="height:${h/41*100}%"></i>`).join('')}</div><div class="axis"><span>07:52</span><span>Orders stuck in processing</span><span>09:41 · 41</span></div><div class="ai"><b>monoscope AI:</b> Since 07:52, POST /v1/shipments on Acme returns 200 with no tracking_id. orders-service only marks an order shipped when that field exists.<br><b>Opening a fix → PR #491</b></div></div></div>` },
+  'f-pr': { step: 'Auto-fix · 2/3', cap: 'The pull request, with the evidence attached<small>What broke, the fix, and a check against the 41 stored responses.</small>',
+    stage: `<div class="ghpr"><div class="t">Handle missing <code style="font:15px ui-monospace,monospace;background:#262c36;border-radius:5px;padding:1px 6px">tracking_id</code> from Acme shipments <span>#491</span></div>
+<div class="sub"><span class="open">⇄ Open</span> &nbsp;<b>monoscope</b> wants to merge 1 commit into <code style="color:#58a6ff">main</code></div>
+<div class="body"><b>What broke.</b> Since 07:52, <code>POST /v1/shipments</code> on Acme returns <code>200</code> with no <code>tracking_id</code>. 41 orders are stuck in <code>processing</code>.<br><b>Fix.</b> Treat a missing <code>tracking_id</code> as pending, poll until Acme assigns one, and alert after 10 minutes.</div>
+<div class="diff"><div class="f">src/shipping/acme.ts</div><div class="d">- return markShipped(order, res.tracking_id)</div><div class="a">+ if (!res.tracking_id) {</div><div class="a">+   await pollTracking(order, res.shipment_id, { alertAfter: '10m' })</div><div class="a">+   return markPending(order)</div><div class="a">+ }</div><div class="a">+ return markShipped(order, res.tracking_id)</div></div>
+<div class="checks"><span><b>✓</b> ci / test · passed in 1m 12s</span><span><b>✓</b> monoscope / production check · 41 of 41 stored Acme responses now handled</span></div></div>` },
+  'f-routine': { step: 'Routines · 3/3', cap: 'Routines keep finding things to improve<small>On a schedule or on a prompt: slow queries, slow endpoints, N+1s, leaked secrets.</small>',
+    stage: `<div class="card rl" style="display:flex;flex-direction:column"><div class="rh"><b>Weekly improvement routine</b><span class="pill okp">Ran Sun 03:00 · 4 PRs opened</span></div><ul style="flex:1">
+<li><span class="pill brand">N+1 query</span><div><div class="t">GET /orders loads each customer separately</div><div class="d">38 queries per request → 2</div></div><span class="pr">PR #512</span></li>
+<li><span class="pill brand">Slow endpoint</span><div><div class="t">POST /checkout p95 is 2.1 s</div><div class="d">Inventory call moved off the request path</div></div><span class="pr">PR #513</span></li>
+<li><span class="pill brand">Slow query</span><div><div class="t">orders.customer_id has no index</div><div class="d">Sequential scan on 4.2M rows</div></div><span class="pr">PR #514</span></li>
+<li><span class="pill crit">Security</span><div><div class="t">payments-service logs the card token</div><div class="d">Redacted before it leaves the app</div></div><span class="pr">PR #515</span></li></ul><div class="foot">Each PR links the requests, traces and queries behind the finding. Nothing merges without your review.</div></div>` },
+  'a-slack': { step: 'Agents · Slack', cap: 'Ask in Slack. The answer comes with evidence.<small>Answers come from your logs, metrics, traces, issues and dashboards.</small>',
+    stage: `<div class="slk"><div class="sh"># engineering</div>
+<div class="m"><span class="a" style="background:#fff;color:#2563eb">[··]</span><div><span class="n">monoscope</span><span class="tag">APP</span><span class="tm">7:54 AM</span><br>Breaking change in a supplier API. Since 07:52, <code>POST api.acme-logistics.com/v1/shipments</code> omits <code>tracking_id</code>. 6 orders are affected so far.<div class="btns"><span class="g">View the requests</span><span>Compare responses</span></div></div></div>
+<div class="m"><span class="a" style="background:#e8912d;color:#fff">MC</span><div><span class="n">Maya Chen</span> <span class="tm">9:41 AM</span><br>orders have been stuck in processing since this morning. did Acme change something?</div></div>
+<div class="m"><span class="a" style="background:#fff;color:#2563eb">[··]</span><div><span class="n">monoscope</span><span class="tag">APP</span><span class="tm">9:41 AM</span><br>Yes. Acme stopped sending <code>tracking_id</code> at 07:52, so orders-service can't mark 41 orders shipped. I opened PR #491: those orders wait as pending, poll Acme for the tracking id, and alert after 10 minutes.<div class="chart"><div class="ct"><span>Orders stuck in processing · today</span><span>41</span></div><div class="bars">${[1,2,3,5,7,9,12,15,17,20,23,27,31,36,41].map(h=>`<i style="height:${h/41*100}%"></i>`).join('')}</div><div class="ax"><span>07:52</span><span>09:41</span></div></div><div class="btns"><span class="g">Open PR #491</span><span>View requests</span></div></div></div></div>` },
+  'a-wa': { step: 'Agents · WhatsApp', cap: 'Or ask from your phone<small>The same agent, on WhatsApp, with the same context.</small>',
+    stage: `<div class="wa"><div class="wh"><span class="av">[··]</span><div><b>monoscope</b><span>agent</span></div></div><div class="msgs">${WA.slice(0, n).join('')}</div></div>` },
+};
+const s = S[q.get('s')];
+document.getElementById('step').textContent = s.step; document.getElementById('cap').innerHTML = s.cap; document.getElementById('stage').innerHTML = s.stage;
+</script></body></html>
