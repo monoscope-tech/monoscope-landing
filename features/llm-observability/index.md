@@ -1,5 +1,5 @@
 ---
-# NOTE: Screenshots needed: the LLM & Agents conversation list, a conversation transcript with its timeline, the Signals tab and the LLM & Agents dashboard. No existing shot shows them, so no chapter has a shot and the hero has none. The art reuses page-ai-sre.webp until a dedicated strip exists.
+# Shots: llm-conversations (hero) and llm-conversation, captured 2026-11-28 from the past3 project (monoscope's own agents); the 'talstack' service name is masked as 'checkout-api'. The art reuses page-ai-sre.webp until a dedicated strip exists.
 # NOTE: The secondary hero link points to the setup docs (docs:) because it wasn't confirmed that the demo project has GenAI data.
 # Verified: "Ask AI about this conversation" posts to the app-wide AI dock (src/Pages/LLM.hs askAi_), which the founder confirmed is the AI SRE (2026-11-28).
 # Verified: dialect mapping onto OTel GenAI at ingest for OpenInference, OpenLLMetry/Traceloop, Vercel AI SDK, Langfuse, Claude Code (monoscope src/Pkg/GenAI.hs header, markers);
@@ -13,6 +13,8 @@ tone: violet
 h1: "Every agent conversation, with the cost of each step"
 pitch: "monoscope turns the GenAI spans your agents emit into conversations: each model call and tool call in order, with tokens, latency and cost, beside the HTTP and database spans of the request."
 docs: /docs/sdks/llm-observability/
+hero_shot: llm-conversations
+hero_frame: "app.monoscope.tech / llm"
 art: page-ai-sre.webp
 sections:
   - id: conversations
@@ -31,6 +33,8 @@ sections:
       - title: "Ask the AI SRE"
         icon: zap
         body: "One click hands the conversation to the AI SRE, which explains what the user wanted, where the agent went wrong and what drove the cost."
+    shot: llm-conversation
+    frame: "app.monoscope.tech / llm / conversation"
     link: /docs/dashboard/dashboard-pages/llm-agents/
     link_label: "Investigate a conversation"
   - id: cost

@@ -1,5 +1,5 @@
 ---
-# NOTE: Screenshots needed: the uptime check list and a check's dashboard, a cron monitor, and a published status page. The demo project has no uptime checks ("No uptime checks yet"), so the hero reuses the monitors list (per assets/img/product/manifest.md) and the uptime, cron and status page chapters have no shot.
+# Shots: uptime-check (hero) and uptime, captured 2026-11-28 from the past3 project's monoscope status check. Still needed: a cron monitor and a published status page.
 # UNVERIFIED: the number of probe locations a customer can pick on Cloud. Models/Apis/Uptime.hs lists 11 regions, but a region is selectable only while a worker serves it (servedRegions), so the copy doesn't give a count. Founder chose to keep the count out (2026-11-28).
 # Verified: intervals 1/5/15/60 min and method, headers, body, expected status, response-contains (Pages/Uptime.hs intervalOptions, validUptime; PrometheusScrapeConfigs.UptimeSpec);
 # two failed probes open a downtime issue, the next success resolves it (Uptime.downtimeAfter = 2, BackgroundJobs.applyUptimeResult);
@@ -13,8 +13,8 @@ tone: warning
 h1: "Uptime checks, with the probe that failed"
 pitch: "monoscope requests your URLs on a schedule, checks the status code and the body, and opens an issue when two probes in a row fail. Each probe is a span you can query."
 playground: monitors
-hero_shot: monitors
-hero_frame: "app.monoscope.tech / monitors"
+hero_shot: uptime-check
+hero_frame: "app.monoscope.tech / monitors / uptime"
 art: page-uptime-monitoring.webp
 sections:
   - id: checks
@@ -33,6 +33,8 @@ sections:
       - title: "From the locations you pick"
         icon: map-pin
         body: "Checks run from the deployment's region by default, or from any probe location that has a worker."
+    shot: uptime
+    frame: "app.monoscope.tech / monitors / uptime"
     link: /docs/dashboard/dashboard-pages/monitors/#Uptime-Checks
     link_label: "Add an uptime check"
   - id: probes
