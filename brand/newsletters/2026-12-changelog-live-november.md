@@ -8,11 +8,11 @@
 | Send | Mon Nov 30 or Tue Dec 1, around 12:00 CET. Reminder on Dec 3 at 12:00 CET (2 h before) to non-registrants only if Kit can segment by link click. |
 | Register | https://luma.com/15xpwl3v |
 | Site page | https://monoscopehq.com/events/changelog-live-2026-12/ |
-| Status | Draft only. The founder sends it. |
+| Status | Kit draft created: https://app.kit.com/campaigns/27341230/draft (unsent). Luma cover: brand/events/2026-12-changelog-live-luma-cover.jpg |
 
 ---
 
-![Changelog Live, Dec 3](COVER_URL)
+![Changelog Live, Dec 3: routines, impact reviews with proofs, and auto-fix](https://monoscopehq.com/events/changelog-live-2026-12/cover.jpg)
 
 Hi {{ subscriber.first_name | default: "there" }},
 

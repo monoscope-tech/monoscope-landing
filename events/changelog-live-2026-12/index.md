@@ -12,6 +12,8 @@ end: 2026-12-03T15:00:00Z
 time: "9:00 AM EST · 14:00 UTC"
 duration: 1 hour
 location: Online
+banner: banner.webp
+banner_alt: "Changelog Live, November release: routines, impact reviews with proofs, and auto-fix. Thursday December 3, 9:00 AM EST"
 hosts: [victoria, anthony]
 register: "https://luma.com/15xpwl3v"
 recording: ""
