@@ -1,6 +1,5 @@
 ---
-# NOTE: Screenshots needed: Infrastructure Hosts list, a host's detail, Containers, Kubernetes and the Host Map. None exists in assets/img/product, so the hero and those chapters have no shot; the metrics chapter reuses the metrics explorer shot. The art reuses page-opentelemetry.webp until a dedicated strip exists.
-# NOTE: The secondary hero link points to the setup docs (docs:) because it wasn't confirmed that the demo project reports hosts or containers.
+# Shots: infra-containers (hero), infra-hosts, infra-kubernetes, captured 2026-11-28 from the public demo, which reports 3 hosts and 49 containers. The art reuses page-opentelemetry.webp until a dedicated strip exists.
 # UNVERIFIED:
 # - Kafka: there is a collector guide (docs/sdks/infrastructure/kafka: kafka_metrics brokers/topics/consumers, JMX via Prometheus, server logs) but no Kafka dashboard template or Kafka-specific page in monoscope, so the copy calls it a collector setup only.
 # Verified: host detail "Recent logs" with "Open logs in Explorer" (src/Pages/Infrastructure.hs host-logs section); Hosts, Containers, Images, Kubernetes and Host Map pages (monoscope src/Web/Links.hs hostsGetH..hostMapGetH, src/Pages/Infrastructure.hs);
@@ -13,7 +12,9 @@ eyebrow: "Infrastructure monitoring"
 tone: success
 h1: "Hosts, containers and clusters, next to the requests they serve"
 pitch: "The OpenTelemetry Collector sends host, container and Kubernetes metrics and logs. monoscope builds an inventory from them, and the same project holds the traces and requests those machines handled."
-docs: /docs/sdks/infrastructure/
+playground: infrastructure/containers
+hero_shot: infra-containers
+hero_frame: "app.monoscope.tech / infrastructure / containers"
 art: page-opentelemetry.webp
 sections:
   - id: hosts
@@ -32,6 +33,8 @@ sections:
       - title: "Logs one click away"
         icon: align-left
         body: "A host's logs open in the Explorer, next to the traces of the services on it."
+    shot: infra-hosts
+    frame: "app.monoscope.tech / infrastructure / hosts"
     link: /docs/dashboard/dashboard-pages/infrastructure/
     link_label: "Infrastructure pages"
   - id: containers
@@ -50,6 +53,8 @@ sections:
       - title: "Images in use"
         icon: copy
         body: "The Images page lists the container images and tags running across your hosts."
+    shot: infra-kubernetes
+    frame: "app.monoscope.tech / infrastructure / kubernetes"
     link: /docs/sdks/infrastructure/kubernetes/
     link_label: "Monitor Kubernetes"
   - id: metrics

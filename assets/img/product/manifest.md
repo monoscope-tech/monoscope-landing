@@ -2,7 +2,7 @@
 
 Captured from the public demo project (`https://app.monoscope.tech/p/00000000-0000-0000-0000-000000000000`) with `scripts/capture-product-shots.mjs`. Viewport 1440×900 at 2x (2880×1800 WebP, `cwebp -q 80 -m 6 -sharp_yuv`; rows not marked "(recaptured)" are from the first capture and used `-q 86`), timezone UTC. Every shot exists as `<name>-dark.webp` and `<name>-light.webp`; the theme is set with the app's `theme` cookie. All shots are full-viewport (no crop) and keep the sidebar and header.
 
-The script hides the demo-only "Book Demo" / "Start Free Trial" header buttons, chat widgets and toasts. Refresh everything with `node scripts/capture-product-shots.mjs`, or refresh single shots with `node scripts/capture-product-shots.mjs trace issues`.
+The script hides the demo-only "Book Demo" / "Start Free Trial" header buttons, chat widgets and toasts. Refresh everything with `node scripts/capture-product-shots.mjs` (set `MONOSCOPE_HOST=http://localhost:8080` to shoot a local app), or refresh single shots with `node scripts/capture-product-shots.mjs trace issues`.
 
 | name | URL path (under `/p/<demo>`) | what it shows | interaction | captured |
 | --- | --- | --- | --- | --- |
@@ -19,6 +19,10 @@ The script hides the demo-only "Book Demo" / "Start Free Trial" header buttons, 
 | ai-chat | `/ai/757db319-a5b3-431c-bd47-bedb08f33cf3` | AI conversation "Investigate Telemetry, Flagd, and Disk Pressure Alerts": a findings list, an inline bar chart of errors by service, and "8 tool calls" | scrolled the thread down 100px so the chart is in full view (the user's prompt scrolls out) | 2026-10-29 |
 | routines | `/ai/routines` | Routines: 3 installed daily routines (error spikes, faulty metrics, today's logs) with Pause / Send to Slack, plus recent successful runs | none | 2026-10-29 |
 | monitors | `/monitors` | Monitors list: 4 active monitors with KQL queries, schedules, last run and alert/warn thresholds, one alerting | none | 2026-10-29 |
+| infra-hosts | `/infrastructure/hosts` | Infrastructure, Hosts: 3 Linux VPS hosts with CPU, memory and storage bars, container counts, Kubernetes/OpenTelemetry integration badges | none | 2026-11-28 |
+| infra-containers | `/infrastructure/containers` | Infrastructure, Containers: 49 containers across 3 nodes with CPU, memory against limits (red over 85%), restarts and ready state; runtime/cluster/namespace/node/image facets | none | 2026-11-28 |
+| infra-kubernetes | `/infrastructure/kubernetes` | Infrastructure, Kubernetes, Pods: 39 pods with status (one "Not ready"), namespace, CPU, memory against limit, restarts | none | 2026-11-28 |
+| infra-host-map | `/infrastructure/host-map` | Host map, 3 hosts filled by memory use. Sparse with only 3 hosts; not used on a page | none | 2026-11-28 |
 | api-catalog | `/api_catalog` | API Catalog, incoming: hosts with 24h event counts, last seen, activity bars, Logs / API docs links | none | 2026-10-29 |
 | metrics | `/metrics` | Metrics explorer, Charts view: grid of metric charts (memory pools, routing, browser web vitals) with group-by pickers | none | 2026-10-29 |
 | service-map | `/service_map` | Service map: 34 services and 51 dependencies, left-to-right request flow, per-node error rate, latency and req/s, one dependency group flagged with errors | dragged the canvas 55px down so the first column clears the "Requests flow left to right" chip | 2026-10-29 (recaptured) |

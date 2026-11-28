@@ -1,0 +1,57 @@
+# Invite: Changelog Live, November release (Kit + Luma)
+
+| Field | Value |
+|---|---|
+| Subject | `[···] Live Dec 3: from alert to merged fix` |
+| Preview text | Routines, impact reviews with proofs, and auto-fix, shown on real data. 1 hour, free. |
+| From | Monoscope Team |
+| Send | Mon Nov 30 or Tue Dec 1, around 12:00 CET. Reminder on Dec 3 at 12:00 CET (2 h before) to non-registrants only if Kit can segment by link click. |
+| Register | https://luma.com/15xpwl3v |
+| Site page | https://monoscopehq.com/events/changelog-live-2026-12/ |
+| Status | Draft only. The founder sends it. |
+
+---
+
+![Changelog Live, Dec 3](COVER_URL)
+
+Hi {{ subscriber.first_name | default: "there" }},
+
+On **Thursday, December 3 at 9:00 AM EST (15:00 CET)**, Victoria and I will show what shipped in monoscope in November, live, in a real project. One hour, free, with time for your questions.
+
+Three features, one path from "something's wrong" to a merged fix:
+
+**Routines.** AI reviews that run on a schedule. One checks for errors that came back after a deploy, another for services that stopped sending data. Each posts what it found, with the queries behind it.
+
+**Impact reviews and proofs.** On every pull request, monoscope reads the diff against production telemetry and flags reliability and performance risks. When a change needs evidence, comment `@monoscope prove it` and it runs the same request, test or browser flow on the base branch and on your branch, and records the before and after.
+
+**Auto-fix.** The AI SRE reads the failing request, finds the cause and opens a pull request with the fix.
+
+We'll take one real incident from alert to merged PR. Bring a setup question too: we'd rather debug it on the call than guess.
+
+**[Save your seat →](https://luma.com/15xpwl3v)**
+
+Can't make it? Register anyway and we'll send you the recording.
+
+Anthony
+
+---
+
+## Luma "Invite guests" message
+
+> Victoria and I are showing what shipped in monoscope in November, live: routines, impact reviews with proofs, and auto-fix, from alert to merged PR on real data. Thursday Dec 3, 9:00 AM EST, one hour, free. Register and you'll get the recording even if you can't make it. — Anthony
+
+## Luma description (paste into the event)
+
+Every month the engineers who build monoscope show what shipped, live, in a real project. This month: three features that take an issue from "something's wrong" to a merged fix.
+
+- **Routines:** AI reviews that run on a schedule. One checks for errors that came back after a deploy, another for services that stopped sending data. Each posts what it found, with the queries behind it.
+- **Impact reviews and proofs:** on every pull request, monoscope reads the diff against production telemetry and flags reliability and performance risks. When a change needs evidence, comment "@monoscope prove it" and it runs the same request, test or browser flow on the base branch and on your branch, in separate VMs, and records the before and after.
+- **Auto-fix:** the AI SRE reads the failing request, finds the cause and opens a pull request with the fix.
+
+We'll take one real incident from alert to merged PR, then answer your questions live. Bring a setup question too.
+
+Free. Everyone who registers gets the recording.
+
+Hosts: Victoria Lee and Anthony Alaribe (founder of monoscope).
+
+Suggested Luma title: **monoscope Changelog Live: routines, impact reviews with proofs, and auto-fix**

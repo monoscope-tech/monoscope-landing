@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 const { chromium } = await import(join(execSync('npm root -g').toString().trim(), 'playwright/index.mjs'));
 
-const HOST = 'https://app.monoscope.tech';
+const HOST = process.env.MONOSCOPE_HOST || 'https://app.monoscope.tech'; // e.g. http://localhost:8080
 const P = `${HOST}/p/00000000-0000-0000-0000-000000000000`;
 const OUT = new URL('../assets/img/product/', import.meta.url).pathname;
 const TMP = mkdtempSync(join(tmpdir(), 'shots-'));
@@ -15,7 +15,7 @@ const MAX_BYTES = 400 * 1024;
 
 // Demo-only CTAs, chat widgets, toasts and a demo-specific Slack auth warning are hidden.
 const HIDE_CSS = `
-  a[href*="calendar.app.google"], a[href="/login"], #intercom-container, .intercom-lightweight-app,
+  a[href*="calendar.app.google"], a[href^="/login"], #intercom-container, .intercom-lightweight-app,
   [id^="posthog"], .PostHogSurvey, #toast-container, .toast, [data-sonner-toaster] { display: none !important; }
   * { caret-color: transparent !important; }`;
 
@@ -62,6 +62,10 @@ const shots = [
     act: async pg => { await pg.mouse.move(720, 400); await pg.mouse.wheel(0, 100); } },
   { name: 'routines', path: '/ai/routines' },
   { name: 'monitors', path: '/monitors' },
+  { name: 'infra-hosts', path: '/infrastructure/hosts' },
+  { name: 'infra-containers', path: '/infrastructure/containers' },
+  { name: 'infra-kubernetes', path: '/infrastructure/kubernetes' },
+  { name: 'infra-host-map', path: '/infrastructure/host-map' },
   { name: 'api-catalog', path: '/api_catalog' },
   { name: 'metrics', path: '/metrics' },
   { name: 'service-map', path: '/service_map', // pan down so the first node clears the "Requests flow left to right" chip
@@ -93,7 +97,7 @@ async function settle(pg) {
 async function capture(theme, only) {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, timezoneId: 'UTC' });
-  await ctx.addCookies([{ name: 'theme', value: theme, domain: 'app.monoscope.tech', path: '/' }]);
+  await ctx.addCookies([{ name: 'theme', value: theme, domain: new URL(HOST).hostname, path: '/' }]);
   for (const s of shots.filter(s => !only.length || only.includes(s.name))) {
     const pg = await ctx.newPage();
     try {
