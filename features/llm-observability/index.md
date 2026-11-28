@@ -1,5 +1,5 @@
 ---
-# Shots: llm-conversations (hero) and llm-conversation, captured 2026-11-28 from the past3 project (monoscope's own agents); the 'talstack' service name is masked as 'checkout-api'. The art reuses page-ai-sre.webp until a dedicated strip exists.
+# Shots: llm-conversations (hero) and llm-conversation, captured 2026-11-28 from the past3 project (monoscope's own agents); the 'talstack' service name is masked as 'checkout-api'.
 # NOTE: The secondary hero link points to the setup docs (docs:) because it wasn't confirmed that the demo project has GenAI data.
 # Verified: "Ask AI about this conversation" posts to the app-wide AI dock (src/Pages/LLM.hs askAi_), which the founder confirmed is the AI SRE (2026-11-28).
 # Verified: dialect mapping onto OTel GenAI at ingest for OpenInference, OpenLLMetry/Traceloop, Vercel AI SDK, Langfuse, Claude Code (monoscope src/Pkg/GenAI.hs header, markers);
@@ -15,7 +15,7 @@ pitch: "monoscope turns the GenAI spans your agents emit into conversations: eac
 docs: /docs/sdks/llm-observability/
 hero_shot: llm-conversations
 hero_frame: "app.monoscope.tech / llm"
-art: page-ai-sre.webp
+art: page-llm.webp
 sections:
   - id: conversations
     icon: align-left

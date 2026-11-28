@@ -1,5 +1,5 @@
 ---
-# Shots: infra-containers (hero), infra-hosts, infra-kubernetes, captured 2026-11-28 from the public demo, which reports 3 hosts and 49 containers. The art reuses page-opentelemetry.webp until a dedicated strip exists.
+# Shots: infra-containers (hero), infra-hosts, infra-kubernetes, captured 2026-11-28 from the public demo, which reports 3 hosts and 49 containers.
 # UNVERIFIED:
 # - Kafka: there is a collector guide (docs/sdks/infrastructure/kafka: kafka_metrics brokers/topics/consumers, JMX via Prometheus, server logs) but no Kafka dashboard template or Kafka-specific page in monoscope, so the copy calls it a collector setup only.
 # Verified: host detail "Recent logs" with "Open logs in Explorer" (src/Pages/Infrastructure.hs host-logs section); Hosts, Containers, Images, Kubernetes and Host Map pages (monoscope src/Web/Links.hs hostsGetH..hostMapGetH, src/Pages/Infrastructure.hs);
@@ -15,7 +15,7 @@ pitch: "The OpenTelemetry Collector sends host, container and Kubernetes metrics
 playground: infrastructure/containers
 hero_shot: infra-containers
 hero_frame: "app.monoscope.tech / infrastructure / containers"
-art: page-opentelemetry.webp
+art: page-infrastructure.webp
 sections:
   - id: hosts
     icon: server
