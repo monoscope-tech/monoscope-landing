@@ -150,10 +150,10 @@ monoscope auth login
 monoscope send-event -m "Hello from monoscope"
 ```
 
-Open **Log Explorer** in monoscope and search for `"Hello from monoscope"`. The event shows in a few seconds. Then send some requests to your application. Its logs, traces and requests show in the same place.
+Open **Explorer** in monoscope and search for `"Hello from monoscope"`. The event shows in a few seconds. Then send some requests to your application. Its logs, traces and requests show in the same place.
 
 ```=html
-{% render "docs/components/shot", name: "log-explorer", alt: "Log Explorer in monoscope, with a chart of events over time above a list of logs and spans" %}
+{% render "docs/components/shot", name: "log-explorer", alt: "Explorer in monoscope, with a chart of events over time above a list of logs and spans" %}
 ```
 
 To test the pipeline with more data, send synthetic traces:
@@ -192,7 +192,7 @@ If the CLI event arrives but application events do not, inspect the application 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 not-prose">
   <a href="/docs/dashboard/" class="docs-card rounded-lg">
     <p><i class="fa-solid fa-chart-line"></i><span class="text-2xl">Find Your Way Around</span></p>
-    <span>Log Explorer, issues, monitors, dashboards and the API catalog.</span>
+    <span>Explorer, issues, monitors, dashboards and the API catalog.</span>
   </a>
   <a href="/docs/ai/" class="docs-card rounded-lg">
     <p><i class="fa-solid fa-terminal"></i><span class="text-2xl">CLI, Skills and MCP</span></p>

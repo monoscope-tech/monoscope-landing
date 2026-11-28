@@ -299,7 +299,7 @@ app.MapGet("/error-tracking", async context =>
 
 ## Monitoring Outgoing Requests
 
-Outgoing requests are external API calls you make from your API. By default, monoscope monitors all requests users make from your application and they will all appear in the [Log Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"} page. To see only outgoing requests, open the **Outgoing** tab of the [API Catalog](/docs/dashboard/dashboard-pages/api-catalog/). Each outgoing request links to the incoming request that triggered it.
+Outgoing requests are external API calls you make from your API. By default, monoscope monitors all requests users make from your application and they will all appear in the [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"} page. To see only outgoing requests, open the **Outgoing** tab of the [API Catalog](/docs/dashboard/dashboard-pages/api-catalog/). Each outgoing request links to the incoming request that triggered it.
 
 To monitor outgoing HTTP requests, use the `APIToolkitObservingHandler()` handler. Here's an example of the outgoing requests configuration with this SDK on a sample `/monitor-requests` endpoint that makes an asynchronous `HttpClient` GET request to a sample public endpoint URL.
 
@@ -402,7 +402,7 @@ For one-shot console hosts (`Host.CreateApplicationBuilder` followed by a single
 
 ## Next Steps
 
-- Send a few requests to your application. Then open **Log Explorer** in [monoscope](https://app.monoscope.tech) to see the requests, logs and traces.
+- Send a few requests to your application. Then open **Explorer** in [monoscope](https://app.monoscope.tech) to see the requests, logs and traces.
 - [Find your way around the dashboard](/docs/dashboard/): issues, monitors, dashboards and the API catalog.
 - [Investigate from your terminal or your agent](/docs/ai/) with the CLI, the skills and the MCP server.
 

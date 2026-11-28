@@ -26,7 +26,7 @@ ID=$(monoscope logs search 'severity.text=="error"' \
 
 # 3. Pull the surrounding 5 minutes — every trace, every service touched.
 monoscope events context --window 5m --summary \
-  --at "$(monoscope events get "$ID" | jq -r .timestamp)"
+  --at "$(monoscope events get "$ID" | jq -r '.events[0].timestamp')"
 ```
 
 Every command emits stable JSON, surfaces the server's actual error

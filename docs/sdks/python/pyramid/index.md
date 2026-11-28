@@ -354,7 +354,7 @@ def me_view(request):
 
 ## Monitoring HTTPX requests
 
-Outgoing requests are external API calls you make from your API. By default, Monoscope monitors all requests users make from your application and they will all appear in the [Log Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"} page. To see only outgoing requests, open the **Outgoing** tab of the [API Catalog](/docs/dashboard/dashboard-pages/api-catalog/). Each outgoing request links to the incoming request that triggered it.
+Outgoing requests are external API calls you make from your API. By default, Monoscope monitors all requests users make from your application and they will all appear in the [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"} page. To see only outgoing requests, open the **Outgoing** tab of the [API Catalog](/docs/dashboard/dashboard-pages/api-catalog/). Each outgoing request links to the incoming request that triggered it.
 
 To monitor outgoing HTTP requests from your application, use the `observe_request()` function from the `monoscope_pyramid` module, passing in the `request` argument, like so:
 
@@ -438,7 +438,7 @@ For console scripts and other one-shot processes, call `trace.get_tracer_provide
 
 ## Next Steps
 
-- Send a few requests to your application. Then open **Log Explorer** in [monoscope](https://app.monoscope.tech) to see the requests, logs and traces.
+- Send a few requests to your application. Then open **Explorer** in [monoscope](https://app.monoscope.tech) to see the requests, logs and traces.
 - [Find your way around the dashboard](/docs/dashboard/): issues, monitors, dashboards and the API catalog.
 - [Investigate from your terminal or your agent](/docs/ai/) with the CLI, the skills and the MCP server.
 

@@ -122,7 +122,7 @@ The SDK flushes spans when the PHP process shuts down.
 
 ## Next Steps
 
-- Send a few requests to your application. Then open **Log Explorer** in [monoscope](https://app.monoscope.tech) to see the requests, logs and traces.
+- Send a few requests to your application. Then open **Explorer** in [monoscope](https://app.monoscope.tech) to see the requests, logs and traces.
 - [Find your way around the dashboard](/docs/dashboard/): issues, monitors, dashboards and the API catalog.
 - [Investigate from your terminal or your agent](/docs/ai/) with the CLI, the skills and the MCP server.
 

@@ -1,7 +1,7 @@
 ---
 # NOTE: Screenshots needed: the LLM & Agents conversation list, a conversation transcript with its timeline, the Signals tab and the LLM & Agents dashboard. No existing shot shows them, so no chapter has a shot and the hero has none. The art reuses page-ai-sre.webp until a dedicated strip exists.
 # NOTE: The secondary hero link points to the setup docs (docs:) because it wasn't confirmed that the demo project has GenAI data.
-# UNVERIFIED: whether "Ask AI" from a conversation runs the same assistant as the AI SRE page; docs/dashboard/dashboard-pages/llm-agents says it "starts an investigation with the conversation as context", so the copy stays at that.
+# Verified: "Ask AI about this conversation" posts to the app-wide AI dock (src/Pages/LLM.hs askAi_), which the founder confirmed is the AI SRE (2026-11-28).
 # Verified: dialect mapping onto OTel GenAI at ingest for OpenInference, OpenLLMetry/Traceloop, Vercel AI SDK, Langfuse, Claude Code (monoscope src/Pkg/GenAI.hs header, markers);
 # cost = SDK-reported gen_ai.usage.cost, else estimated from a LiteLLM-derived price table of 1,000+ models with cache-read/write rates (Pkg/GenAI.hs prices, lookupPrice, estimateCost);
 # six built-in signals Tool error, Model error, Truncated, Filtered, Repeated tool call, Context >=80% (src/Pages/LLM.hs Signal, signalLabel); custom judged signals and topics (LLM.hs Judged, llmSignalPostH, topicsOf);
@@ -28,9 +28,9 @@ sections:
       - title: "The rest of the request"
         icon: activity
         body: "The Open trace button shows the HTTP, database and queue spans around the model calls, in one waterfall."
-      - title: "Ask AI about it"
+      - title: "Ask the AI SRE"
         icon: zap
-        body: "One click starts an investigation with the conversation as context, and the assistant explains what happened."
+        body: "One click hands the conversation to the AI SRE, which explains what the user wanted, where the agent went wrong and what drove the cost."
     link: /docs/dashboard/dashboard-pages/llm-agents/
     link_label: "Investigate a conversation"
   - id: cost

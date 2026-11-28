@@ -42,7 +42,7 @@ ID=$(monoscope logs search 'severity.text=="error"' \
 # 3. Context. --summary adds a per-trace breakdown — answers "which other
 #    services were impacted in the same window?".
 monoscope events context --window 5m --summary \
-  --at "$(monoscope events get "$ID" | jq -r .timestamp)" \
+  --at "$(monoscope events get "$ID" | jq -r '.events[0].timestamp')" \
   | jq '.traces | sort_by(-.error_count) | .[0:3]'
 
 # 4. Triage. Acknowledge the open issues you've now formed a hypothesis for.
@@ -59,7 +59,7 @@ Each line consumes the previous line's JSON. No human glue in the middle.
 |---|---|
 | `facets [FIELD]` | `{<field_path>: [{value, count}, ...]}` |
 | `events search` (and `logs`/`traces`) | `{events: [...], count, has_more, cursor}` |
-| `events get` | a single event object |
+| `events get` | `{events, count, has_more}`; with `--at`, a single event object |
 | `events context --summary` | `{events, count, traces: [{trace_id, services, span_count, error_count}]}` |
 | `services list` | `{services: [{name, events, last_seen}], count}` |
 | `<resource> list` (`issues`, `monitors`, `dashboards`, `api-keys`, `teams`, `members`, `endpoints`, `log-patterns`) | `{data: [...], pagination: {has_more, total, cursor, page, per_page}}` |

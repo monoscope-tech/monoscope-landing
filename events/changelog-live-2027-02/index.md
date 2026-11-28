@@ -1,18 +1,18 @@
 ---
 title: "Changelog Live, February 2027: what shipped in January 2027"
-description: "The monoscope team demos what shipped in January 2027, shows what's next on the roadmap and answers questions live. Online, 30 minutes."
+description: "The monoscope team demos what shipped in January 2027, shows what's next on the roadmap and answers questions live. Online, 1 hour."
 layout: default/event.liquid
 series: changelog-live
 type: changelog
 kind: Changelog Live
 headline: "What shipped in January 2027"
 date: 2027-02-04
-start: 2027-02-04T16:00:00Z
-end: 2027-02-04T16:30:00Z
-time: "16:00 UTC"
-duration: 30 min
+start: 2027-02-04T14:00:00Z
+end: 2027-02-04T15:00:00Z
+time: "9:00 AM EST · 14:00 UTC"
+duration: 1 hour
 location: Online
-hosts: [anthony]
+hosts: [victoria, anthony]
 register: ""
 recording: ""
 agenda:

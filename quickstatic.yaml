@@ -48,6 +48,9 @@ authors:
   elliot:
     name: "Elliot Brenya Sarfo"
     picture: "https://avatars.githubusercontent.com/u/66503402?v=4"
+  victoria:
+    name: "Victoria Lee"
+    picture: "https://cdn.lu.ma/avatars-default/avatar_26.png"
   patrick:
     name: "Patrick Odey"
     picture: "https://avatars.githubusercontent.com/u/44481680?s=96&v=4"
@@ -71,7 +74,7 @@ event_series:
     tone: brand
     icon: repeat
     cadence: First Thursday of every month
-    time: "16:00 UTC · 30 min"
+    time: "9:00 AM EST · 14:00 UTC · 1 hour"
     blurb: "Every month the engineers who built it demo what shipped in monoscope, show what's next on the roadmap and answer questions live."
   - slug: community-calls
     title: Community Call

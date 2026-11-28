@@ -128,7 +128,7 @@ Then pull the 5 minutes around the error. `--summary` adds one row per trace wit
 
 ```sh
 monoscope events context --window 5m --summary \
-  --at "$(monoscope events get "$ID" | jq -r .timestamp)"
+  --at "$(monoscope events get "$ID" | jq -r '.events[0].timestamp')"
 ```
 
 To check the blast radius over time, chart the errors per minute:

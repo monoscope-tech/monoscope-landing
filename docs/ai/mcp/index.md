@@ -35,7 +35,14 @@ process.
 
 ### Claude Code
 
-Add to `~/.claude.json`:
+Add the server with one command:
+
+```sh
+claude mcp add --transport http monoscope https://api.monoscope.tech/api/v1/mcp \
+  --header "Authorization: Bearer YOUR_API_KEY"
+```
+
+To share the server with your team, put it in the repo's `.mcp.json` and reference `${MONOSCOPE_API_KEY}` in the header, so each person uses their own key. You can also add the same `mcpServers` entry to `~/.claude.json` by hand:
 
 ```json
 {
@@ -50,7 +57,7 @@ Add to `~/.claude.json`:
 }
 ```
 
-Restart Claude Code. Run `/mcp` to confirm `monoscope` appears with its
+Run `/mcp` in Claude Code to confirm `monoscope` appears with its
 tool catalog. Then ask in natural language — `which services have the
 most errors right now?`, `mute the high-CPU alert for an hour`, `analyze
 issue 9f2c3d…` — Claude picks the right tool.

@@ -349,7 +349,7 @@ Route::get('/user', function (Request $request) {
 
 ## Monitoring Outgoing Requests
 
-Outgoing requests are external API calls you make from your API. By default, monoscope monitors all requests that your application makes, and they appear on the [Log Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"} page. To see only outgoing requests, open the **Outgoing** tab of the [API Catalog](/docs/dashboard/dashboard-pages/api-catalog/). Each outgoing request links to the incoming request that triggered it.
+Outgoing requests are external API calls you make from your API. By default, monoscope monitors all requests that your application makes, and they appear on the [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"} page. To see only outgoing requests, open the **Outgoing** tab of the [API Catalog](/docs/dashboard/dashboard-pages/api-catalog/). Each outgoing request links to the incoming request that triggered it.
 
 To monitor outgoing HTTP requests from your application, call the `observeGuzzle` method of the `APIToolkitLaravel` class with the `$request` and an `$options` array:
 
@@ -437,7 +437,7 @@ For scheduled tasks (`Schedule::call(...)`) and Artisan commands, wrap the handl
 
 ## Next Steps
 
-- Send a few requests to your application. Then open **Log Explorer** in [monoscope](https://app.monoscope.tech) to see the requests, logs and traces.
+- Send a few requests to your application. Then open **Explorer** in [monoscope](https://app.monoscope.tech) to see the requests, logs and traces.
 - [Find your way around the dashboard](/docs/dashboard/): issues, monitors, dashboards and the API catalog.
 - [Investigate from your terminal or your agent](/docs/ai/) with the CLI, the skills and the MCP server.
 

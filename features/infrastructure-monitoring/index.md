@@ -3,8 +3,7 @@
 # NOTE: The secondary hero link points to the setup docs (docs:) because it wasn't confirmed that the demo project reports hosts or containers.
 # UNVERIFIED:
 # - Kafka: there is a collector guide (docs/sdks/infrastructure/kafka: kafka_metrics brokers/topics/consumers, JMX via Prometheus, server logs) but no Kafka dashboard template or Kafka-specific page in monoscope, so the copy calls it a collector setup only.
-# - "Open logs in Explorer" from a host and the host detail's "metrics and recent logs" are from docs/dashboard/dashboard-pages/infrastructure only.
-# Verified: Hosts, Containers, Images, Kubernetes and Host Map pages (monoscope src/Web/Links.hs hostsGetH..hostMapGetH, src/Pages/Infrastructure.hs);
+# Verified: host detail "Recent logs" with "Open logs in Explorer" (src/Pages/Infrastructure.hs host-logs section); Hosts, Containers, Images, Kubernetes and Host Map pages (monoscope src/Web/Links.hs hostsGetH..hostMapGetH, src/Pages/Infrastructure.hs);
 # provider/region/OS/integration filters and group-by (Infrastructure.hs HostFilters, HostGroup); container CPU and memory against limits and cumulative restarts (src/Pages/Containers.hs);
 # dashboard templates Host / System Metrics, Docker Containers, Kubernetes, OpenTelemetry Collector (static/public/dashboards/host-prometheus.yaml, docker.yaml, kubernetes.yaml, opentelemetry-collector.yaml);
 # Prometheus scraping without a collector at 1/5/15/60 min (docs/dashboard/settings-pages/prometheus); collector receivers per platform (docs/sdks/infrastructure/*).

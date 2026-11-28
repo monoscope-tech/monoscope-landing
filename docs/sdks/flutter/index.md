@@ -403,7 +403,7 @@ WidgetsBinding.instance.addObserver(_LifecycleObserver());
    ```
 
 3. Tap the button, then send the app to the background to flush.
-4. Open the [monoscope dashboard](https://app.monoscope.tech) — you should see the `flutter.error` span in the **Log Explorer** and a corresponding entry in **Issues**, with `exception.type = StateError` and the terse stack trace.
+4. Open the [monoscope dashboard](https://app.monoscope.tech) — you should see the `flutter.error` span in the **Explorer** and a corresponding entry in **Issues**, with `exception.type = StateError` and the terse stack trace.
 
 ```=html
 <div class="callout">
@@ -414,6 +414,6 @@ WidgetsBinding.instance.addObserver(_LifecycleObserver());
 
 ## Next Steps
 
-- Send a few requests to your application. Then open **Log Explorer** in [monoscope](https://app.monoscope.tech) to see the requests, logs and traces.
+- Send a few requests to your application. Then open **Explorer** in [monoscope](https://app.monoscope.tech) to see the requests, logs and traces.
 - [Find your way around the dashboard](/docs/dashboard/): issues, monitors, dashboards and the API catalog.
 - [Investigate from your terminal or your agent](/docs/ai/) with the CLI, the skills and the MCP server.

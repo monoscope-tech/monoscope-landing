@@ -201,6 +201,8 @@ monoscope share-link create \
   --type log
 ```
 
+`--type` is the kind of event: `request` (the default), `log` or `span`. Use the one that matches the event you are sharing.
+
 Returns `{id, url}` — a 48-hour read-only link that opens for anyone, no
 account required. Useful for incident reports and bug tickets.
 

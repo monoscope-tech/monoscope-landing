@@ -102,7 +102,7 @@ const monoscopeClient = Monoscope.NewClient({
 app.use(monoscopeClient.middleware);
 
 app.get("/", async (req, res) => {
-  // This axios request is monitored and appears in the monoscope Log Explorer
+  // This axios request is monitored and appears in the monoscope Explorer
   const response = await axios.get(
     "https://jsonplaceholder.typicode.com/todos/1"
   );
@@ -388,7 +388,7 @@ Same pattern works for `node-cron`, Agenda, raw `setInterval`, or any custom wor
 
 ## Next Steps
 
-- Send a few requests to your application. Then open **Log Explorer** in [monoscope](https://app.monoscope.tech) to see the requests, logs and traces.
+- Send a few requests to your application. Then open **Explorer** in [monoscope](https://app.monoscope.tech) to see the requests, logs and traces.
 - [Find your way around the dashboard](/docs/dashboard/): issues, monitors, dashboards and the API catalog.
 - [Investigate from your terminal or your agent](/docs/ai/) with the CLI, the skills and the MCP server.
 

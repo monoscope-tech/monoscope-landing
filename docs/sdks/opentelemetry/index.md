@@ -414,7 +414,7 @@ After configuring your application:
 
 1. Start your application with the `OTEL_*` environment variables set
 2. Send a few requests to your service
-3. Open the [monoscope dashboard](https://app.monoscope.tech) and check the **Log Explorer** — your traces should appear within a few seconds
+3. Open the [monoscope dashboard](https://app.monoscope.tech) and check the **Explorer** — your traces should appear within a few seconds
 
 You can also use **telemetrygen** to verify your setup independently. See the [Quick Test section](/docs/onboarding/#check-that-events-arrive) in the onboarding guide.
 
@@ -431,6 +431,6 @@ A trace exporter does not export application logs or metrics by itself. Configur
 
 ## Next Steps
 
-- Send a few requests to your application. Then open **Log Explorer** in [monoscope](https://app.monoscope.tech) to see the requests, logs and traces.
+- Send a few requests to your application. Then open **Explorer** in [monoscope](https://app.monoscope.tech) to see the requests, logs and traces.
 - [Find your way around the dashboard](/docs/dashboard/): issues, monitors, dashboards and the API catalog.
 - [Investigate from your terminal or your agent](/docs/ai/) with the CLI, the skills and the MCP server.

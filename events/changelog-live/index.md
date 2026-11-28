@@ -1,6 +1,6 @@
 ---
 title: Changelog Live, monoscope's monthly product call
-description: Changelog Live is a free 30-minute monthly call where the monoscope team demos what shipped last month, shows the roadmap and answers questions live.
+description: Changelog Live is a free one-hour monthly call where the monoscope team demos what shipped last month, shows the roadmap and answers questions live.
 layout: default/event-series.liquid
 type: series
 series: changelog-live

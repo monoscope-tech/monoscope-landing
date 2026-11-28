@@ -1,6 +1,6 @@
 ---
 # NOTE: Screenshots needed: the uptime check list and a check's dashboard, a cron monitor, and a published status page. The demo project has no uptime checks ("No uptime checks yet"), so the hero reuses the monitors list (per assets/img/product/manifest.md) and the uptime, cron and status page chapters have no shot.
-# UNVERIFIED: the number of probe locations a customer can pick on Cloud. Models/Apis/Uptime.hs lists 11 regions, but a region is selectable only while a worker serves it (servedRegions), so the copy doesn't give a count.
+# UNVERIFIED: the number of probe locations a customer can pick on Cloud. Models/Apis/Uptime.hs lists 11 regions, but a region is selectable only while a worker serves it (servedRegions), so the copy doesn't give a count. Founder chose to keep the count out (2026-11-28).
 # Verified: intervals 1/5/15/60 min and method, headers, body, expected status, response-contains (Pages/Uptime.hs intervalOptions, validUptime; PrometheusScrapeConfigs.UptimeSpec);
 # two failed probes open a downtime issue, the next success resolves it (Uptime.downtimeAfter = 2, BackgroundJobs.applyUptimeResult);
 # each probe is a client span from service "monoscope-uptime" with cloud.region (BackgroundJobs.emitProbeSpan); 90-day bars (Pages/Uptime.hs barDays);
