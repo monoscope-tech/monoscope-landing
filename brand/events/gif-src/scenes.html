@@ -68,6 +68,7 @@ body{width:800px;height:500px;overflow:hidden;font-family:Inter,sans-serif;color
 .gh .ev .pad{padding:14px}
 .gh .big{font-size:40px}.gh .meter{margin:12px 0 12px}.gh .mono{font-size:12px}
 .gh .add{background:rgba(46,160,67,.2);display:block;margin:0 -14px;padding:0 14px}
+.gh .ava{width:20px;height:20px;border-radius:50%;display:block;outline:1px solid oklch(1 0 0 / .1);outline-offset:-1px}
 </style></head><body>
 <div class="top"><img src="logo_full_color.svg"><span class="step" id="step"></span></div>
 <div class="cap" id="cap"></div>
@@ -104,7 +105,7 @@ const S = {
   'wa': ['Agents', 'WhatsApp · 2/2', 'Or ask from your phone', `<div class="phone"><div class="wh"><span class="av">[··]</span><div><b>monoscope</b><span>agent</span></div></div><div class="msgs">${WA.slice(0, +(q.get('n') || 4)).join('')}</div></div>`],
 };
 
-const ghc = (claim, l, r, sha) => `<div class="gh"><div class="hd"><span class="av">[··]</span><b>monoscope</b><span class="bot">bot</span> commented on this pull request</div>
+const ghc = (claim, l, r, sha) => `<div class="gh"><div class="hd"><img class="ava" src="bot.png"><b>monoscope-bot</b><span class="bot">bot</span> commented on this pull request</div>
 <div class="cl">${claim}<span class="v ok">${CHECK}Matches</span></div>
 <div class="cols"><div class="col"><span class="lb">Merge base</span><div class="ev">${l}</div></div><div class="col"><span class="lb">This PR<code>${sha}</code></span><div class="ev">${r}</div></div></div></div>`;
 const json = (added) => `<div class="pad mono"><span class="d">GET /api/orders/8812 → 200</span><br>{<br>&nbsp;&nbsp;<span class="k">"id"</span>: <span class="n">8812</span>,<br>&nbsp;&nbsp;<span class="k">"status"</span>: <span class="s">"shipped"</span>,<br>&nbsp;&nbsp;<span class="k">"carrier"</span>: <span class="s">"acme"</span>${added ? ',<span class="add">&nbsp;&nbsp;<span class="k">"tracking_id"</span>: <span class="s">"ACM-55120"</span></span>}' : '<br>}'}</div>`;
