@@ -29,7 +29,7 @@ Every month the engineers who build monoscope demo what shipped, live in a real 
 
 ## PR Proofs and Impact Reviews
 
-monoscope runs your pull request on the merge base and on your branch, then posts the evidence as PR comments: screenshots, screen recordings, telemetry and dashboard charts. You see that the UI looks right, the performance improvement is measurable, the API change returns what it should and the CLI change works. [Read the docs](/docs/ai/impact-reviews/).
+monoscope runs your checks on the merge base and on your branch, reads production telemetry for the code you changed, and posts the evidence as PR comments: screenshots, screen recordings, telemetry and dashboard charts. You see that the UI renders as expected, the latency drop holds under the same benchmark, the API returns the right payload and the CLI or migration check passes. [Read the docs](/docs/ai/impact-reviews/).
 
 ![monoscope PR comments with before-and-after evidence for UI, API, performance and CLI changes](proofs.gif)
 

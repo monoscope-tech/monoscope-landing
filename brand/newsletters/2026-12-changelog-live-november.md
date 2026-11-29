@@ -5,7 +5,7 @@
 | Subject      | `[···] Live Dec 3: PR proofs, auto-fix and agents in Slack`                                                                                       |
 | Preview text | November's release, live: PRs that prove themselves, errors that fix themselves, agents in Slack and WhatsApp.                                 |
 | From         | Anthony at monoscope                                                                                                                                   |
-| Send         | Mon Nov 30 or Tue Dec 1, around 12:00 CET. Reminder on Dec 3 at 12:00 CET (2 h before) to non-registrants only if Kit can segment by link click. |
+| Send         | Mon Nov 30 or Tue Dec 1, around 12:00 CET. Reminder on Dec 3 at 13:00 CET (2 h before) to non-registrants only if Kit can segment by link click. |
 | Register     | <https://luma.com/15xpwl3v>                                                                                                                      |
 | Site page    | <https://monoscopehq.com/events/changelog-live-2026-12/>                                                                                         |
 | Status       | Kit draft created: <https://app.kit.com/campaigns/27341230/draft> (unsent). Luma cover: brand/events/2026-12-changelog-live-luma-cover.jpg       |
@@ -16,7 +16,7 @@
 
 Hi {{ subscriber.first_name | default: "there" }},
 
-November was a busy month. We shipped three big things, and this Thursday, **December 3 at 9:00 AM EST (15:00 CET)**, Victoria and I will demo all of them live in a real project. No slides, one hour, with Q&A at the end.
+We shipped three big things in November, and this Thursday, **December 3 at 9:00 AM EST (15:00 CET)**, Victoria and I will demo all of them live in a real project. No slides, one hour, with Q&A at the end.
 
 **[Save your seat →](https://luma.com/15xpwl3v)**
 
@@ -24,12 +24,12 @@ Here's what we'll show:
 
 **1. PR proofs and impact reviews**
 
-monoscope runs your pull request on the merge base and on your branch, then posts the evidence as PR comments: screenshots, screen recordings, telemetry and dashboard charts. You see that:
+monoscope runs your checks on the merge base and on your branch, reads production telemetry for the code you changed, and posts the evidence as PR comments: screenshots, screen recordings, telemetry and dashboard charts. You see that:
 
-- the UI looks the way it should
-- the performance improvement is measurable
-- the API change returns what it should
-- the CLI change works
+- the UI renders as expected
+- the latency drop holds under the same benchmark
+- the API returns the right payload
+- the CLI or migration check passes
 
 ![monoscope PR comments with before-and-after evidence for UI, API, performance and CLI changes](https://monoscopehq.com/events/changelog-live-2026-12/proofs.gif)
 
