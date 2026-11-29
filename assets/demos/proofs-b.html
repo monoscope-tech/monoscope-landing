@@ -1,0 +1,14 @@
+<!-- 02 Prove (lp/b): one pull request, four proofs. The PR description, then monoscope-bot's comments, each check run on the merge base and on the PR side by side: the UI (real screenshots), a benchmark, an API response and a CLI migration check. Zooms in on the first proof and stays in. Brief pass over the merge box. ~18s loop. -->
+<section data-screen="pr" data-src="screens/github-proofs.html"></section>
+
+<script type="application/json" data-storyboard>
+[
+  { "screen": "pr", "wait": 2600 },
+  { "scroll": "#c1", "wait": 1400 },
+  { "zoom": { "to": "#c1 .cm", "scale": 1.35 }, "wait": 3000 },
+  { "scroll": "#c2", "wait": 3000 },
+  { "scroll": "#c3", "wait": 3000 },
+  { "scroll": "#c4", "wait": 3000 },
+  { "scroll": "#merge", "wait": 900 }
+]
+</script>

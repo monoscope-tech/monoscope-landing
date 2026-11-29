@@ -160,8 +160,9 @@
           }
           if (step.swap || step.tab || step.hide || step.reveal || step.focus || step.type || step.scroll) touch();
           if (step.scroll) {
-            const el = find(current, step.scroll), k = stage.getBoundingClientRect().width / W;
+            const el = find(current, step.scroll);
             let sc = el?.parentElement; while (sc && !(sc.scrollHeight > sc.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+            const k = sc ? sc.getBoundingClientRect().height / sc.clientHeight : 1; // stage scale × camera zoom
             sc?.scrollTo({ top: sc.scrollTop + (el.getBoundingClientRect().top - sc.getBoundingClientRect().top) / k - 24, behavior: 'smooth' });
           }
           if (step.hide) current.querySelectorAll(step.hide).forEach(el => el.classList.add('reveal'));

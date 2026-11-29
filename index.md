@@ -126,11 +126,11 @@ sections:
     eyebrow: Prove it
     title: "Keeps the proof, and puts it on every PR"
     lead: "Every request and response is kept, unsampled. Before a pull request merges, monoscope checks it against that record: does it fix the issue, or break something that worked?"
-    demo: "/assets/demos/prove-b.html"
-    frame: app.monoscope.tech / explorer
+    demo: "/assets/demos/proofs-b.html"
+    frame: github.com / pull request
     brief: >-
-      An outgoing request to a supplier API: the request body, the 200 response with
-      its acknowledgement body, the timestamp. End on the share link. 20-25s.
+      The PR description, then monoscope-bot posts four proofs, merge base beside the PR:
+      the UI, a benchmark, an API response and a CLI check. Ends on the merge box. ~20s.
     link: /features/byob-s3/
     link_label: "Query your data"
     bullets:
@@ -397,7 +397,7 @@ capabilities:
     document.body.insertAdjacentHTML('afterbegin', `<a href="#${main.id}" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:rounded-lg focus:bg-bgBase focus:px-4 focus:py-3 focus:text-textStrong focus:shadow-lg">Skip to content</a>`);
   });
 </script>
-<script src="/assets/js/demo-scene.js" data-width="1180" data-height="820" defer></script>
+<script src="/assets/js/demo-scene.js?v=2" data-width="1180" data-height="820" defer></script>
 {% assign preloads = "/assets/demos/know-b.html,/assets/demos/screens-ipad/app.css,/assets/demos/screens-ipad/issues-errors.html" | split: "," %}
 {% for href in preloads %}<link rel="preload" as="fetch" crossorigin href="{{href}}">{% endfor %}
 
@@ -660,37 +660,10 @@ capabilities:
         {% if s.demo %}
         <div class="feature-demo-layout space-y-16 md:space-y-20">
           <div class="relative min-w-0 space-y-6">
-          {% if s.id == 'prove' %}<div class="relative overflow-hidden rounded-xl ring-1 ring-white/10 bg-[#0D1117] text-[#F0F6FC] shadow-[0_24px_64px_-32px_var(--tone-fill)] [font-family:-apple-system,BlinkMacSystemFont,'Segoe_UI','Noto_Sans',Helvetica,Arial,sans-serif] [&_.m]:text-[#9198A1] [&_.b]:border-[#3D444D] [&_code]:font-mono [&_code]:text-[85%] [&_code]:rounded-md [&_code]:bg-[#656C7633] [&_code]:px-[0.4em] [&_code]:py-[0.2em]" role="img" aria-label="GitHub pull request #512: the monoscope bot requests changes, showing production traffic that still needs the tracking_id fallback">
-            <div class="flex items-center gap-3 px-4 py-2.5 border-b b bg-[#010409]"><span class="flex gap-1.5"><i class="block size-3 rounded-full bg-[#FF5F57]"></i><i class="block size-3 rounded-full bg-[#FEBC2E]"></i><i class="block size-3 rounded-full bg-[#28C840]"></i></span><span class="flex-1 rounded-md bg-[#151B23] px-3 py-1 text-center text-[12px] m">github.com/acme/orders-service/pull/512</span></div>
-            <div aria-hidden="true" class="px-5 md:px-6 pt-5 pb-6 text-[14px] leading-[1.5]">
-              <p class="text-[24px] md:text-[28px] font-normal leading-tight">Simplify the Acme webhook handler <span class="m font-light">#512</span></p>
-              <p class="mt-2 flex flex-wrap items-center gap-2 m"><span class="inline-flex items-center gap-1 rounded-full bg-[#238636] px-3 py-[5px] text-sm font-medium text-white"><svg class="size-4" viewBox="0 0 16 16" fill="currentColor"><path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"/></svg>Open</span><span><b class="text-[#F0F6FC] font-semibold">sam</b> wants to merge 3 commits into <span class="rounded-md bg-[#388BFD26] px-1.5 py-0.5 font-mono text-[12px] text-[#4493F8]">main</span> from <span class="rounded-md bg-[#388BFD26] px-1.5 py-0.5 font-mono text-[12px] text-[#4493F8]">sam/acme-cleanup</span></span></p>
-              <div class="mt-4 flex gap-1 border-b b text-sm"><span class="-mb-px border-b-2 border-[#F78166] font-semibold text-[#F0F6FC] inline-flex items-center gap-2 px-2 pb-2.5"><svg class="size-4 shrink-0 text-[#9198A1]" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1h8.5c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 10.25 10H7.061l-2.574 2.573A1.458 1.458 0 0 1 2 11.543V10h-.25A1.75 1.75 0 0 1 0 8.25v-5.5C0 1.784.784 1 1.75 1Z"/></svg>Conversation<span class="rounded-full bg-[#656C7633] px-1.5 text-[12px] leading-[18px] text-[#F0F6FC]">2</span></span><span class="m border-b-2 border-transparent inline-flex items-center gap-2 px-2 pb-2.5"><svg class="size-4 shrink-0 text-[#9198A1]" viewBox="0 0 16 16" fill="currentColor"><path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/></svg>Commits<span class="rounded-full bg-[#656C7633] px-1.5 text-[12px] leading-[18px] text-[#F0F6FC]">3</span></span><span class="m border-b-2 border-transparent inline-flex items-center gap-2 px-2 pb-2.5"><svg class="size-4 shrink-0 text-[#9198A1]" viewBox="0 0 16 16" fill="currentColor"><path d="M2.5 1.75v11.5c0 .138.112.25.25.25h3.17a.75.75 0 0 1 0 1.5H2.75A1.75 1.75 0 0 1 1 13.25V1.75C1 .784 1.784 0 2.75 0h8.5C12.216 0 13 .784 13 1.75v7.736a.75.75 0 0 1-1.5 0V1.75a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25Zm13.274 9.537v-.001l-4.557 4.45a.75.75 0 0 1-1.055-.008l-1.943-1.95a.75.75 0 0 1 1.062-1.058l1.419 1.425 4.026-3.932a.75.75 0 1 1 1.048 1.074ZM4.75 4h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5Z"/></svg>Checks<span class="rounded-full bg-[#656C7633] px-1.5 text-[12px] leading-[18px] text-[#F0F6FC]">4</span></span><span class="m border-b-2 border-transparent hidden sm:inline-flex items-center gap-2 px-2 pb-2.5"><svg class="size-4 shrink-0 text-[#9198A1]" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1.75C1 .784 1.784 0 2.75 0h7.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16H2.75A1.75 1.75 0 0 1 1 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V4.664a.25.25 0 0 0-.073-.177l-2.914-2.914a.25.25 0 0 0-.177-.073ZM8 3.25a.75.75 0 0 1 .75.75v1.5h1.5a.75.75 0 0 1 0 1.5h-1.5v1.5a.75.75 0 0 1-1.5 0V7h-1.5a.75.75 0 0 1 0-1.5h1.5V4A.75.75 0 0 1 8 3.25Zm-3 8a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1-.75-.75Z"/></svg>Files changed<span class="rounded-full bg-[#656C7633] px-1.5 text-[12px] leading-[18px] text-[#F0F6FC]">1</span></span></div>
-              <div class="relative mt-5 space-y-5 ps-14 before:absolute before:start-[72px] before:top-0 before:bottom-0 before:w-0.5 before:bg-[#3D444D]">
-                <div class="relative flex"><span class="absolute -start-14 top-0 grid size-10 place-items-center rounded-full bg-[#8250DF] text-sm font-semibold text-white">S</span>
-                  <div class="relative flex-1 min-w-0 rounded-md border b bg-[#0D1117] before:absolute before:top-[13px] before:-left-2 before:size-3.5 before:rotate-45 before:border-b before:border-l before:border-[#3D444D] before:bg-[#151B23]"><div class="flex items-center gap-2 rounded-t-md border-b b bg-[#151B23] px-4 py-2 m"><span><b class="text-[#F0F6FC] font-semibold">sam</b> commented 2 hours ago</span><span class="ms-auto rounded-full border b px-2 text-[12px]">Author</span><span>···</span></div><div class="px-4 py-3 space-y-2"><p>Removes the old <code>tracking_id</code> fallback from the Acme webhook handler. Acme’s v2 API always sends it, so the lookup is dead code.</p></div></div></div>
-                <div class="relative flex"><span class="absolute -start-14 top-0 grid size-10 place-items-center rounded-full bg-[#0068FF] font-mono text-[12px] font-bold text-white">[·]</span>
-                  <div class="relative flex-1 min-w-0 rounded-md border b bg-[#0D1117] before:absolute before:top-[13px] before:-left-2 before:size-3.5 before:rotate-45 before:border-b before:border-l before:border-[#3D444D] before:bg-[#151B23]"><div class="flex items-center gap-2 rounded-t-md border-b b bg-[#151B23] px-4 py-2 m"><span><b class="text-[#F0F6FC] font-semibold">monoscope</b> <span class="rounded-full border b px-1.5 text-[12px]">bot</span> requested changes just now</span><span class="ms-auto">···</span></div>
-                    <div class="px-4 py-3 space-y-3">
-                      <div class="flex items-start gap-2.5 rounded-md border border-[#F8514966] bg-[#F851491A] px-3 py-2.5"><svg class="mt-0.5 size-4 shrink-0 text-[#F85149]" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.749.749 0 0 1 1.275.326.749.749 0 0 1-.215.734L9.06 8l3.22 3.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L8 9.06l-3.22 3.22a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"/></svg><p><b class="text-[#F85149]">Do not merge.</b> Merging this would break order processing the next time Acme omits <code>tracking_id</code>.</p></div>
-                      <p><b>Production says this fallback is still needed.</b> Acme stopped sending <code>tracking_id</code> once already, on Oct 9 at 07:52. Without the fallback, 41 orders would have stalled again.</p>
-                      <div class="rounded-md border b p-3"><p class="mb-3 text-[12px] m">POST /webhooks/acme · Oct 6–12 · responses missing <code>tracking_id</code></p>
-                        <div class="grid grid-cols-7 gap-2 h-24 items-end border-b b"><div></div><div></div><div></div><div class="flex flex-col items-center justify-end gap-1"><span class="text-[12px] font-semibold text-[#F85149]">41</span><div class="w-full max-w-10 rounded-t-sm bg-[#F85149]" style="height:60px"></div></div><div></div><div></div><div></div></div>
-                        <div class="mt-1.5 grid grid-cols-7 gap-2 text-center text-[12px] whitespace-nowrap m"><span class="">6</span><span class="">7</span><span class="">8</span><span class="text-[#F85149] font-semibold">9</span><span class="">10</span><span class="">11</span><span class="">12</span></div></div>
-                      <div class="rounded-md border b overflow-hidden"><p class="border-b b bg-[#151B23] px-3 py-1.5 text-[12px] font-semibold m">Suggested change</p>
-                        <div class="overflow-x-auto font-mono text-[12px] leading-5"><div class="flex bg-[#F851491A]"><span class="w-10 shrink-0 bg-[#F851494D] pe-2 text-end m select-none">14</span><span class="px-3 whitespace-pre text-[#F0F6FC]"><span class="text-[#F85149]">-</span> const tracking = body.tracking_id</span></div><div class="flex bg-[#2EA04326]"><span class="w-10 shrink-0 bg-[#3FB9504D] pe-2 text-end m select-none">14</span><span class="px-3 whitespace-pre text-[#F0F6FC]"><span class="text-[#3FB950]">+</span> const tracking = body.tracking_id ?? await acme.lookup(body.shipment_id)</span></div></div>
-                        <div class="flex justify-end border-t b bg-[#151B23] px-3 py-2"><span class="rounded-md border border-[#F0F6FC1A] bg-[#212830] px-3 py-1 text-[12px] font-medium">Commit suggestion</span></div></div>
-                      <p class="text-[12px] m">From 453,088 stored requests · <span class="text-[#4493F8]">View the evidence in monoscope</span></p>
-                    </div></div></div>
-              </div>
-            </div>
-          </div>
-          {% else %}
           <div data-theme="dark" class="hidden sm:block relative rounded-xl border border-strokeWeak bg-bgRaised! overflow-hidden shadow-[0_24px_64px_-32px_var(--tone-fill)]">
             <div data-frame-bar class="flex items-center gap-1.5 px-4 h-[31px] border-b border-strokeWeak"><i class="block size-2.5 rounded-full bg-white/15"></i><i class="block size-2.5 rounded-full bg-white/15"></i><i class="block size-2.5 rounded-full bg-white/15"></i></div>
             <div class="relative bg-fillWeak" style="aspect-ratio: 1180 / 820;"><demo-scene src="{{s.demo}}" class="absolute inset-0"></demo-scene></div>
           </div>
-          {% endif %}
           {% if s.code and s.id != 'fix' %}
           <div class="relative rounded-xl overflow-hidden border border-white/10 bg-[oklch(18%_0.02_263)] [&_code]:bg-transparent! [&_code]:p-0! [&_code]:text-inherit!">
             <p class="px-5 py-2 text-[12px] font-mono text-white/50 border-b border-white/10">{{s.code_label}}</p>
