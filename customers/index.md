@@ -11,6 +11,19 @@ also: [andela.svg, thepeer.svg]
 {% assign home = file_list | where_glob: 'file_path', "./index.md" | first %}
 {% assign ts = home.frontmatter.testimonials %}
 <div class="wrap max-w-[80rem] pt-12 md:pt-16 pb-24 md:pb-32 space-y-20 md:space-y-28">
+  {% assign stories = "" | split: "" %}{% assign posts = file_list | where_glob: 'file_path', "./blog/*/index.md" | sort: "frontmatter.date" | reverse %}
+  {% for p in posts %}{% if p.frontmatter.category == "case-studies" %}{% assign stories = stories | push: p %}{% endif %}{% endfor %}
+  {% if stories.size > 0 %}
+  <section class="space-y-8">
+    <h2 class="text-2xl md:text-3xl font-medium tracking-tight text-textStrong">Customer stories</h2>
+    <ul class="grid gap-5 md:grid-cols-2">
+      {% for p in stories %}{% capture img %}{{p.permalink}}{{p.frontmatter.featured_image}}{% endcapture %}{% capture meta %}<time>{{p.frontmatter.date | date: "%-d %b %Y"}}</time>{% endcapture %}
+      {% render "default/components/post-card", href: p.permalink, title: p.frontmatter.title, desc: p.frontmatter.description, eyebrow: "Case study", meta: meta, img: img, type: "blog", cat: "case-studies", wide: false, tone: "success", external: false %}
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
   <section class="space-y-8">
     <h2 class="text-2xl md:text-3xl font-medium tracking-tight text-textStrong">Measured results</h2>
     <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-strokeWeak border border-strokeWeak rounded-2xl overflow-hidden">
@@ -51,7 +64,7 @@ also: [andela.svg, thepeer.svg]
   <section class="card rounded-2xl border border-strokeWeak p-6 md:p-10 grid lg:grid-cols-[1fr_auto] items-center gap-6 lg:gap-12">
     <div class="space-y-2">
       <h2 class="text-2xl font-semibold tracking-tight text-textStrong">Running monoscope? Tell us what changed.</h2>
-      <p class="text-base leading-relaxed text-textWeak text-pretty max-w-[60ch]">We're writing longer stories with customers: the incident, the request that explained it and the numbers before and after. If you have one, we'd like to hear it.</p>
+      <p class="text-base leading-relaxed text-textWeak text-pretty max-w-[60ch]">We write up how teams use monoscope: the incident, the request that explained it and the numbers before and after. If you have a story, we'd like to hear it.</p>
     </div>
     <div class="flex flex-wrap gap-3">
       <a href="/contact/" class="btn py-2.5 px-5 rounded-lg bg-fillBrand-strong text-textInverse-strong">Share your story</a>

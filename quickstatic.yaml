@@ -64,6 +64,7 @@ blog_categories:
   - { slug: api-docs, title: API documentation, blurb: "Writing, generating and maintaining API docs people trust, including OpenAPI and Swagger." }
   - { slug: api-testing, title: API testing, blurb: "Automated, load and contract testing, and the defects they catch." }
   - { slug: alternatives, title: Tools & alternatives, blurb: "Honest comparisons of API monitoring, observability and documentation tools." }
+  - { slug: case-studies, title: Case studies, blurb: "How teams run monoscope in production: the problem, what changed and the numbers before and after." }
   - { slug: company, title: Company & product, blurb: "Newsletters, year-in-review posts and stories from the monoscope team." }
 
 # Recurring event series. Cadence and time are set here once; each session is a page under events/ with `series: <slug>`.

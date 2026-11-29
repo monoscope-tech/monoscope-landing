@@ -4,8 +4,7 @@ featured_image: platnova-team.jpg
 date: 2026-11-10T00:00:00+00:00
 description: "With Monoscope, Platnova's support and operations teams can investigate failed API requests, identify affected customers, trace provider issues and answer questions that previously required engineering involvement."
 author: anthony
-categories:
-  - Case Studies
+category: case-studies
 ---
 
 ![Platnova logo](./platnova-logo.png)

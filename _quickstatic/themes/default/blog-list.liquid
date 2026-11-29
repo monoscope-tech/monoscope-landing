@@ -25,7 +25,7 @@
           {% for c in cats %}{% assign n = 0 %}{% for p in published %}{% if p.frontmatter.category == c.slug %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
           <li><a href="/blog/categories/{{c.slug}}/" {% if c.slug == current %}aria-current="page"{% endif %} class="chip">{{c.title}} <span class="chip-count">{{n}}</span></a></li>
           {% endfor %}
-          <li><a href="/customers/" class="chip">Customer stories <span aria-hidden="true">→</span></a></li>
+          
         </ul>
       </nav>
       <label class="relative shrink-0 lg:w-72">
