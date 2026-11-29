@@ -7,6 +7,6 @@ def gif(name, seq, fade=0.3, fps=12, colors=160):
         off+=seq[i-1][1]-fade; fc+=f'{prev}[{i}:v]xfade=transition=fade:duration={fade}:offset={off:.2f}[x{i}];'; prev=f'[x{i}]'
     fc+=f'{prev}scale=1200:-1:flags=lanczos,fps={fps},split[a][b];[a]palettegen=max_colors={colors}:stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle'
     subprocess.run(['ffmpeg','-y','-loglevel','error',*args,'-filter_complex',fc,'-loop','0',name],check=True)
-gif('proofs.gif',[('g-ui.png',3.6),('g-perf.png',3.2),('g-api.png',3.2),('g-cli.png',3.2)])
+gif('proofs.gif',[('g-ui.png',5.5),('g-perf.png',3.2),('g-api.png',3.2),('g-cli.png',3.2)])
 gif('autofix.gif',[('issue.png',3.2),('pr.png',3.4),('routine.png',3.4)])
 gif('agents.gif',[('slack.png',4.0),('wa-1.png',1.2),('wa-2.png',2.6),('wa-3.png',1.0),('wa-4.png',3.0)])
