@@ -14,12 +14,12 @@
       <div id="nav-links" class="nav-links flex-col xl:flex-row gap-1 xl:gap-2 xl:items-center w-full xl:w-auto">
         {% for navItem in config.raw.main_nav %}
           {% if navItem.dropdown %}
-            <details class="relative group/nv nav-disclosure">
-              <summary class="flex items-center gap-1.5 px-4 py-2.5 text-textWeak hover:text-textStrong hover:bg-fillWeak rounded-lg nav-link font-normal focus-visible:ring-2 focus-visible:ring-strokeFocus focus-visible:ring-inset">
+            <details class="relative group/nv nav-disclosure xl:[&:hover::details-content]:[content-visibility:visible]">
+              <summary class="text-sm flex items-center gap-1 px-4 py-2.5 text-textStrong hover:text-textStrong hover:bg-fillWeak xl:group-hover/nv:bg-fillWeak xl:group-hover/nv:text-textStrong group-open/nv:bg-fillWeak group-open/nv:text-textStrong rounded-lg xl:rounded-[4px] nav-link font-normal transition-colors duration-200 ease-in-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-strokeFocus focus-visible:ring-inset">
                 {{navItem.title}}
-                <svg class="shrink-0 h-4 w-4 text-current nav-chevron group-open/nv:rotate-180"><use xlink:href="/assets/deps/sprite.svg#chevron-down"></use></svg>
+                <svg class="shrink-0 h-4 w-4 xl:size-3 text-current nav-chevron transition-transform duration-300 ease-in-out motion-reduce:transition-none group-open/nv:rotate-180 xl:group-hover/nv:rotate-180"><use xlink:href="/assets/deps/sprite.svg#chevron-down"></use></svg>
               </summary>
-              {% assign wide = navItem.dropdown.size %}<div class="nav-dropdown xl:absolute xl:top-full xl:left-0 {% if navItem.agents %}xl:w-[880px]{% elsif wide > 7 %}xl:w-[760px]{% else %}xl:w-[420px]{% endif %}">
+              {% assign wide = navItem.dropdown.size %}<div class="nav-dropdown transition-[opacity,translate] duration-200 ease-out motion-reduce:transition-none xl:motion-safe:starting:opacity-0 xl:motion-safe:starting:translate-y-[6px] xl:group-hover/nv:block xl:absolute xl:top-full xl:left-0 {% if navItem.agents %}xl:w-[880px]{% elsif wide > 7 %}xl:w-[760px]{% else %}xl:w-[420px]{% endif %}">
 
                 <div class="nav-dropdown-panel bg-bgBase rounded-2xl p-2 mt-2{% if navItem.agents %} xl:grid xl:grid-cols-[12rem_1fr]{% endif %}">
                   {% if navItem.agents %}<div class="flex flex-col gap-0.5 pb-2 mb-2 border-b xl:pb-0 xl:mb-0 xl:pe-2 xl:me-2 xl:border-b-0 xl:border-e border-strokeWeak">
@@ -46,7 +46,7 @@
               </div>
             </details>
           {% else %}
-            <a href="{{navItem.url}}" class="px-4 py-2.5 text-textWeak hover:text-textStrong hover:bg-fillWeak active:bg-fillPress rounded-lg nav-link font-normal focus-visible:ring-2 focus-visible:ring-strokeFocus focus-visible:ring-inset">{{navItem.title}}</a>
+            <a href="{{navItem.url}}" class="px-4 py-2.5 text-textStrong hover:text-textStrong hover:bg-fillWeak active:bg-fillPress rounded-lg xl:rounded-[4px] text-sm nav-link font-normal transition-colors duration-200 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-strokeFocus focus-visible:ring-inset">{{navItem.title}}</a>
           {% endif %}
         {% endfor %}
         <a href="https://github.com/monoscope-tech/monoscope" target="_blank" rel="noopener noreferrer" class="hidden xl:flex items-center gap-2 px-3 py-2 border border-strokeWeak bg-bgBase hover:bg-fillWeak active:bg-fillPress active:scale-[0.98] rounded-lg nav-link text-sm group/gh focus-visible:ring-2 focus-visible:ring-strokeFocus">
@@ -58,7 +58,7 @@
         </a>
       </div>
       <div id="nav-actions" class="nav-actions gap-3 items-center w-full xl:w-auto flex-wrap">
-        <a href="https://app.monoscope.tech" class="text-textWeak hover:text-textStrong transition-colors font-normal" data-tracking="nav-login" data-reddit-event="SignUp">Login</a>
+        <a href="https://app.monoscope.tech" class="text-sm text-textWeak hover:text-textStrong transition-colors font-normal" data-tracking="nav-login" data-reddit-event="SignUp">Login</a>
         <a href="https://app.monoscope.tech/login?screen_hint=signup" class="btn px-5 py-2.5 bg-fillBrand-strong text-textInverse-strong rounded-lg font-semibold" data-tracking="nav-start-trial" data-reddit-event="SignUp">Start for free</a>
         <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" class="btn btn-secondary px-5 py-2.5 rounded-lg font-normal" data-tracking="nav-book-demo" data-reddit-event="ScheduleDemo">Book a demo</a>
       </div>
