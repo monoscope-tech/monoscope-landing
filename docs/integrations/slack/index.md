@@ -84,9 +84,9 @@ monoscope stores:
 - **Investigations:** the question, the answer and the evidence, saved as a conversation in the project.
 - **Slack search access:** your personal Slack token, encrypted, only if you connect Slack search.
 
-To answer a question, monoscope sends the question, its thread and the project data it finds to an AI model provider. Alerts can include user names and emails from your telemetry; to turn this off, see [User Identity in Alerts](/docs/dashboard/settings-pages/integrations/#User-Identity-in-Alerts).
+To answer a question, monoscope sends the question, its thread and the project data it finds to an AI model provider (see [Sub-processors](/privacy-policy/#Sub-processors-and-Data-Sharing)). Alerts can include user names and emails from your telemetry; to turn this off, see [User Identity in Alerts](/docs/dashboard/settings-pages/integrations/#User-Identity-in-Alerts).
 
-monoscope does not sell your data. For retention and deletion, see the [Privacy Policy](/privacy-policy/).
+monoscope does not use your data or Slack data to train AI models, and does not sell your data. For retention and deletion, see the [Privacy Policy](/privacy-policy/).
 
 ## Uninstall
 

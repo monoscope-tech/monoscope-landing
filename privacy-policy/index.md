@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 date: 2022-08-21
-updatedDate: 2025-01-23
+updatedDate: 2026-12-04
 ---
 
 ```=html
@@ -10,7 +10,7 @@ updatedDate: 2025-01-23
     <span class="inline-block text-textWeak uppercase tracking-wide text-xs font-semibold">Legal</span>
     <h1 class="text-[2.5rem] font-normal leading-tight">Privacy Policy</h1>
     <p class="text-lg text-textWeak">
-      Last Updated: January 23, 2025
+      Last Updated: December 4, 2026
     </p>
   </div>
 </section>
@@ -30,18 +30,19 @@ For questions about this Privacy Policy, contact us at [hello@monoscope.tech](ma
 1. [Scope and Data Roles](#scope-and-data-roles)
 2. [Data We Collect](#data-we-collect)
 3. [How We Use Your Data](#how-we-use-your-data)
-4. [Customer Control Over Observability Data](#customer-control-over-observability-data)
-5. [Legal Bases for Processing](#legal-bases-for-processing)
-6. [Data Retention](#data-retention)
-7. [Sub-processors and Data Sharing](#sub-processors-and-data-sharing)
-8. [International Data Transfers](#international-data-transfers)
-9. [Security Measures](#security-measures)
-10. [Your Data Protection Rights (GDPR)](#your-data-protection-rights-gdpr)
-11. [California Privacy Rights (CCPA)](#california-privacy-rights-ccpa)
-12. [Cookies](#cookies)
-13. [Children's Privacy](#childrens-privacy)
-14. [Changes to This Policy](#changes-to-this-policy)
-15. [Contact Us](#contact-us)
+4. [AI Features and Slack Data](#AI-Features-and-Slack-Data)
+5. [Customer Control Over Observability Data](#customer-control-over-observability-data)
+6. [Legal Bases for Processing](#legal-bases-for-processing)
+7. [Data Retention](#data-retention)
+8. [Sub-processors and Data Sharing](#sub-processors-and-data-sharing)
+9. [International Data Transfers](#international-data-transfers)
+10. [Security Measures](#security-measures)
+11. [Your Data Protection Rights (GDPR)](#your-data-protection-rights-gdpr)
+12. [California Privacy Rights (CCPA)](#california-privacy-rights-ccpa)
+13. [Cookies](#cookies)
+14. [Children's Privacy](#childrens-privacy)
+15. [Changes to This Policy](#changes-to-this-policy)
+16. [Contact Us](#contact-us)
 
 ---
 
@@ -115,6 +116,15 @@ We process observability data solely to:
 - Power AI-assisted insights when enabled
 
 We do not use your observability data for advertising, profiling, or any purpose other than providing our services to you.
+
+---
+
+## AI Features and Slack Data
+
+When someone asks Monoscope a question, in the app or from Slack, we send the question, the relevant telemetry, the Slack thread it was asked in, and any other Slack messages that the user consented to share to our AI provider (see [Sub-processors](#Sub-processors-and-Data-Sharing)) to generate the answer.
+
+- We do not use customer data or Slack data to train AI models.
+- We use Slack data only to provide the feature that was requested.
 
 ---
 
@@ -198,6 +208,7 @@ We use the following sub-processors:
 | Cloudflare R2 | Object storage               | Global (EU primary)  |
 | Lemonsqueezy  | Payment processing           | US                   |
 | GitHub        | Code hosting, issue tracking | US                   |
+| OpenAI        | AI features (AI SRE answers, investigations) | US       |
 
 We will notify customers of material changes to sub-processors.
 
