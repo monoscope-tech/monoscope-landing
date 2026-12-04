@@ -1,164 +1,230 @@
 ---
-title: Terms and Conditions of Service 
+title: Terms of Service
+description: The terms that apply when you use monoscope Cloud, the monoscope website and related services from Past 3 technologies UG.
 date: 2022-08-21
+updatedDate: 2026-12-04
 ---
 
 ```=html
-<section class="our_container w-full px-6 md:px-0 lg:px-0">
+<section class="mt-8 sm:mt-32 px-3">
+  <div class="max-w-8xl w-full space-y-6">
+    <span class="inline-block text-textWeak uppercase tracking-wide text-xs font-semibold">Legal</span>
+    <h1 class="text-[2.5rem] font-normal leading-tight">Terms of Service</h1>
+    <p class="text-lg text-textWeak">
+      Last Updated: December 4, 2026
+    </p>
+  </div>
+</section>
+
+<section class="py-12 px-3">
+  <div class="max-w-8xl w-full prose prose-lg">
 ```
 
-### OVERVIEW
+These Terms of Service ("Terms") are an agreement between you and Past 3 technologies UG, Grüntaler Str. 18, 13357 Berlin, Germany ("monoscope", "we", "us" or "our"). They apply when you use the hosted monoscope platform at [app.monoscope.tech](https://app.monoscope.tech), our APIs, SDKs, CLI and agents when connected to it, and the website [monoscope.tech](https://monoscope.tech) (together, the "Service").
 
-This website is operated by Monoscope. Throughout the site, the terms “we”, “us” and “our” refer to Monoscope. Monoscope offers this website, including all information, tools and services available from this site to you, the user, conditioned upon your acceptance of all terms, conditions, policies and notices stated here.
+If you accept these Terms for a company or other organization, you confirm that you can bind it, and "you" means that organization. If you do not agree to these Terms, do not use the Service.
 
-By visiting our site and/ or purchasing something from us, you engage in our “Service” and agree to be bound by the following terms and conditions (“Terms of Service”, “Terms”), including those additional terms and conditions and policies referenced herein and/or available by hyperlink. These Terms of Service apply to all users of the site, including without limitation users who are browsers, vendors, customers, merchants, and/ or contributors of content.
-Please read these Terms of Service carefully before accessing or using our website. By accessing or using any part of the site, you agree to be bound by these Terms of Service. If you do not agree to all the terms and conditions of this agreement, then you may not access the website or use any services. If these Terms of Service are considered an offer, acceptance is expressly limited to these Terms of Service.
+---
 
-Any new features or tools which are added to the current store shall also be subject to the Terms of Service. You can review the most current version of the Terms of Service at any time on this page. We reserve the right to update, change or replace any part of these Terms of Service by posting updates and/or changes to our website. It is your responsibility to check this page periodically for changes. Your continued use of or access to the website following the posting of any changes constitutes acceptance of those changes.
-Our store is hosted on Shopify Inc. They provide us with the online e-commerce platform that allows us to sell our products and services to you.
+**Table of Contents**
 
-### SECTION 1 - ONLINE STORE TERMS
+1. [Your Account](#your-account)
+2. [Plans, Usage and Billing](#plans-usage-and-billing)
+3. [Your Data](#your-data)
+4. [Acceptable Use](#acceptable-use)
+5. [AI Features](#ai-features)
+6. [Third-Party Services and Integrations](#third-party-services-and-integrations)
+7. [Open Source and Self-Hosting](#open-source-and-self-hosting)
+8. [Our Intellectual Property](#our-intellectual-property)
+9. [Availability, Support and Changes](#availability-support-and-changes)
+10. [Confidentiality](#confidentiality)
+11. [Suspension and Termination](#suspension-and-termination)
+12. [Warranties and Disclaimers](#warranties-and-disclaimers)
+13. [Limitation of Liability](#limitation-of-liability)
+14. [Indemnification](#indemnification)
+15. [Governing Law and Disputes](#governing-law-and-disputes)
+16. [Changes to These Terms](#changes-to-these-terms)
+17. [General](#general)
+18. [Contact Us](#contact-us)
 
-By agreeing to these Terms of Service, you represent that you are at least the age of majority in your state or province of residence, or that you are the age of majority in your state or province of residence and you have given us your consent to allow any of your minor dependents to use this site.
+---
 
-You may not use our products for any illegal or unauthorized purpose nor may you, in the use of the Service, violate any laws in your jurisdiction (including but not limited to copyright laws).
+## Your Account
 
-You must not transmit any worms or viruses or any code of a destructive nature.
+- You must be at least 16 years old and able to enter a binding contract to use the Service.
+- The Service is built for businesses and developers. If you use it as a consumer, mandatory consumer protection laws in your country still apply.
+- Give accurate account information and keep it current.
+- You are responsible for everything that happens under your account and your API keys. Keep credentials secret, rotate keys you think are exposed, and tell us at [hello@monoscope.tech](mailto:hello@monoscope.tech) if you suspect unauthorized access.
+- You decide who joins your projects and what they can do. Team members you invite must follow these Terms.
 
-A breach or violation of any of the Terms will result in an immediate termination of your Services.
+---
 
-### SECTION 2 - GENERAL CONDITIONS
+## Plans, Usage and Billing
 
-We reserve the right to refuse service to anyone for any reason at any time.
+**Free plan.** The free plan includes up to 10,000 events a day. Past that limit, monoscope keeps a sample for the rest of the day instead of every event. We may change free plan limits with notice.
 
-You understand that your content (not including credit card information), may be transferred unencrypted and involve (a) transmissions over various networks; and (b) changes to conform and adapt to technical requirements of connecting networks or devices. Credit card information is always encrypted during transfer over networks.
+**Paid plans.** Paid plans are billed monthly in advance for the base price, and in arrears for usage above the included amounts, at the prices on our [pricing page](/pricing/) or in your order form. Some features, such as AI usage, are billed separately at the prices shown in the app.
 
-You agree not to reproduce, duplicate, copy, sell, resell or exploit any portion of the Service, use of the Service, or access to the Service or any contact on the website through which the service is provided, without express written permission by us.
+**Payments.** Payments are processed by our payment provider, Lemon Squeezy, which may act as the reseller of record and charge applicable taxes (such as VAT or sales tax) on our behalf. We do not store full card numbers.
 
-The headings used in this agreement are included for convenience only and will not limit or otherwise affect these Terms.
+**Renewal and cancellation.** Paid plans renew automatically each billing period until you cancel. You can cancel or downgrade at any time in the app; the change takes effect at the end of the current billing period.
 
-### SECTION 3 - ACCURACY, COMPLETENESS AND TIMELINESS OF INFORMATION
+**Refunds.** Our [refund policy](/refund-policy/) applies. A refund moves your account to the free plan.
 
-We are not responsible if information made available on this site is not accurate, complete or current. The material on this site is provided for general information only and should not be relied upon or used as the sole basis for making decisions without consulting primary, more accurate, more complete or more timely sources of information. Any reliance on the material on this site is at your own risk.
+**Price changes.** We will give you at least 30 days' notice by email before a price increase applies to your plan.
 
-This site may contain certain historical information. Historical information, necessarily, is not current and is provided for your reference only. We reserve the right to modify the contents of this site at any time, but we have no obligation to update any information on our site. You agree that it is your responsibility to monitor changes to our site.
+**Late payment.** If a payment fails and is not fixed within 14 days of our notice, we may downgrade your account to the free plan or suspend it.
 
-### SECTION 4 - MODIFICATIONS TO THE SERVICE AND PRICES
+---
 
-Prices for our products are subject to change without notice.
+## Your Data
 
-We reserve the right at any time to modify or discontinue the Service (or any part or content thereof) without notice at any time.
+**Ownership.** You own the logs, traces, metrics, request and response data, session replays and other data you or your applications send to the Service ("Customer Data"). We claim no ownership of it.
 
-We shall not be liable to you or to any third-party for any modification, price change, suspension or discontinuance of the Service.
+**Our use.** You give us a limited licence to host, process, transmit and display Customer Data only to provide, secure and support the Service for you, and as described in our [Privacy Policy](/privacy-policy/). We do not sell Customer Data or use it for advertising.
 
-### SECTION 5 - PRODUCTS OR SERVICES (if applicable)
+**Your responsibilities.** You are responsible for Customer Data and for having the rights, notices and consents needed to send it to us. Use the redaction and filtering controls to keep data you do not want stored, such as passwords, payment card data or health data, out of the Service. Do not send us data that requires special certification we do not hold, such as PCI DSS cardholder data or HIPAA protected health information, unless we agree to it in writing.
 
-Certain products or services may be available exclusively online through the website. These products or services may have limited quantities and are subject to return or exchange only according to our Return Policy.
+**Personal data.** For personal data in Customer Data, you are the controller and we are your processor. Our Data Processing Agreement (DPA) applies to that processing; email us to sign one.
 
-We have made every effort to display as accurately as possible the colors and images of our products that appear at the store. We cannot guarantee that your computer monitor's display of any color will be accurate.
-We reserve the right, but are not obligated, to limit the sales of our products or Services to any person, geographic region or jurisdiction. We may exercise this right on a case-by-case basis. We reserve the right to limit the quantities of any products or services that we offer. All descriptions of products or product pricing are subject to change at anytime without notice, at the sole discretion of us. We reserve the right to discontinue any product at any time. Any offer for any product or service made on this site is void where prohibited.
+**Retention and export.** Customer Data is kept for the retention period of your plan. You can export it during your subscription. With your own S3 bucket, data written to that bucket stays in your account and under your control.
 
-We do not warrant that the quality of any products, services, information, or other material purchased or obtained by you will meet your expectations, or that any errors in the Service will be corrected.
+**Aggregated data.** We may use aggregated, de-identified usage metrics, such as event volumes and feature usage, to run and improve the Service. These never identify you, your end users or the content of your Customer Data.
 
-### SECTION 5.1 - REFUNDS
+**Feedback.** If you send us ideas or feedback, we may use them without any obligation to you.
 
-Our refund policy lasts 30 days. If 30 days have gone by since your last payment, unfortunately we can’t offer you a refund or exchange.
-You can get a refund for any payment you made in the last month at any point in time, but that automatically downgrades your account to the free plan, and locks you out if you exceed the free plan limits.
+---
 
-### SECTION 6 - ACCURACY OF BILLING AND ACCOUNT INFORMATION
+## Acceptable Use
 
-We reserve the right to refuse any order you place with us. We may, in our sole discretion, limit or cancel quantities purchased per person, per household or per order. These restrictions may include orders placed by or under the same customer account, the same credit card, and/or orders that use the same billing and/or shipping address. In the event that we make a change to or cancel an order, we may attempt to notify you by contacting the e-mail and/or billing address/phone number provided at the time the order was made. We reserve the right to limit or prohibit orders that, in our sole judgment, appear to be placed by dealers, resellers or distributors.
-You agree to provide current, complete and accurate purchase and account information for all purchases made at our store. You agree to promptly update your account and other information, including your email address and credit card numbers and expiration dates, so that we can complete your transactions and contact you as needed.
+You must not:
 
-For more detail, please review our Returns Policy.
+- Use the Service for anything illegal, or to store or transmit malware or content that infringes someone else's rights.
+- Probe, scan or test the vulnerability of the Service without our written permission. To report a security issue, email [hello@monoscope.tech](mailto:hello@monoscope.tech).
+- Interfere with the Service or other customers, or try to get around usage limits, billing or access controls.
+- Access the Service through automated means other than our APIs, SDKs, CLI and documented integrations.
+- Resell or offer the hosted Service to third parties as your own service without a written agreement with us.
+- Use the Service to build a competing product by copying its features, design or non-public parts.
 
-### SECTION 7 - OPTIONAL TOOLS
+---
 
-We may provide you with access to third-party tools over which we neither monitor nor have any control nor input.
+## AI Features
 
-You acknowledge and agree that we provide access to such tools ”as is” and “as available” without any warranties, representations or conditions of any kind and without any endorsement. We shall have no liability whatsoever arising from or relating to your use of optional third-party tools.
+The Service includes optional AI features, such as investigating incidents, summarizing issues, writing queries and proposing code changes or pull requests.
 
-Any use by you of optional tools offered through the site is entirely at your own risk and discretion and you should ensure that you are familiar with and approve of the terms on which tools are provided by the relevant third-party provider(s).
+- AI output can be wrong or incomplete. Review it before you rely on it, merge it or act on it in production. You are responsible for changes you accept.
+- To produce output, the Service sends the relevant Customer Data and context to the AI model providers we use as sub-processors.
+- We do not use your Customer Data to train AI models.
+- When you connect a repository or other tool, the AI features act only with the permissions you grant, and you can revoke them at any time.
 
-We may also, in the future, offer new services and/or features through the website (including, the release of new tools and resources). Such new features and/or services shall also be subject to these Terms of Service.
+---
 
-### SECTION 8 - THIRD-PARTY LINKS
+## Third-Party Services and Integrations
 
-Certain content, products and services available via our Service may include materials from third-parties.
+The Service can connect to third-party services such as GitHub, Slack, email providers, cloud storage and on-call tools. Your use of them is governed by their own terms. We are not responsible for third-party services, and when you enable an integration you allow us to exchange data with it as needed to make it work.
 
-Third-party links on this site may direct you to third-party websites that are not affiliated with us. We are not responsible for examining or evaluating the content or accuracy and we do not warrant and will not have any liability or responsibility for any third-party materials or websites, or for any other materials, products, or services of third-parties.
+---
 
-We are not liable for any harm or damages related to the purchase or use of goods, services, resources, content, or any other transactions made in connection with any third-party websites. Please review carefully the third-party's policies and practices and make sure you understand them before you engage in any transaction. Complaints, claims, concerns, or questions regarding third-party products should be directed to the third-party.
+## Open Source and Self-Hosting
 
-### SECTION 9 - USER COMMENTS, FEEDBACK AND OTHER SUBMISSIONS
+The monoscope Community Edition and our SDKs are open source. Their use, copying and modification are governed by their own licences (for the Community Edition, AGPL-3.0), not by these Terms. These Terms apply to the hosted Service and to paid support or enterprise features we provide for self-hosted installations, unless a separate written agreement says otherwise.
 
-If, at our request, you send certain specific submissions (for example contest entries) or without a request from us you send creative ideas, suggestions, proposals, plans, or other materials, whether online, by email, by postal mail, or otherwise (collectively, 'comments'), you agree that we may, at any time, without restriction, edit, copy, publish, distribute, translate and otherwise use in any medium any comments that you forward to us. We are and shall be under no obligation (1) to maintain any comments in confidence; (2) to pay compensation for any comments; or (3) to respond to any comments.
-We may, but have no obligation to, monitor, edit or remove content that we determine in our sole discretion are unlawful, offensive, threatening, libelous, defamatory, pornographic, obscene or otherwise objectionable or violates any party’s intellectual property or these Terms of Service.
-You agree that your comments will not violate any right of any third-party, including copyright, trademark, privacy, personality or other personal or proprietary right. You further agree that your comments will not contain libelous or otherwise unlawful, abusive or obscene material, or contain any computer virus or other malware that could in any way affect the operation of the Service or any related website. You may not use a false e-mail address, pretend to be someone other than yourself, or otherwise mislead us or third-parties as to the origin of any comments. You are solely responsible for any comments you make and their accuracy. We take no responsibility and assume no liability for any comments posted by you or any third-party.
+---
 
-### SECTION 10 - PERSONAL INFORMATION
+## Our Intellectual Property
 
-Your submission of personal information through the store is governed by our Privacy Policy. To view our Privacy Policy.
+Apart from open-source components under their own licences, we own the Service, including its software, design and documentation. We give you a non-exclusive, non-transferable right to use the Service during your subscription, under these Terms. The monoscope name and logo are our trademarks; do not use them in a way that suggests we endorse you.
 
-### SECTION 11 - ERRORS, INACCURACIES AND OMISSIONS
+---
 
-Occasionally there may be information on our site or in the Service that contains typographical errors, inaccuracies or omissions that may relate to product descriptions, pricing, promotions, offers, product shipping charges, transit times and availability. We reserve the right to correct any errors, inaccuracies or omissions, and to change or update information or cancel orders if any information in the Service or on any related website is inaccurate at any time without prior notice (including after you have submitted your order).
+## Availability, Support and Changes
 
-We undertake no obligation to update, amend or clarify information in the Service or on any related website, including without limitation, pricing information, except as required by law. No specified update or refresh date applied in the Service or on any related website, should be taken to indicate that all information in the Service or on any related website has been modified or updated.
+We work to keep the Service available and fast, and we announce planned maintenance in advance where we can. Unless you have a written service level agreement (SLA) with us, we do not guarantee a specific uptime.
 
-### SECTION 12 - PROHIBITED USES
+We improve the Service continuously and may add, change or remove features. If we remove a material feature of a paid plan, we will tell you at least 30 days in advance; if this harms you, you can cancel and get a pro-rata refund of prepaid fees for the remaining period.
 
-In addition to other prohibitions as set forth in the Terms of Service, you are prohibited from using the site or its content:
-(a) for any unlawful purpose; (b) to solicit others to perform or participate in any unlawful acts; (c) to violate any international, federal, provincial or state regulations, rules, laws, or local ordinances; (d) to infringe upon or violate our intellectual property rights or the intellectual property rights of others; (e) to harass, abuse, insult, harm, defame, slander, disparage, intimidate, or discriminate based on gender, sexual orientation, religion, ethnicity, race, age, national origin, or disability; (f) to submit false or misleading information;
-(g) to upload or transmit viruses or any other type of malicious code that will or may be used in any way that will affect the functionality or operation of the Service or of any related website, other websites, or the Internet; (h) to collect or track the personal information of others; (i) to spam, phish, pharm, pretext, spider, crawl, or scrape; (j) for any obscene or immoral purpose; or (k) to interfere with or circumvent the security features of the Service or any related website, other websites, or the Internet. We reserve the right to terminate your use of the Service or any related website for violating any of the prohibited uses.
+Support is available by email at [hello@monoscope.tech](mailto:hello@monoscope.tech). Priority support and SLAs are available on Enterprise plans.
 
-### SECTION 13 - DISCLAIMER OF WARRANTIES; LIMITATION OF LIABILITY
+---
 
-We do not guarantee, represent or warrant that your use of our service will be uninterrupted, timely, secure or error-free.
+## Confidentiality
 
-We do not warrant that the results that may be obtained from the use of the service will be accurate or reliable.
+Each party will protect the other's non-public business, technical and product information with reasonable care, use it only for purposes of this agreement, and share it only with people who need it and are bound by similar duties. This does not cover information that is public, was already known, was independently developed, or must be disclosed by law (in which case the disclosing party will give notice where allowed).
 
-You agree that from time to time we may remove the service for indefinite periods of time or cancel the service at any time, without notice to you.
-You expressly agree that your use of, or inability to use, the service is at your sole risk. The service and all products and services delivered to you through the service are (except as expressly stated by us) provided 'as is' and 'as available' for your use, without any representation, warranties or conditions of any kind, either express or implied, including all implied warranties or conditions of merchantability, merchantable quality, fitness for a particular purpose, durability, title, and non-infringement.
-In no case shall Monoscope, our directors, officers, employees, affiliates, agents, contractors, interns, suppliers, service providers or licensors be liable for any injury, loss, claim, or any direct, indirect, incidental, punitive, special, or consequential damages of any kind, including, without limitation lost profits, lost revenue, lost savings, loss of data, replacement costs, or any similar damages, whether based in contract, tort (including negligence), strict liability or otherwise, arising from your use of any of the service or any products procured using the service, or for any other claim related in any way to your use of the service or any product, including, but not limited to, any errors or omissions in any content, or any loss or damage of any kind incurred as a result of the use of the service or any content (or product) posted, transmitted, or otherwise made available via the service, even if advised of their possibility.
-Because some states or jurisdictions do not allow the exclusion or the limitation of liability for consequential or incidental damages, in such states or jurisdictions, our liability shall be limited to the maximum extent permitted by law.
+---
 
-### SECTION 14 - INDEMNIFICATION
+## Suspension and Termination
 
-You agree to indemnify, defend and hold harmless Monoscope and our parent, subsidiaries, affiliates, partners, officers, directors, agents, contractors, licensors, service providers, subcontractors, suppliers, interns and employees, harmless from any claim or demand, including reasonable attorneys’ fees, made by any third-party due to or arising out of your breach of these Terms of Service or the documents they incorporate by reference, or your violation of any law or the rights of a third-party.
+**By you.** You can stop using the Service and delete your account at any time.
 
-### SECTION 15 - SEVERABILITY
+**By us.** We may suspend access immediately, to the extent needed, if your use breaks these Terms, threatens the security or stability of the Service, or is required by law. Where possible, we will tell you first and give you a chance to fix the issue. We may terminate your account for a material breach that you do not fix within 14 days of our notice, or with 30 days' notice for any other reason.
 
-In the event that any provision of these Terms of Service is determined to be unlawful, void or unenforceable, such provision shall nonetheless be enforceable to the fullest extent permitted by applicable law, and the unenforceable portion shall be deemed to be severed from these Terms of Service, such determination shall not affect the validity and enforceability of any other remaining provisions.
+**After termination.** You can export your Customer Data for 30 days after termination, unless we terminated for a serious breach or are prohibited by law. After that we delete it from our systems as described in our Privacy Policy. Sections that by their nature should survive termination (including Your Data, Confidentiality, Limitation of Liability, Indemnification and Governing Law) survive. If we terminate without cause, we refund prepaid fees for the remaining period.
 
-### SECTION 16 - TERMINATION
+---
 
-The obligations and liabilities of the parties incurred prior to the termination date shall survive the termination of this agreement for all purposes.
+## Warranties and Disclaimers
 
-These Terms of Service are effective unless and until terminated by either you or us. You may terminate these Terms of Service at any time by notifying us that you no longer wish to use our Services, or when you cease using our site.
-If in our sole judgment you fail, or we suspect that you have failed, to comply with any term or provision of these Terms of Service, we also may terminate this agreement at any time without notice and you will remain liable for all amounts due up to and including the date of termination; and/or accordingly may deny you access to our Services (or any part thereof).
+We will provide the Service with reasonable skill and care, substantially as described in our documentation.
 
-### SECTION 17 - ENTIRE AGREEMENT
+Otherwise, to the extent permitted by law, the Service is provided "as is" and "as available". We do not warrant that it will be uninterrupted or error-free, that it will catch every error or incident, or that AI output will be accurate. monoscope helps you monitor and debug your systems; it does not replace your own testing, backups or incident response.
 
-The failure of us to exercise or enforce any right or provision of these Terms of Service shall not constitute a waiver of such right or provision.
+---
 
-These Terms of Service and any policies or operating rules posted by us on this site or in respect to The Service constitutes the entire agreement and understanding between you and us and govern your use of the Service, superseding any prior or contemporaneous agreements, communications and proposals, whether oral or written, between you and us (including, but not limited to, any prior versions of the Terms of Service).
-Any ambiguities in the interpretation of these Terms of Service shall not be construed against the drafting party.
+## Limitation of Liability
 
-### SECTION 18 - GOVERNING LAW
+We are liable without limitation for damage caused by intent or gross negligence, for injury to life, body or health, under the German Product Liability Act (Produkthaftungsgesetz), and where we have given a guarantee.
 
-These Terms of Service and any separate agreements whereby we provide you Services shall be governed by and construed in accordance with the laws of Germany.
+For slightly negligent breaches of essential contractual obligations (obligations whose fulfilment makes proper performance of the contract possible and on which you may regularly rely), our liability is limited to damage that was foreseeable and typical for this type of contract. In that case, our total liability per contract year is limited to the fees you paid us in the 12 months before the event giving rise to the claim, and for free plans to EUR 100.
 
-### SECTION 19 - CHANGES TO TERMS OF SERVICE
+In all other cases, we are not liable for slight negligence.
 
-You can review the most current version of the Terms of Service at any time at this page.
+These limitations also apply to the personal liability of our employees, representatives and agents.
 
-We reserve the right, at our sole discretion, to update, change or replace any part of these Terms of Service by posting updates and changes to our website. It is your responsibility to check our website periodically for changes. Your continued use of or access to our website or the Service following the posting of any changes to these Terms of Service constitutes acceptance of those changes.
+---
 
-### SECTION 20 - CONTACT INFORMATION
+## Indemnification
 
-Questions about the Terms of Service should be sent to us at <hello@monoscope.tech>.
+You will defend and indemnify us against third-party claims, and the resulting costs and damages including reasonable legal fees, arising from Customer Data you send to the Service, or from your use of the Service in breach of these Terms or the law. We will notify you promptly of any such claim and let you control its defence.
+
+---
+
+## Governing Law and Disputes
+
+These Terms are governed by the laws of the Federal Republic of Germany, excluding the UN Convention on Contracts for the International Sale of Goods (CISG). If you are a merchant (Kaufmann), a legal entity under public law, or have no general place of jurisdiction in Germany, the courts of Berlin, Germany have exclusive jurisdiction. If you are a consumer, the mandatory laws of the country where you live still apply.
+
+---
+
+## Changes to These Terms
+
+We may update these Terms as the Service changes. For material changes, we will email the account owner at least 30 days before they take effect. If you keep using the Service after that date, the updated Terms apply; if you don't agree, you can cancel before then. The "Last Updated" date above shows the latest revision.
+
+---
+
+## General
+
+- These Terms, together with our [Privacy Policy](/privacy-policy/), [refund policy](/refund-policy/), any DPA and any order form you sign with us, are the entire agreement between you and us about the Service. If they conflict, a signed order form or DPA takes priority over these Terms.
+- If a provision of these Terms is invalid, the rest remain in effect, and the invalid provision is replaced by a valid one that comes closest to its purpose.
+- If we don't enforce a right, we don't waive it.
+- You may not transfer these Terms without our written consent. We may transfer them to an affiliate or to a successor in a merger, acquisition or sale of assets, and will tell you if we do.
+- Neither party is liable for delays caused by events beyond its reasonable control, such as natural disasters, wider internet or infrastructure outages, or government action.
+- We can send you notices by email to your account owner's address or inside the app. Send notices to us at [hello@monoscope.tech](mailto:hello@monoscope.tech).
+
+---
+
+## Contact Us
+
+**Past 3 technologies UG**
+Grüntaler Str. 18
+13357 Berlin
+Germany
+
+Email: [hello@monoscope.tech](mailto:hello@monoscope.tech)
 
 ```=html
+  </div>
 </section>
+<div class="max-w-8xl mx-auto px-3 pt-16">
+  <div class="border-t border-strokeWeak"></div>
+</div>
 ```
