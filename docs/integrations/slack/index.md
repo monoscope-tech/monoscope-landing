@@ -30,6 +30,31 @@ You install the app from a monoscope project. You need a monoscope account and a
 
 To send a project's alerts to a different channel, run `/monoscope-here` in that channel. You must be a project admin.
 
+To try it without your own data, a project admin can connect Slack to the [public demo project](https://app.monoscope.tech/p/00000000-0000-0000-0000-000000000000/).
+
+## Screenshots
+
+```=html
+<div class="space-y-8">
+  <figure>
+    <img src="/assets/img/integrations/slack/alerts.png" alt="A Slack channel with monoscope alerts: a new TypeError with its stack trace and error chart, a p95 latency monitor alert, and a resolved message" width="1600" height="1000" loading="lazy" decoding="async" class="rounded-lg border border-strokeWeak">
+    <figcaption>Alerts in a channel</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/img/integrations/slack/mention-thread.png" alt="A question to @Monoscope in a channel, answered in its thread with the failing endpoint, the error, the likely cause and links to the issue and trace" width="1600" height="1000" loading="lazy" decoding="async" class="rounded-lg border border-strokeWeak">
+    <figcaption>An answer in a thread</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/img/integrations/slack/assistant-pane.png" alt="The Monoscope assistant pane with suggested prompts and an answer that lists the slowest endpoints" width="1600" height="1000" loading="lazy" decoding="async" class="rounded-lg border border-strokeWeak">
+    <figcaption>The assistant pane</figcaption>
+  </figure>
+  <figure>
+    <img src="/assets/img/integrations/slack/slash-commands.png" alt="The /monoscope-here confirmation in a channel, then a /monoscope question answered with an error chart" width="1600" height="1000" loading="lazy" decoding="async" class="rounded-lg border border-strokeWeak">
+    <figcaption>Slash commands</figcaption>
+  </figure>
+</div>
+```
+
 ## What the App Does
 
 - **Alerts and incidents.** Posts alerts and incident summaries to the channels you choose.
