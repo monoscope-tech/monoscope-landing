@@ -23,7 +23,7 @@ After you change a channel, click **Save changes**.
 | Channel | How to connect it |
 |---|---|
 | **Email** | Add the email addresses under **Recipients**. New project members are added automatically. |
-| **Slack** | Click **Connect Slack agent** and approve the app in Slack. Then add channels under **Slack channels**. Invite the monoscope app to each channel. |
+| **Slack** | Click **Connect Slack agent** and approve the app in Slack. Then add channels under **Slack channels**. Invite the monoscope app to each channel. See [Slack](/docs/integrations/slack/). |
 | **Discord** | Click **Add to Discord** and select the server. Then add channels under **Discord**. |
 | **WhatsApp** | Add phone numbers under **Phone numbers**. |
 | **PagerDuty** | In PagerDuty, open **Services** → **Integrations** and add an **Events API v2** integration. Paste its **Integration Key** and click **Connect**. |
