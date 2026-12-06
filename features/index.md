@@ -94,7 +94,7 @@ faqs:
   - q: "Where is my data stored?"
     a: "On monoscope Cloud in the US or the EU, in your own S3 bucket, or on your own servers with the open-source edition (AGPL 3.0)."
   - q: "Are you SOC 2 certified?"
-    a: "Not yet. We sign DPAs, host in the EU, redact in the SDK before data leaves your app, and the code that handles your data is open source."
+    a: "Our SOC 2 Type II audit is in progress. Follow it in our <a href=\"https://trust.inc/monoscope\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-textBrand underline underline-offset-2\">trust center</a>. Meanwhile, we sign DPAs, host in the EU, redact in the SDK before data leaves your app, and the code that handles your data is open source."
   - q: "Do I need to replace my current tools first?"
     a: "No. Point an OpenTelemetry exporter at monoscope, run it next to Datadog or Sentry for a week or two, and compare what each one catches."
 ---

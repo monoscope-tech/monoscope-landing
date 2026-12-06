@@ -326,18 +326,18 @@ switching:
     body: Once you’re happy, send the rest of your services over and retire the tools you don’t need anymore.
 
 security:
-  - title: GDPR
-    body: We’re happy to sign a data processing agreement (DPA) whenever you need one.
-  - title: EU data region
-    body: If you’d prefer, we can store your data in the EU.
+  - title: SOC 2 Type II
+    body: Audit in progress.
+  - title: GDPR and EU hosting
+    body: DPA on request. Keep your data in the EU.
   - title: SSO
-    body: Single sign-on and advanced authentication come with Enterprise.
+    body: Included with Enterprise.
   - title: Redaction
-    body: The SDK strips out the headers and body fields you choose, such as <code>$.password</code>, before any data leaves your app.
-  - title: Data ownership
-    body: With your own S3 bucket, your bucket is the database, so you can query it directly with DuckDB, Spark or SQL.
+    body: The SDK drops fields like <code>$.password</code> before data leaves your app.
+  - title: Your own bucket
+    body: Store data in your S3 and query it with DuckDB, Spark or SQL.
   - title: Open source
-    body: The whole platform is open source on GitHub under AGPL-3.0, so your team can read the code that handles your data.
+    body: AGPL-3.0 on GitHub. Read the code that handles your data.
 
 capabilities:
   - icon: zap
@@ -413,9 +413,12 @@ capabilities:
     <div class="relative flex flex-col items-center space-y-12 pt-16 sm:pt-28">
       <div class="grid md:grid-cols-[3fr_2fr] wrap-in gap-8 md:gap-x-16 md:gap-y-5 items-start mb-[clamp(5rem,10vw,12rem)]!">
         <div class="flex flex-col gap-5 md:contents">
-          <h1 class="md:col-start-1 md:row-start-1 text-5xl md:text-7xl font-medium tracking-tight leading-tight text-balance text-textStrong">Know what happened.<br class="hidden md:block"> <span class="text-textWeak">Fix it. Prove it.</span></h1>
+          <div class="md:col-start-1 md:row-start-1 space-y-4">
+            <p class="inline-flex items-center rounded-lg border border-black/10 dark:border-white/15 bg-white/65 dark:bg-white/5 px-3 py-1 font-mono text-xs uppercase tracking-wider text-textStrong">AI SRE + open-source observability</p>
+            <h1 class="text-5xl md:text-7xl font-medium tracking-tight leading-tight text-balance text-textStrong">Know what happened.<br class="hidden md:block"> <span class="text-textWeak">Fix it. Prove it.</span></h1>
+          </div>
         </div>
-        <div class="hero-copy md:col-start-2 md:row-start-1 space-y-6 md:pt-2">
+        <div class="hero-copy md:col-start-2 md:row-start-1 space-y-6 md:pt-12">
           <p class="text-lg md:text-2xl leading-relaxed text-textStrong/85 text-pretty max-w-[44ch]">Observability data lake and an AI SRE agent, to catch issues and continuously improve production.</p>
           <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
             <a href="https://app.monoscope.tech/login?screen_hint=signup" class="btn h-auto min-h-11 py-3 px-6 rounded-xl bg-fillBrand-strong text-textInverse-strong text-base font-medium inline-flex items-center gap-2 whitespace-nowrap" data-tracking="index-start-trial-1" data-reddit-event="SignUp">Start for free <svg class="h-3 w-3" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#arrow-right"></use></svg></a>
@@ -513,17 +516,43 @@ capabilities:
     </section>
 
 
-    <section class="tone-brand relative w-full">
-      <div class="relative wrap max-w-[80rem] pt-8 md:pt-12 pb-8 space-y-14">
-      <div class="space-y-6 max-w-3xl [&>p:first-child]:mb-3.5">
-        <p class="inline-flex rounded-md px-2.5 py-1 eyebrow font-mono text-[12px] uppercase tracking-wider bg-(--tone-weak)">Why the full request matters</p>
-        <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.2] text-balance text-textStrong">A 200 OK can hide 41 stuck orders.</h2>
-        <p class="max-w-[65ch] text-lg md:text-xl leading-[1.65] text-textWeak text-pretty">A supplier drops <code class="font-mono text-base">tracking_id</code> but still returns 200 OK. Without the full response, an AI investigation guesses wrong.</p>
+    <section id="request-context" class="request-context tone-brand relative w-full" aria-labelledby="request-context-title">
+      <div class="request-context-inner relative wrap max-w-[80rem] pt-8 md:pt-12 pb-8">
+      <div class="request-context-heading">
+        <h2 id="request-context-title" class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.2] text-balance text-textStrong">See what failed <span class="context-title-accent">and why.</span></h2>
+        <p class="max-w-[65ch] text-lg md:text-xl leading-[1.65] text-textWeak text-pretty">monoscope keeps API requests and responses alongside your logs and traces, so you and your AI can investigate with the full context.</p>
       </div>
       <div class="space-y-24 md:space-y-32">
-      <div class="card rounded-2xl border border-strokeWeak overflow-hidden">
+      <div class="space-y-6">
+      <div class="context-comparison card rounded-2xl border border-strokeWeak overflow-hidden">
+        <div class="context-scenario">
+          <p>Example investigation</p>
+          <p>A shipping service reports success but leaves out a tracking number. That missing field leaves 41 orders stuck.</p>
+        </div>
+        <p class="context-gaps-intro">Without the response body, an AI investigation can miss the cause.</p>
         <style>
+          .request-context { scroll-margin-top: 5rem; --context-label-color: #005bd1; }
+          [data-theme=dark] .request-context { --context-label-color: var(--tone); }
+          .request-context-inner { display: grid; gap: 2rem; }
+          .request-context-heading { display: grid; gap: 1.25rem; align-items: start; }
+          .context-title-accent { color: var(--tone); }
+          .context-scenario { display: grid; gap: .5rem; padding: 1.25rem 1.5rem; background: color-mix(in oklab, var(--tone-fill) 6%, var(--color-bgBase)); border-bottom: 1px solid var(--color-strokeWeak); }
+          .context-scenario > p:first-child { color: var(--context-label-color); font-size: .8125rem; font-weight: 600; line-height: 1.5; }
+          .context-scenario > p:last-child { color: var(--color-textStrong); font-size: 1rem; line-height: 1.6; text-wrap: pretty; }
+          .context-gaps-intro { padding: 1.25rem 1.5rem 0; color: var(--color-textWeak); font-size: 1rem; line-height: 1.6; text-wrap: pretty; }
           .context-gaps { display: grid; }
+          .request-context .context-gap { gap: 1rem; }
+          .request-context .context-evidence { min-height: 5.75rem; }
+          .context-answer { display: grid; gap: 1.5rem; align-items: center; padding: 1.5rem; border-top: 1px solid var(--color-strokeWeak); background: color-mix(in oklab, var(--tone-fill) 5%, var(--color-bgBase)); }
+          .context-answer-label { color: var(--context-label-color); font-size: .875rem; font-weight: 600; }
+          .context-answer > div { min-width: 0; }
+          .context-answer .context-response-label { padding: .75rem 1rem; font-size: .75rem; line-height: 1.5; }
+          @media (min-width: 1000px) {
+            .request-context-inner { gap: 2.5rem; }
+            .request-context-heading { grid-template-columns: 1fr 1fr; column-gap: 4rem; align-items: last baseline; }
+            .context-scenario { grid-template-columns: 10rem minmax(0, 1fr); align-items: baseline; column-gap: 1.5rem; }
+            .context-answer { grid-template-columns: 3fr 2fr; gap: 2rem; }
+          }
           .context-gap { display: grid; gap: 1.25rem; padding: 1.5rem; min-width: 0; }
           .context-gap + .context-gap { border-top: 1px solid var(--color-strokeWeak); }
           .context-evidence { display: flex; flex-direction: column; justify-content: center; gap: .75rem; min-height: 7rem; }
@@ -590,14 +619,14 @@ capabilities:
             <blockquote class="rounded-lg bg-fillError-weak px-4 py-3 text-base leading-relaxed text-textStrong text-pretty"><span class="font-medium text-textError">AI:</span> “No previous occurrence found.”</blockquote>
           </div>
         </div>
-        <div class="border-t border-strokeSuccess-weak bg-fillSuccess-weak dark:bg-[color-mix(in_oklab,var(--color-fillSuccess-strong)_13%,var(--color-bgBase))] p-4 md:p-6 grid lg:grid-cols-[3fr_2fr] gap-6 lg:gap-10 items-center">
+        <div class="context-answer">
         <div class="rounded-lg overflow-hidden bg-[oklch(18%_0.02_263)] min-w-0">
-          <p class="px-4 py-2 text-sm font-mono text-white/70 border-b border-white/10">Response comparison · api.acme-logistics.com · before / after 07:52</p>
+          <p class="context-response-label font-mono text-white/70 border-b border-white/10">Response body · before / after 07:52</p>
           <pre class="py-3 text-base leading-relaxed font-mono text-white/90 overflow-x-auto [&>span]:block [&>span]:px-4"><span><span class="text-white/50">HTTP/1.1</span> 200 OK</span><span>{</span><span>  <span class="text-[#8FB6FF]">"shipment_id"</span>: <span class="text-[#F2C27B]">"shp_7Hk2m9"</span>,</span><span>  <span class="text-[#8FB6FF]">"status"</span>: <span class="text-[#F2C27B]">"acknowledged"</span>,</span><span class="ctx-hl flex! justify-between gap-6 w-max min-w-full! bg-[#E11D5C]/25"><span class="text-[#FFB3C9] line-through decoration-[#FF7FA3]/60">  "tracking_id": "AX-99812-NG",</span><span class="text-[#FF9AB6] whitespace-nowrap">missing since 07:52</span></span><span>  <span class="text-[#8FB6FF]">"eta"</span>: <span class="text-[#F2C27B]">"2026-10-09"</span></span><span>}</span></pre>
         </div>
         <div class="space-y-4">
-          <p class="text-sm font-medium text-textSuccess">With monoscope</p>
-          <p class="[text-indent:-0.42em] text-xl leading-snug text-textStrong text-pretty [&_code]:font-mono [&_code]:text-lg">“Acme removed <code>tracking_id</code>. All 41 failures started at 07:52.”</p>
+          <p class="context-answer-label">With monoscope, the response shows the cause</p>
+          <p class="[text-indent:-0.42em] text-xl leading-snug text-textStrong text-pretty [&_code]:font-mono [&_code]:text-lg">“The shipping service stopped sending <code>tracking_id</code>. All 41 failures started at 07:52.”</p>
           <div class="rounded-xl border border-strokeSuccess-weak bg-bgBase p-5 space-y-3">
             <p class="flex items-center gap-3 text-base font-semibold text-textStrong"><svg class="w-5 h-5 shrink-0 text-textSuccess" aria-hidden="true"><use href="/assets/deps/sprite.svg#github"></use></svg><span>monoscope opened the pull request</span></p>
             <p class="text-base leading-relaxed text-textStrong text-pretty"><span class="font-mono text-sm text-textSuccess">PR #491</span> · Fall back when <code class="font-mono text-sm">tracking_id</code> is absent</p>
@@ -613,6 +642,7 @@ capabilities:
           new IntersectionObserver(([e], o) => { if (e.isIntersecting) { el.classList.add('play'); o.disconnect(); } }, { threshold: .35 }).observe(el);
         })();
       </script></div>
+      </div>
       <div class="space-y-6">
         <h3 class="text-3xl md:text-4xl font-medium tracking-tight leading-[1.1] text-balance text-textStrong">Routines: AI checks that run on a schedule, <span class="text-textWeak">then act on what they find.</span></h3>
         <div class="bleed grid sm:grid-cols-2 sm:grid-rows-[auto_1fr_auto_auto_1fr_auto] min-[85rem]:grid-cols-4 min-[85rem]:grid-rows-[auto_1fr_auto] gap-4">
@@ -689,6 +719,7 @@ capabilities:
         <div class="capability-intro space-y-4">
           <h3 class="text-3xl md:text-4xl font-medium tracking-tight leading-[1.1] text-balance text-textStrong">Security and your data</h3>
           <p class="text-xl leading-[1.65] text-textWeak text-pretty">Your data, your bucket, code you can read.</p>
+          <a href="https://trust.inc/monoscope" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 text-textBrand underline underline-offset-4" data-tracking="index-trust-center">Visit the trust center <span class="ms-2" aria-hidden="true">↗</span></a>
         </div>
         <dl class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
           {% for f in this.frontmatter.security %}

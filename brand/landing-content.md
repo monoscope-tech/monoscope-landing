@@ -238,7 +238,7 @@ Stats and quotes: keep. Customer quotes stay verbatim even where they break our 
 3. **Do I have to replace Datadog or Sentry first?** No. Run monoscope next to them for a week or two and compare what each one catches.
 4. **Does the AI change production on its own?** No. Fixes arrive as pull requests that go through your review and your CI.
 5. **Where is my data stored?** On monoscope Cloud in the US or the EU, in your own S3 bucket, or on your own servers with the open-source edition.
-6. **Are you SOC 2 certified?** Not yet. We sign DPAs, host in the EU, redact in the SDK before data leaves your app, and the code that handles your data is open source. If you need it on your infrastructure, self-host or use your own bucket.
+6. **Are you SOC 2 certified?** Our SOC 2 Type II audit is in progress; follow it in our trust center (trust.inc/monoscope). Meanwhile, we sign DPAs, host in the EU, redact in the SDK before data leaves your app, and the code that handles your data is open source. If you need it on your infrastructure, self-host or use your own bucket.
 7. **Can you help us move off Datadog?** Yes. An engineer helps you switch exporters, rebuild key dashboards and monitors, and run both side by side. No charge.
 8. **What counts as an event?** One request (with its bodies), one log line or one span. Metric datapoints and session replays are metered separately and included up to the plan limits.
 
