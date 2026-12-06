@@ -920,36 +920,13 @@ capabilities:
     <section data-theme="dark" class="tone-brand relative w-full bg-transparent! text-textStrong mt-(--inset)">
       <div aria-hidden="true" class="hero-paint absolute inset-y-0 left-1/2 -translate-x-1/2 panel-w rounded-[2rem] overflow-hidden ring-1 ring-white/10"><img src="/assets/img/home/art/pricing-night.webp" alt="" loading="lazy" data-art data-lamp="0.767,0.17" class="absolute inset-x-0 bottom-0 w-full h-56 md:h-80 object-cover object-right-bottom [mask-image:linear-gradient(to_top,black_30%,rgb(0_0_0/.8)_44%,rgb(0_0_0/.52)_58%,rgb(0_0_0/.26)_72%,rgb(0_0_0/.09)_86%,transparent)]"></div>
       <div class="relative wrap max-w-[80rem] pt-24 md:pt-32 pb-56 md:pb-80 space-y-14">
-      <div class="space-y-6 max-w-3xl lg:max-w-none [&>p:first-child]:mb-3.5">
-        <p class="inline-flex rounded-md px-2.5 py-1 eyebrow font-mono text-[12px] uppercase tracking-wider bg-(--tone-weak)">Side by side</p>
-        <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.2] text-balance text-textStrong"><span class="text-textWeak">Every tool has an AI now.</span><br class="hidden lg:block"> Only monoscope reads the full request and response.</h2>
-
-      </div>
-      <div class="space-y-4">
-        <div class="bleed overflow-x-auto rounded-2xl bg-bgRaised ring-1 ring-white/10 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.7)] p-2 pe-10 md:p-3 max-md:[mask-image:linear-gradient(to_left,transparent,black_2.5rem)]">
-{% capture check %}{% render "default/components/status-icon", status:"check" %}{% endcapture %}
-{% capture partial %}{% render "default/components/status-icon", status:"partial" %}{% endcapture %}
-{% capture cross %}{% render "default/components/status-icon", status:"cross" %}{% endcapture %}
-          <table class="w-full min-w-[52rem]! table-fixed border-separate border-spacing-0 text-base text-start">
-            <caption class="sr-only">monoscope compared with Datadog, Sentry and AI SRE layers such as Polylane and Superlog</caption>
-            <colgroup><col class="w-32 md:w-72"><col><col><col><col></colgroup>
-            <thead><tr><td class="sticky left-0 z-10 bg-bgRaised w-32 md:w-72"></td><th scope="col" class="px-4 pt-5 pb-3 text-start align-bottom font-semibold bg-fillBrand-weak border-x border-x-strokeBrand-strong rounded-t-xl border-t border-t-strokeBrand-strong text-textStrong"><img src="/assets/brand/logo_full_white.svg" alt="monoscope" class="h-5 w-auto"></th><th scope="col" class="px-4 pt-5 pb-3 text-start align-bottom font-semibold text-textWeak">Datadog</th><th scope="col" class="px-4 pt-5 pb-3 text-start align-bottom font-semibold text-textWeak">Sentry</th><th scope="col" class="px-4 pt-5 pb-3 text-start align-bottom font-semibold text-textWeak">AI SRE layers<span class="block font-normal text-textWeak">Polylane, Superlog</span></th></tr></thead>
-            <tbody><tr><th scope="row" class="sticky left-0 z-10 bg-bgRaised w-32 md:w-72 border-t border-strokeWeak px-4 py-3.5 text-start align-top text-sm md:text-[15px] leading-snug font-medium text-textStrong text-pretty">Request and response bodies, in and out</th><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty bg-fillBrand-weak border-x border-x-strokeBrand-strong text-textStrong"><span class="flex items-start gap-1.5"><span class="mt-0.5 text-textSuccess">{{check}}</span><span><span class="font-semibold text-textSuccess">Yes</span>, every call, unsampled on paid plans</span></span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="flex items-start gap-2"><span class="mt-0.5 text-iconWarning">{{partial}}</span><span>Not by default; traces are sampled</span></span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="flex items-start gap-2"><span class="mt-0.5 text-iconWarning">{{partial}}</span><span>Request bodies on errors, up to ~10 kB</span></span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="flex items-start gap-2"><span class="mt-0.5 text-iconWarning">{{partial}}</span><span>Only what your telemetry already has</span></span></td></tr><tr><th scope="row" class="sticky left-0 z-10 bg-bgRaised w-32 md:w-72 border-t border-strokeWeak px-4 py-3.5 text-start align-top text-sm md:text-[15px] leading-snug font-medium text-textStrong text-pretty">Breaking changes in third-party APIs</th><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty bg-fillBrand-weak border-x border-x-strokeBrand-strong text-textStrong"><span class="flex items-start gap-1.5"><span class="mt-0.5 text-textSuccess">{{check}}</span><span><span class="font-semibold text-textSuccess">Yes</span></span></span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="flex items-start gap-2"><span class="mt-0.5 text-iconWarning">{{partial}}</span><span>Not in public docs</span></span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="inline-flex items-center gap-1.5 text-textWeak">{{cross}}No</span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="inline-flex items-center gap-1.5 text-textWeak">{{cross}}No</span></td></tr><tr><th scope="row" class="sticky left-0 z-10 bg-bgRaised w-32 md:w-72 border-t border-strokeWeak px-4 py-3.5 text-start align-top text-sm md:text-[15px] leading-snug font-medium text-textStrong text-pretty">AI sees the full request</th><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty bg-fillBrand-weak border-x border-x-strokeBrand-strong text-textStrong"><span class="flex items-start gap-1.5"><span class="mt-0.5 text-textSuccess">{{check}}</span><span><span class="font-semibold text-textSuccess">Yes</span></span></span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="flex items-start gap-2"><span class="mt-0.5 text-iconWarning">{{partial}}</span><span>Not by default</span></span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="inline-flex items-center gap-1.5 text-textWeak">{{cross}}No</span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="flex items-start gap-2"><span class="mt-0.5 text-iconWarning">{{partial}}</span><span>Only if your telemetry has it</span></span></td></tr><tr><th scope="row" class="sticky left-0 z-10 bg-bgRaised w-32 md:w-72 border-t border-strokeWeak px-4 py-3.5 text-start align-top text-sm md:text-[15px] leading-snug font-medium text-textStrong text-pretty">AI investigates and opens fix PRs</th><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty bg-fillBrand-weak border-x border-x-strokeBrand-strong text-textStrong"><span class="flex items-start gap-1.5"><span class="mt-0.5 text-textSuccess">{{check}}</span><span><span class="font-semibold text-textSuccess">Yes</span>, built in</span></span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="flex items-start gap-2"><span class="mt-0.5 text-iconWarning">{{partial}}</span><span>Bits AI, priced separately</span></span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="flex items-start gap-2"><span class="mt-0.5 text-iconWarning">{{partial}}</span><span>Seer, a paid add-on</span></span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="flex items-start gap-1.5"><span class="mt-0.5 text-textSuccess">{{check}}</span><span><span class="font-semibold text-textSuccess">Yes</span>, on top of Datadog or Sentry</span></span></td></tr><tr><th scope="row" class="sticky left-0 z-10 bg-bgRaised w-32 md:w-72 border-t border-strokeWeak px-4 py-3.5 text-start align-top text-sm md:text-[15px] leading-snug font-medium text-textStrong text-pretty">Pricing</th><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty bg-fillBrand-weak border-x border-x-strokeBrand-strong text-textStrong"><span class="flex items-start gap-1.5"><ul class="space-y-1 tabular-nums"><li class="font-semibold text-textSuccess">$29/month for 20M events</li><li>then $1 per million</li><li>Bodies and metrics included</li><li>No host or indexing fees</li></ul></span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="flex items-start gap-1.5"><ul class="space-y-1 tabular-nums"><li>$46/host</li><li>$0.10/GB logs ingested</li><li>$2.50/M logs indexed</li><li>$5/100 custom metrics</li><li>$2.65/1k replays</li></ul></span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="flex items-start gap-1.5"><ul class="space-y-1 tabular-nums"><li>$26/month to start</li><li>$0.29/1k errors</li><li>$1.60/M spans</li><li>$3.75/1k replays</li></ul></span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="flex items-start gap-1.5"><ul class="space-y-1 tabular-nums"><li>Their plan</li><li>plus your Datadog or Sentry bill</li></ul></span></td></tr><tr><th scope="row" class="sticky left-0 z-10 bg-bgRaised w-32 md:w-72 border-t border-strokeWeak px-4 py-3.5 text-start align-top text-sm md:text-[15px] leading-snug font-medium text-textStrong text-pretty">Open source or your own S3</th><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty bg-fillBrand-weak border-x border-x-strokeBrand-strong text-textStrong rounded-b-xl border-b border-b-strokeBrand-strong"><span class="flex items-start gap-1.5"><span class="mt-0.5 text-textSuccess">{{check}}</span><span><span class="font-semibold text-textSuccess">Yes</span>, AGPL; S3 from $199/mo</span></span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="flex items-start gap-2"><span class="mt-0.5 text-iconWarning">{{partial}}</span><span>Logs only, via BYOC Logs</span></span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="flex items-start gap-2"><span class="mt-0.5 text-iconWarning">{{partial}}</span><span>Source-available (FSL)</span></span></td><td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty text-textWeak"><span class="inline-flex items-center gap-1.5 text-textWeak">{{cross}}No</span></td></tr></tbody>
-          </table>
-        </div>
-        <details class="group max-w-[80ch]">
-          <summary class="inline-flex items-center gap-2 min-h-11 cursor-pointer list-none text-sm text-textWeak hover:text-textStrong [&::-webkit-details-marker]:hidden">Sources and assumptions<svg class="size-4 shrink-0 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <p class="pb-2 text-base leading-relaxed text-textWeak text-pretty">List prices from public pricing pages, September 2026 (Datadog host fee: Infrastructure $15 + APM $31; replays: RUM $0.15 + Session Replay $2.50; monoscope Cloud: $29 a month includes 20M events, then $1 per million; metrics included up to 20M datapoints). — means we couldn’t confirm it. Draft: verify every cell before publishing.</p>
-        </details>
-      </div>
-      <div class="pt-8 md:pt-14">
       <!-- PRICING -->
-      <div id="pricing" class="blk w-full space-y-6 scroll-mt-24">
+      <div id="pricing" class="blk w-full space-y-10 scroll-mt-24">
         <div class="flex flex-wrap items-end justify-between gap-5">
-          <div class="space-y-3 max-w-2xl">
-            <p class="font-mono text-[12px] uppercase tracking-wider text-(--tone)">Pricing</p>
-            <h3 class="text-3xl md:text-4xl font-medium tracking-tight leading-[1.1] text-balance text-textStrong">Pay per million events, not per host, per GB and per index</h3>
-            <p class="text-xl leading-[1.65] text-textWeak text-pretty">Cloud from $29/month. Requests, logs and spans at one price, with no host fees.</p>
+          <div class="space-y-6 max-w-2xl [&>p:first-child]:mb-3.5">
+            <p class="inline-flex rounded-md px-2.5 py-1 eyebrow font-mono text-[12px] uppercase tracking-wider bg-(--tone-weak)">Estimate your bill</p>
+            <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.2] text-balance text-textStrong">Move your sliders. See what your workload costs.</h2>
+            <p class="text-xl leading-[1.65] text-textWeak text-pretty">$29/month covers 20M events. A request with its bodies costs the same as a log line or a span. No host fees, no seat fees, no indexing fees.</p>
           </div>
           <a href="/pricing/" class="inline-flex items-center gap-2 min-h-11 text-base font-medium text-textBrand underline underline-offset-4">See full pricing <span aria-hidden="true">→</span></a>
         </div>
@@ -960,6 +937,64 @@ capabilities:
           <a href="https://github.com/monoscope-tech/monoscope" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 text-textBrand underline underline-offset-4" data-tracking="index-github-enterprise" data-reddit-event="ViewContent">Self-host for free <span class="ms-2" aria-hidden="true">↗</span></a>
         </div>
       </div>
+      <div class="space-y-6 pt-8 md:pt-14">
+        <h3 class="text-2xl md:text-3xl font-medium tracking-tight leading-[1.2] text-balance text-textStrong"><span class="text-textWeak">Every tool has an AI now.</span> Only monoscope gives it every request, response, log and trace, at $1 per million events.</h3>
+        <div class="bleed overflow-x-auto rounded-[20px] bg-bgRaised ring-1 ring-white/10 p-2 md:p-3">
+{% capture check %}{% render "default/components/status-icon", status:"check" %}{% endcapture %}
+{% capture partial %}{% render "default/components/status-icon", status:"partial" %}{% endcapture %}
+{% capture cross %}{% render "default/components/status-icon", status:"cross" %}{% endcapture %}
+{% capture th %}sticky left-0 z-10 bg-bgRaised border-t border-strokeWeak px-4 py-3 text-start font-medium text-textStrong{% endcapture %}
+{% capture mono %}border-t border-strokeWeak px-4 py-3 bg-fillBrand-weak border-x text-textStrong{% endcapture %}
+{% capture td %}border-t border-strokeWeak px-4 py-3 text-textWeak{% endcapture %}
+{% capture yes %}inline-flex items-center gap-1.5 text-textSuccess font-semibold{% endcapture %}
+          <table class="w-full min-w-[50rem]! table-fixed border-separate border-spacing-0 text-sm text-start">
+            <caption class="sr-only">monoscope compared with Datadog, Sentry, and AI SRE layers</caption>
+            <colgroup><col class="w-44 md:w-64"><col><col><col><col></colgroup>
+            <thead>
+              <tr>
+                <td class="sticky left-0 z-10 bg-bgRaised"></td>
+                <th scope="col" class="px-4 py-4 text-start font-semibold bg-fillBrand-weak border-x border-t border-strokeBrand-strong rounded-t-xl text-textStrong"><img src="/assets/brand/logo_full_white.svg" alt="monoscope" class="h-4 w-auto"></th>
+                <th scope="col" class="px-4 py-4 text-start font-semibold text-textWeak">Datadog</th>
+                <th scope="col" class="px-4 py-4 text-start font-semibold text-textWeak">Sentry</th>
+                <th scope="col" class="px-4 py-4 text-start font-semibold text-textWeak">AI SRE layers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="{{th}}">Request &amp; response bodies</th>
+                <td class="{{mono}} border-x-strokeBrand-strong"><span class="{{yes}}">{{check}}Unsampled</span></td>
+                <td class="{{td}}"><span class="inline-flex items-center gap-1.5">{{partial}}Off by default</span></td>
+                <td class="{{td}}"><span class="inline-flex items-center gap-1.5">{{partial}}Errors, ~10 kB</span></td>
+                <td class="{{td}}"><span class="inline-flex items-center gap-1.5">{{partial}}Via your tool</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="{{th}}">API breaking changes</th>
+                <td class="{{mono}} border-x-strokeBrand-strong"><span class="{{yes}}">{{check}}Automatic</span></td>
+                <td class="{{td}}"><span class="inline-flex items-center gap-1.5">{{cross}}No</span></td>
+                <td class="{{td}}"><span class="inline-flex items-center gap-1.5">{{cross}}No</span></td>
+                <td class="{{td}}"><span class="inline-flex items-center gap-1.5">{{cross}}No</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="{{th}}">Built-in AI SRE</th>
+                <td class="{{mono}} border-x-strokeBrand-strong"><span class="{{yes}}">{{check}}Included</span></td>
+                <td class="{{td}}"><span class="inline-flex items-center gap-1.5">{{partial}}Bits AI add-on</span></td>
+                <td class="{{td}}"><span class="inline-flex items-center gap-1.5">{{partial}}Seer add-on</span></td>
+                <td class="{{td}}"><span class="inline-flex items-center gap-1.5">{{check}}Needs Datadog/Sentry</span></td>
+              </tr>
+              <tr>
+                <th scope="row" class="{{th}}">Open source + own S3</th>
+                <td class="{{mono}} border-b border-strokeBrand-strong rounded-b-xl"><span class="{{yes}}">{{check}}AGPL · S3 +$199/mo</span></td>
+                <td class="{{td}}"><span class="inline-flex items-center gap-1.5">{{partial}}Logs only</span></td>
+                <td class="{{td}}"><span class="inline-flex items-center gap-1.5">{{partial}}Source-available</span></td>
+                <td class="{{td}}"><span class="inline-flex items-center gap-1.5">{{cross}}No</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="group max-w-[80ch]">
+          <summary class="inline-flex items-center gap-2 min-h-11 cursor-pointer list-none text-sm text-textWeak hover:text-textStrong [&::-webkit-details-marker]:hidden">Sources and assumptions<svg class="size-4 shrink-0 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <p class="pb-2 text-base leading-relaxed text-textWeak text-pretty">From public docs and pricing pages, September 2026. monoscope bodies are unsampled on paid plans. Draft: verify every cell before publishing.</p>
+        </details>
       </div>
       </div>
     </section>
