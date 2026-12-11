@@ -52,7 +52,7 @@ function buildLayout(title, section) {
         } },
         { type: 'div', props: { style: { display: 'flex', alignItems: 'center', gap: '16px' }, children: [
           { type: 'div', props: { style: { display: 'flex', width: '48px', height: '3px', backgroundColor: '#3b82f6', borderRadius: '2px' }, children: '' } },
-          { type: 'div', props: { style: { display: 'flex', color: '#6b7280', fontSize: 16, fontWeight: 400 }, children: 'monoscope.tech' } },
+          { type: 'div', props: { style: { display: 'flex', color: '#6b7280', fontSize: 16, fontWeight: 400 }, children: 'monoscopehq.com' } },
         ] } },
       ],
     },

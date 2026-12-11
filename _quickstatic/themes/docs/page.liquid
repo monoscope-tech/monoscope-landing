@@ -10,7 +10,7 @@
       | Monoscope Docs
     </title>
     <meta name="description" content="Monoscope product and SDKs documentation">
-    <link rel="canonical" href="https://monoscope.tech{{this.permalink}}">
+    <link rel="canonical" href="https://monoscopehq.com{{this.permalink}}">
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,10 +24,10 @@
     {% assign og_parts = this.permalink | split: '/' %}{% assign og_slug = '' %}{% for p in og_parts %}{% if p != '' %}{% if og_slug != '' %}{% assign og_slug = og_slug | append: '/' %}{% endif %}{% assign og_slug = og_slug | append: p %}{% endif %}{% endfor %}
     <meta
       property="og:image"
-      content="{% if this.frontmatter.ogImage %}{{this.frontmatter.ogImage}}{% else %}https://monoscope.tech/assets/og/{{ og_slug }}.png{% endif %}"
+      content="{% if this.frontmatter.ogImage %}{{this.frontmatter.ogImage}}{% else %}https://monoscopehq.com/assets/og/{{ og_slug }}.png{% endif %}"
     >
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="{% if this.frontmatter.ogImage %}{{this.frontmatter.ogImage}}{% else %}https://monoscope.tech/assets/og/{{ og_slug }}.png{% endif %}">
+    <meta name="twitter:image" content="{% if this.frontmatter.ogImage %}{{this.frontmatter.ogImage}}{% else %}https://monoscopehq.com/assets/og/{{ og_slug }}.png{% endif %}">
     <meta
       property="og:type"
       content="{% if this.frontmatter.ogType %}{{this.frontmatter.ogType}}{% else %}article{% endif %}"
@@ -1137,7 +1137,7 @@
                 <svg class="icon inline h-4 w-4 fill-current text-textBrand"><use xlink:href="/assets/deps/fontawesome/brands.svg#discord"></use></svg>
                 <a
                   class="text-textBrand-strong hover:text-textBrand-weak underline underline-offset-4 transition-colors"
-                  href="https://monoscope.tech/discord"
+                  href="https://monoscopehq.com/discord"
                   target="_blank"
                   rel="noopener noreferrer"
                   >Discord Community Server</a
