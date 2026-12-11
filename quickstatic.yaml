@@ -1,4 +1,4 @@
-base_url: "https://monoscope.tech"
+base_url: "https://monoscopehq.com"
 title: monoscope
 description: Monitoring and Observability Platform.
 # Stylesheet cache-buster; build.sh replaces it with a hash of tailwind.min.css
