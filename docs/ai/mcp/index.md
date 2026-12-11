@@ -1,7 +1,7 @@
 ---
 title: MCP Server
 date: 2026-05-03
-updatedDate: 2026-10-01
+updatedDate: 2026-12-11
 faLogo: plug
 menuWeight: 4
 hideToc: false
@@ -29,61 +29,52 @@ process.
   - `find_error_patterns` — top established log patterns ranked by current-hour count. Use to answer "what is blowing up right now" without crafting a query.
   - `search_events_nl` — translate a natural-language description into a KQL query (returns the query for the agent to execute via `search_events`).
   - `analyze_issue` — fetch an issue and return both the payload and an LLM-generated diagnosis (probable cause / signals / next steps).
-- **Same auth as the REST API** — Bearer API key. Project scope is encoded in the key; one key per project. See [API Reference → Getting Started](/docs/api-reference/getting-started/) for how to mint one.
+- **Sign in with OAuth** — add the URL to Claude, ChatGPT, Cursor, VS Code or any MCP client, sign in to Monoscope and pick a project. No key to copy. Headless agents can still send a project API key instead.
 
 ## Quick start
 
+The server URL is `https://api.monoscope.tech/api/v1/mcp`. Clients that support remote MCP servers discover the sign-in flow on their own: you approve the connection on a Monoscope consent page and choose which project it can reach. The connection acts with your role in that project, so a viewer's assistant can read but not change anything.
+
+### Claude (claude.ai, Desktop, mobile)
+
+**Settings → Connectors → Add custom connector**, paste the URL, then **Connect** and sign in.
+
 ### Claude Code
 
-Add the server with one command:
+```sh
+claude mcp add --transport http monoscope https://api.monoscope.tech/api/v1/mcp
+```
+
+Run `/mcp`, pick `monoscope` and authenticate. Then ask in natural language: `which services have the most errors right now?`, `mute the high-CPU alert for an hour`, `analyze issue 9f2c3d…`.
+
+### ChatGPT
+
+**Settings → Apps → Advanced settings**, enable **Developer mode**, then **Create app**: paste the URL and choose **OAuth**.
+
+### Cursor, VS Code, Windsurf, Gemini CLI and others
+
+Add the URL as a remote (Streamable HTTP) server. For Cursor, `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "monoscope": { "url": "https://api.monoscope.tech/api/v1/mcp" }
+  }
+}
+```
+
+VS Code: `code --add-mcp '{"name":"monoscope","type":"http","url":"https://api.monoscope.tech/api/v1/mcp"}'`. Gemini CLI: `gemini mcp add --transport http monoscope https://api.monoscope.tech/api/v1/mcp`.
+
+### With an API key (CI, background agents)
+
+Clients that cannot open a browser send a project API key instead. Mint one at **Settings → API Keys** or with `monoscope api-keys create`:
 
 ```sh
 claude mcp add --transport http monoscope https://api.monoscope.tech/api/v1/mcp \
   --header "Authorization: Bearer YOUR_API_KEY"
 ```
 
-To share the server with your team, put it in the repo's `.mcp.json` and reference `${MONOSCOPE_API_KEY}` in the header, so each person uses their own key. You can also add the same `mcpServers` entry to `~/.claude.json` by hand:
-
-```json
-{
-  "mcpServers": {
-    "monoscope": {
-      "url": "https://api.monoscope.tech/api/v1/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_API_KEY"
-      }
-    }
-  }
-}
-```
-
-Run `/mcp` in Claude Code to confirm `monoscope` appears with its
-tool catalog. Then ask in natural language — `which services have the
-most errors right now?`, `mute the high-CPU alert for an hour`, `analyze
-issue 9f2c3d…` — Claude picks the right tool.
-
-### Cursor
-
-Cursor reads `~/.cursor/mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "monoscope": {
-      "url": "https://api.monoscope.tech/api/v1/mcp",
-      "headers": {
-        "Authorization": "Bearer YOUR_API_KEY"
-      }
-    }
-  }
-}
-```
-
-### Cline / Continue / other clients
-
-Use the same JSON-RPC endpoint. The MCP spec doesn't mandate a single
-config format — copy the auth header convention into whatever your
-client uses.
+In a shared `.mcp.json`, reference `${MONOSCOPE_API_KEY}` in the header so each person uses their own key.
 
 ## Verifying with curl
 
@@ -194,16 +185,11 @@ Every tool call returns the standard MCP envelope:
 
 ## Auth, project scoping, and security
 
-- Bearer token in the `Authorization` header, same scheme as the REST API.
-  Mint keys at **Settings → API Keys** in the dashboard, or via
-  `monoscope api-keys create` from the CLI.
-- A key is scoped to one project. The MCP server reads the project from
-  the key — no `X-Project-Id` header to remember.
-- The endpoint is hosted on TLS-only `api.monoscope.tech`. Do not put a
-  raw API key into a client config that other people share — use
-  per-user keys.
-- The MCP route does **not** expose itself as a tool, so an agent cannot
-  recursively call `/api/v1/mcp` from inside a tool call.
+- **OAuth 2.1** with PKCE and dynamic client registration. Discovery follows the MCP authorization spec: an unauthenticated request gets `401` with a `WWW-Authenticate` header pointing at `/.well-known/oauth-protected-resource`.
+- Each approved connection is pinned to the one project you chose and acts with your current role there. Removing you from the project, or a role change, takes effect on the next call. Access tokens last an hour and are refreshed automatically; an unused connection lapses after 30 days.
+- **API keys** remain supported: `Authorization: Bearer <key>`, scoped to the key's project. Use per-user keys; never share a raw key in a team config.
+- The MCP route does **not** expose itself as a tool, so an agent cannot recursively call `/api/v1/mcp` from inside a tool call.
+- Server card: `https://api.monoscope.tech/api/v1/mcp/server-card`.
 
 ## See also
 
