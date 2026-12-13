@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Monoscope · Link preview</title>
+<style>
+@font-face{font-family:Inter;src:url(/assets/fonts/InterVariable.woff2)}
+body{margin:0 auto;width:min(92%,960px);background:#f6f8fb;color:#000626;font:16px Inter,system-ui,sans-serif}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin:6vh 0 24px}h1{font-size:clamp(22px,4vw,36px);letter-spacing:-.04em;margin:0}
+nav{background:#e6ebf4;border-radius:12px;padding:4px;gap:3px}
+button{border:none;background:none;border-radius:9px;padding:10px 15px;color:inherit;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #0001}
+figure{margin:auto;box-shadow:0 12px 45px #06183c14;border:1px solid #d5ddeb;background:white;border-radius:18px;overflow:hidden}
+video,img{width:100%;height:auto;vertical-align:middle}
+figcaption{padding:18px 22px;line-height:1.45;font-weight:600}
+a{color:#0056d6;text-underline-offset:4px}small{display:block;color:#54617a;font-weight:450;margin-bottom:3px}
+footer{margin:22px 0;color:#526078;font-size:14px}
+</style>
+<header><h1>Monoscope link preview</h1>
+<nav aria-label="Preview mode">
+<button aria-pressed="true">Video</button><button aria-pressed="false">Small card</button><button aria-pressed="false">Poster</button>
+</nav></header>
+<figure>
+<video width="1200" height="630" muted loop playsinline controls poster="/assets/demos/monoscope-tour.jpg" src="/assets/demos/monoscope-tour.mp4" aria-label="Monoscope product tour"></video>
+<img hidden width="1200" height="630" src="/assets/demos/monoscope-tour.jpg" alt="Monoscope Ask AI plots error spans by service name in a bar chart.">
+<figcaption><small>monoscopehq.com</small>Observability with an AI SRE built in | Monoscope</figcaption>
+</figure>
+<footer><span>23.5 seconds · 1200 × 630 · Silent loop</span><a href="/">Visit Monoscope</a></footer>
+<script>
+const video=document.querySelector('video'), modes=document.querySelectorAll('button')
+function show(index){
+  modes.forEach((button,i)=>button.setAttribute('aria-pressed',i===index))
+  document.querySelector('figure').style.maxWidth=index===1?'360px':''
+  video.hidden=index===2
+  document.querySelector('img').hidden=!video.hidden
+  if(video.hidden) video.pause()
+  else if(!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(()=>{})
+}
+modes.forEach((button,i)=>button.onclick=()=>show(i))
+show(0)
+</script>
+</html>
