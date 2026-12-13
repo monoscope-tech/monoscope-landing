@@ -459,6 +459,20 @@ security:
   {% for a in this.frontmatter.agents %}
   #agents:has(input[value="{{forloop.index}}"]:checked) [data-panel="{{forloop.index}}"] { display:block; }
   {% endfor %}
+  .customer-mark { display: grid; place-items: center; opacity: .6; }
+  .customer-mark:hover { opacity: .8; }
+  .customer-mark img { grid-area: 1 / 1; object-fit: contain; }
+  .customer-mark img + img { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .customer-mark img:not(:only-child) { animation: customer-fade 10s ease-in-out var(--delay) infinite alternate backwards; }
+    .customer-mark img:nth-child(2) { animation-direction: alternate-reverse; }
+    .customer-logos:hover img:not(:only-child) { animation-play-state: paused; }
+    @keyframes customer-fade {
+      0%, 46% { opacity: 1; }
+      54%, 100% { opacity: 0; }
+    }
+  }
+
   .home-product {
     border: 1px solid var(--lp-border);
     border-radius: 12px;
@@ -713,11 +727,14 @@ security:
       </div>
 
       <!-- Quiet customer logo strip -->
-      <div class="mt-10 pt-8 border-t border-(--lp-tone)/[0.07] grid grid-cols-4 sm:grid-cols-8 gap-6 items-center">
+      <div class="customer-logos mt-10 pt-8 border-t border-(--lp-tone)/[0.07] grid grid-cols-4 sm:grid-cols-8 gap-6 items-center">
         <p class="col-span-full text-center text-[13px] home-muted">Trusted by engineering teams at</p>
-        {% assign customers = "Andela|andela.svg,Partna|partna.svg,Grovepay|grovepay.svg,Sameday|sameday.svg,Platnova|platnova.png,Payfonte|payfonte.svg,Thepeer|thepeer.svg,Blockradar|blockradar-full.svg" | split: "," %}
+        {% assign customers = "Andela|andela.svg,Partna|partna.svg|Woodcore|woodcore-logo-full.svg|0s,Grovepay|grovepay.svg,Sameday|sameday.svg|Shipbubble|shipbubble.svg|-2.5s,Platnova|platnova.png|Corona Management Systems|coronams-logo.svg|5s,Payfonte|payfonte.svg,Thepeer|thepeer.svg|Community Fluency|community_fluency.png|2.5s,Blockradar|blockradar-full.svg" | split: "," %}
         {% for c in customers %}{% assign cn = c | split: "|" %}
-        <div class="flex items-center justify-center"><img src="/assets/img/customers/{{cn[1]}}" alt="{{cn[0]}}" loading="lazy" decoding="async" class="h-5 sm:h-6 w-auto brightness-0 dark:invert opacity-60 hover:opacity-80 transition-opacity duration-150"></div>
+        <div class="customer-mark"{% if cn[3] %} style="--delay: {{cn[4]}}"{% endif %}>
+          <img src="/assets/img/customers/{{cn[1]}}" alt="{{cn[0]}}" loading="lazy" class="h-5 sm:h-6 w-auto brightness-0 dark:invert">
+          {% if cn[3] %}<img src="/assets/img/customers/{{cn[3]}}" alt="{{cn[2]}}" loading="lazy" class="h-5 sm:h-6 w-auto brightness-0 dark:invert">{% endif %}
+        </div>
         {% endfor %}
       </div>
     </div>
