@@ -1,6 +1,10 @@
 ---
 title: Observability with an AI SRE built in
 description: Open-source observability where every issue comes with the exact request behind it, the response, the trace and what the customer saw, and an AI that opens the fix. Free to start.
+og_type: website
+ogImage: https://monoscopehq.com/assets/demos/monoscope-tour.jpg
+ogImageAlt: Monoscope Ask AI plots error spans by service name in a bar chart.
+ogVideo: https://monoscopehq.com/assets/demos/monoscope-tour.mp4
 enableFreeTier: true
 testimonials:
   - stat: 20x

@@ -32,6 +32,18 @@
       property="og:image"
       content="{% if this.frontmatter.ogImage %}{{this.frontmatter.ogImage}}{% else %}https://monoscopehq.com/assets/og/{{ og_slug }}.png{% endif %}"
     >
+    {% if this.frontmatter.ogVideo %}
+    <meta property="og:url" content="https://monoscopehq.com{{this.permalink}}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{this.frontmatter.ogImageAlt | escape}}">
+    <meta property="og:video" content="{{this.frontmatter.ogVideo}}">
+    <meta property="og:video:secure_url" content="{{this.frontmatter.ogVideo}}">
+    <meta property="og:video:type" content="video/mp4">
+    <meta property="og:video:width" content="1200">
+    <meta property="og:video:height" content="630">
+    <meta name="twitter:image:alt" content="{{this.frontmatter.ogImageAlt | escape}}">
+    {% endif %}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="{% if this.frontmatter.ogImage %}{{this.frontmatter.ogImage}}{% else %}https://monoscopehq.com/assets/og/{{ og_slug }}.png{% endif %}">
     <meta
