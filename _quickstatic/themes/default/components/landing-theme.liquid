@@ -1,0 +1,150 @@
+<style>
+  body:has(.home) {
+    --lp-blue: #1268ee;
+  }
+  body:has(.home) .footer-scene { display: none; }
+  .home {
+    --lp-tone: light-dark(#000626, white);
+    --lp-bg: light-dark(var(--color-bgBase), oklch(0.142 0.004 260));
+    --lp-surface: light-dark(white, oklch(0.172 0.004 260));
+    --lp-border: light-dark(#00062620, #ffffff15);
+    --lp-ink: light-dark(#10172e, #f1f1f2);
+    --lp-muted: light-dark(#48546b, #aaaab2);
+    color-scheme: light;
+    background: var(--lp-bg);
+    color: var(--lp-ink);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  [data-theme="dark"] .home { color-scheme: dark; }
+  .home-surface { background: var(--lp-surface); }
+  .home-inset { background: light-dark(#f2f5fa, #0c0c0e); }
+  .home-feature-icon {
+    background: color-mix(in oklab, var(--accent) 14%, transparent);
+    color: light-dark(color-mix(in oklab, var(--accent) 68%, black), var(--accent));
+  }
+  .home-bar { background: light-dark(#f8faff, #141416); }
+  .home-muted { color: var(--lp-muted); }
+  .home-ink { color: var(--lp-ink); }
+
+  .product-art {
+    --art-bg: light-dark(#f3f6fb, #141619);
+    --art-panel: light-dark(#fff, #1d2025);
+    --art-blue: light-dark(#175fc9, #78a8ff);
+    --art-green: light-dark(#08794f, #78d5aa);
+    --art-purple: light-dark(#7747bc, #be9cff);
+    --art-gold: light-dark(#965408, #f3bf80);
+    --art-error: light-dark(#bd4141, #ff8989);
+    --art-warning: light-dark(#ffe5e5, #402529);
+    container-type: inline-size;
+    aspect-ratio: 8/5;
+    background: var(--art-bg);
+    color: var(--lp-ink);
+    overflow: hidden;
+  }
+  .preview-message, .preview-catalog { padding: 5cqw; font-size: 4.2cqw; line-height: 1.5; }
+  .preview-message { display: flex; gap: 3cqw; padding: 5cqw 3cqw; font-size: 3.8cqw; line-height: 1.42; }
+  .preview-message img { flex: none; width: 10cqw; height: 10cqw; border-radius: 2cqw; }
+  .preview-message small { font-size: .76em; font-weight: 500; color: var(--lp-muted); background: var(--lp-border); padding: .5cqw 1cqw; border-radius: 1cqw; }
+  .preview-message time, .preview-catalog span { color: var(--lp-muted); font-size: 3.6cqw; }
+  .preview-message p { margin: 2.4cqw 0; }
+  .product-art code { color: var(--art-blue); font-size: .94em; }
+  .preview-message code { color: light-dark(#a34012, #e8912d); background: light-dark(#f8f8f8, #222529); border-radius: 1cqw; padding: 0 .6cqw; white-space: nowrap; }
+  .preview-actions { display: flex; gap: 2cqw; font-size: 3.45cqw; font-weight: 600; white-space: nowrap; }
+  .preview-actions span { padding: 1.6cqw 3cqw; border-radius: 1cqw; }
+  .preview-actions span:first-child { color: white; background: #007a5a; }
+  .preview-actions span:last-child { box-shadow: inset 0 0 0 .4cqw rgb(from var(--lp-tone) r g b / .25); }
+  .preview-catalog, .preview-catalog .endpoint { display: flex; align-items: center; gap: 3cqw; }
+  .preview-catalog { flex-wrap: wrap; }
+  .preview-catalog span { margin-left: auto; }
+  .preview-catalog .endpoint { position: relative; width: 100%; padding: 5cqw 3cqw; border-top: 1px solid var(--lp-border); }
+  .preview-catalog .endpoint code { width: 14cqw; text-align: center; background: #4285ff20; border-radius: 1.2cqw; }
+  .preview-catalog .endpoint:first-of-type code { color: var(--art-green); background: #36ba8220; }
+  .preview-catalog .endpoint b { font: 4.3cqw monospace; }
+  .preview-catalog .endpoint .preview-highlight { position: absolute; inset: 0; background: #4285ff20; border-radius: 2cqw; opacity: 0; }
+
+  .home-wrap {
+    width: 100%;
+    max-width: var(--max-width-9xl, 96rem);
+    margin-inline: auto;
+    padding-inline: 0.75rem;
+  }
+
+  .home-horizon {
+    height: clamp(9rem, 16.667vw, 24rem);
+    padding-top: 7rem;
+    box-sizing: content-box;
+    background: #1367a5;
+    mask-image: linear-gradient(to top, black 20%, #0009 42%, #0005 calc(100% - 7rem), transparent 94%);
+  }
+  .home-horizon img { mask-image: linear-gradient(transparent, black 5%); }
+
+  .home-divider {
+    border-top: 1px solid var(--lp-border);
+  }
+
+  .home-btn-primary, .home-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 1rem;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 150ms ease-out, transform 150ms ease-out;
+  }
+  body:has(.home) :is(#nav-actions .btn, .plan-action.btn, .home-btn-primary) {
+    background: var(--lp-blue);
+    color: #fff;
+    box-shadow: inset 0 1px 0 #ffffff38, 0 12px 28px -10px #0068ff80;
+  }
+  body:has(.home) :is(#nav-actions .btn, .plan-action.btn, .home-btn-primary):hover { background: #095fd9; }
+  .home-btn-secondary {
+    background: light-dark(white, #ffffff12);
+    color: var(--lp-ink);
+    box-shadow: inset 0 0 0 1px var(--lp-border);
+  }
+  .home-btn-secondary:hover { background: light-dark(#edf2fc, #ffffff20); }
+  .home :is(.home-btn-primary, .home-btn-secondary):active { transform: scale(0.96); }
+  .home a:focus-visible { outline: 2px solid var(--lp-blue); outline-offset: 3px; }
+
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--lp-muted);
+    transition: color 150ms ease-out;
+  }
+  .home-link:hover { color: var(--lp-ink); }
+
+  /* Concentric obsidian product frame with subtle chapter-tinted top sheen */
+  .home-frame {
+    position: relative;
+    z-index: 1;
+    border-radius: 16px;
+    padding: 6px;
+    background: linear-gradient(180deg, rgb(from var(--lp-tone) r g b / 0.055), rgb(from var(--lp-tone) r g b / 0.02));
+    box-shadow:
+      inset 0 0 0 1px rgb(from var(--lp-tone) r g b / 0.09),
+      0 32px 80px -28px light-dark(#142b532b, #000e),
+      0 -18px 60px -28px var(--frame-glow, oklch(0.55 0.14 255 / 0.18));
+  }
+  .home-frame-inner > .home-bar { border-bottom: 1px solid light-dark(#dfe4ec, #252529); }
+  .home-frame-inner {
+    border-radius: 10px;
+    overflow: hidden;
+    background: #111113;
+    box-shadow: inset 0 0 0 1px rgb(from var(--lp-tone) r g b / 0.06);
+  }
+
+  .home [data-copy] { color: var(--lp-muted); cursor: pointer; }
+  .home [data-copy]:hover { color: var(--lp-ink); background: var(--lp-border); }
+  .home [data-done] svg:nth-child(2) { color: light-dark(#096446, #8ddbb1); }
+</style>
+<script src="/assets/js/landing-copy.js" defer></script>

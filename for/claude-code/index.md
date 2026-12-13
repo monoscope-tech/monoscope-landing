@@ -7,7 +7,7 @@ tone: warning
 h1: "Give Claude Code the request that broke production"
 pitch: "Most observability tools hand your agent sampled spans and error strings. monoscope keeps every request and response, yours and your suppliers', so Claude Code reads the payload that failed before it edits a line."
 docs: /docs/ai/mcp/
-art: page-coding-agents.webp
+art: page-routines.webp
 terminal: claude
 sections:
   - id: evidence

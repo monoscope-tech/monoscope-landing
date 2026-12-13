@@ -1,14 +1,32 @@
-<!-- Issues (lp/b hero tab and Know chapter): the error issues list, open the frontend-web SyntaxError, jump down to its trace breakdown (9 spans). ~9s loop. -->
-<link rel="stylesheet" href="screens-ipad/app.css">
-<section data-screen="issues" data-src="screens-ipad/issues-errors.html"></section>
-<section data-screen="issue"  data-src="screens-ipad/issue-trace.html"></section>
+<link rel="stylesheet" href="search.css">
+<section data-screen="issues">
+  <img src="/assets/demos/img/issue-inbox.webp" width="1180" height="820" alt="Issues inbox with event counts and recent activity">
+  <div class="prompt inbox-search"></div>
+</section>
+<section data-screen="shipping">
+  <img src="/assets/demos/img/issue-shipping.webp" width="1180" height="820" alt="Shipping issues including a failed quote during checkout">
+</section>
+<section data-screen="issue">
+  <img src="/assets/demos/img/issue-detail.webp" width="1180" height="820" alt="Checkout failed to get a shipping quote. 23 users affected.">
+</section>
+<section data-screen="analysis">
+  <img src="/assets/demos/img/issue-analysis.webp" width="1180" height="820" alt="AI analysis suggests the shipping service closed the connection during the POST request">
+</section>
+<section data-screen="trace">
+  <img src="/assets/demos/img/issue-trace.webp" width="1180" height="820" alt="Checkout trace waterfall with 79 spans and 7 errors">
+</section>
 
 <script type="application/json" data-storyboard>
 [
-  { "screen": "issues", "wait": 1800 },
-  { "cursor": "a[href*='bf0881c3']", "click": true, "wait": 100 },
-  { "screen": "issue", "wait": 1500 },
-  { "cursor": "a[href='#issue-trace']", "click": true, "wait": 100 },
-  { "scroll": "details:has(#trace_span_container)", "wait": 3000 }
+  { "screen": "issues", "wait": 950 },
+  { "cursor": [7.6, 8.6], "click": true, "wait": 50 },
+  { "type": { "target": ".inbox-search", "text": "shipping" }, "wait": 200 },
+  { "screen": "shipping", "wait": 700 },
+  { "cursor": [31, 19.7], "click": true, "wait": 50 },
+  { "screen": "issue", "wait": 1800 },
+  { "cursor": [82, 65], "click": true, "wait": 50 },
+  { "screen": "analysis", "wait": 2700 },
+  { "cursor": [21, 90], "click": true, "wait": 50 },
+  { "screen": "trace", "wait": 2550 }
 ]
 </script>

@@ -16,9 +16,10 @@ tone: violet
 h1: "Real user monitoring that reaches the backend"
 pitch: "See how fast each page loads for real users, which browsers hit errors and where they rage-click. Each page links to the API requests behind it, so the AI SRE reads what the server received."
 playground: rum/sessions
-hero_demo: /assets/demos/replay-b.html
+hero_demo: /assets/demos/replay-b.html?v=4
 hero_shot: session-replay
 hero_frame: "app.monoscope.tech / real user monitoring"
+art_focus: 15%
 art: page-real-user-monitoring.webp
 sections:
   - id: vitals

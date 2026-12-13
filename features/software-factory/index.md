@@ -15,7 +15,7 @@ tone: violet
 h1: "The quality loop for your software factory"
 pitch: "Plug monoscope into the coding agents you already run so they read production before they write code. Or let it run its own loop: watch production, find what to fix, open the pull request."
 playground: ai/routines
-hero_demo: /assets/demos/fix-b.html
+hero_demo: /assets/demos/fix-b.html?v=3
 hero_shot: routines
 hero_frame: "Slack · app.monoscope.tech / ai / routines"
 art: page-coding-agents.webp

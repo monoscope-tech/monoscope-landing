@@ -31,6 +31,18 @@
       "source": "assets/demos/screens/slack.html and assets/demos/slack.css",
       "view": "Existing authored homepage notification, enlarged with sender, message and primary action"
     },
+    "error-tracking": {
+      "source": "assets/demos/screens/issue.html, issue #112357",
+      "view": "Compact issue summary with the four demo events and an illustrative frequency chart."
+    },
+    "trace": {
+      "source": "assets/img/product/trace-dark.webp",
+      "view": "Illustrative checkout waterfall using the demo services and sample timings."
+    },
+    "uptime": {
+      "source": "assets/img/product/uptime-check-dark.webp",
+      "view": "Demo check summary with an illustrative response-time curve."
+    },
     "s3": {
       "source": "Root index.md, Prove chapter DuckDB example; docs/dashboard/settings-pages/s3-storage/index.md",
       "view": "Documented direct query workflow; no connected-bucket state implied"

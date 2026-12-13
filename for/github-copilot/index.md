@@ -7,7 +7,7 @@ tone: violet
 h1: "Give GitHub Copilot the request that broke production"
 pitch: "Most observability tools hand your agent sampled spans and error strings. monoscope keeps every request and response, yours and your suppliers', so GitHub Copilot reads the payload that failed before it edits a line."
 docs: /docs/ai/mcp/
-art: page-coding-agents.webp
+art: page-docs.webp
 terminal: copilot
 sections:
   - id: evidence

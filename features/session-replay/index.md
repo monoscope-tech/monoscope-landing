@@ -8,8 +8,11 @@ tone: violet
 h1: "The customer’s screen, and the request behind it"
 pitch: "Replay the customer's screen at the moment it broke, with the error toast and the console. One click takes you to the backend request and its trace."
 playground: rum/sessions
-hero_demo: /assets/demos/replay-b.html
+hero_preview: session-replay
+preview_alt: "A shopper places an order and an error appears on the replay timeline."
+hero_demo: /assets/demos/replay-b.html?v=4
 hero_frame: "app.monoscope.tech / session replay"
+art_focus: 15%
 art: page-session-replay.webp
 sections:
   - id: replay

@@ -25,7 +25,12 @@ ignore:
   - "./node_modules/**"
   - ".git"
   - "./.claude/**"
+  - "./.agents/**"
+  - "./.codex/**"
+  - "./.impeccable/**"
+  - "./.impeccable.md"
   - "./CLAUDE.md"
+  - "./AGENTS.md"
   - "./brand-brief.md"
   - "./brand/**"
 

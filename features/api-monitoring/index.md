@@ -13,8 +13,11 @@ tone: brand
 h1: "API monitoring for what you sent and what they answered"
 pitch: "Every request and response, the ones customers send you and the ones you send suppliers, kept with full bodies. When a field changes, you know first. When a partner disputes it, you show them."
 playground: api_catalog
-hero_demo: /assets/demos/prove-b.html
+hero_preview: api-catalog
+preview_alt: "API endpoints and their request and response schemas."
+hero_demo: /assets/demos/prove-b.html?v=2
 hero_frame: "app.monoscope.tech / explorer"
+art_focus: 15%
 art: prove-observatory.webp
 sections:
   - id: both-ways

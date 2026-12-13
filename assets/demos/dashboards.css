@@ -1,0 +1,5 @@
+.screen { background: no-repeat 0 0 / 1180px auto; }
+[data-screen="overview"] { background-image: url("/assets/demos/img/dashboard-overview.webp?v=2"); }
+[data-screen="svc"] { background-image: url("/assets/demos/img/dashboard-frontend.webp"); }
+.charts { position: absolute; inset: 91px 0 0 52px; overflow: hidden; }
+.charts img { display: block; margin: -91px 0 0 -52px; }

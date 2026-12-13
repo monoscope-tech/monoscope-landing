@@ -15,7 +15,7 @@ tone: success
 h1: "Application performance monitoring down to the slow request"
 pitch: "Latency, throughput, error rate and Apdex for every service and endpoint, from your OpenTelemetry traces. Click a p95 spike and the AI SRE reads the slow request itself: its trace, its queries and its body."
 playground: dashboards
-hero_demo: /assets/demos/dashboards-b.html
+hero_demo: /assets/demos/dashboards-b.html?v=3
 hero_shot: dashboard-overview
 hero_frame: "app.monoscope.tech / dashboards"
 art: page-apm.webp

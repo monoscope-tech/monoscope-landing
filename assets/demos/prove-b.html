@@ -1,19 +1,30 @@
-<!-- Logs & traces (lp/b hero tab): one Explorer view. Ask in plain English for the product-catalog service, the real Ask AI query appears, the list fades in with errors on top, the third request expands inline into its SQL SELECT and log line, then the SELECT opens with its query text. ~12s loop. -->
-<link rel="stylesheet" href="screens-ipad/app.css">
-<section data-screen="list"   data-src="screens-ipad/explorer-list.html"></section>
-<section data-screen="expand" data-src="screens-ipad/explorer-expand.html"></section>
-<section data-screen="open"   data-src="screens-ipad/explorer-expand-sql.html"></section>
+<link rel="stylesheet" href="search.css">
+<section data-screen="logs">
+  <img src="/assets/demos/img/logs-all.webp" width="1180" height="820" alt="Explorer showing all events over 24 hours">
+  <div class="prompt"></div>
+</section>
+<section data-screen="errors">
+  <img src="/assets/demos/img/logs-errors.webp" width="1180" height="820" alt="Explorer filtered to spans with ERROR status">
+  <div class="prompt">Show all errors<span></span></div>
+</section>
+<section data-screen="chart">
+  <img src="/assets/demos/img/logs-chart.webp" width="1180" height="820" alt="Hourly errors grouped by service">
+  <div class="prompt">Show all errors. Plot hourly counts by service as a line chart.</div>
+</section>
+<section data-screen="peak">
+  <img src="/assets/demos/img/logs-peak.webp" width="1180" height="820" alt="The OpenTelemetry collector accounts for most errors at the peak">
+  <div class="prompt">Show all errors. Plot hourly counts by service as a line chart.</div>
+</section>
 
 <script type="application/json" data-storyboard>
 [
-  { "screen": "list", "hide": "#facets_and_loglist", "type": { "target": ".cm-line", "text": "" }, "wait": 200 },
-  { "cursor": "input[aria-label='Describe the events to find']", "click": true, "wait": 100 },
-  { "type": { "target": "input[aria-label='Describe the events to find']", "text": "product-catalog service" }, "wait": 500 },
-  { "type": { "target": ".cm-line", "text": "resource.service.name == \"product-catalog\"", "instant": true }, "wait": 300 },
-  { "reveal": "#facets_and_loglist", "wait": 1600 },
-  { "cursor": [34.3, 55.2], "click": true, "wait": 100 },
-  { "screen": "expand", "type": { "target": "input[aria-label='Describe the events to find']", "text": "product-catalog service", "instant": true }, "wait": 2200 },
-  { "cursor": [45, 58.7], "click": true, "wait": 100 },
-  { "screen": "open", "type": { "target": "input[aria-label='Describe the events to find']", "text": "product-catalog service", "instant": true }, "wait": 2800 }
+  { "screen": "logs", "wait": 650 },
+  { "cursor": [10, 8], "click": true, "wait": 50 },
+  { "type": { "target": ".prompt", "text": "Show all errors" }, "wait": 450 },
+  { "screen": "errors", "wait": 2100 },
+  { "type": { "target": ".prompt span", "text": ". Plot hourly counts by service as a line chart." }, "wait": 650 },
+  { "screen": "chart", "wait": 1550 },
+  { "cursor": [85.4, 29], "wait": 50 },
+  { "screen": "peak", "wait": 3300 }
 ]
 </script>

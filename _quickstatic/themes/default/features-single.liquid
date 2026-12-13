@@ -1,86 +1,151 @@
 {% render "default/components/head", this:this, config:config %}
 {% render "default/components/nav", this:this, config:config %}
-{% comment %}Product page, rendered from frontmatter only. Schema: brand/site-plan.md "Product Page Frontmatter Schema".{% endcomment %}
-{% assign fm = this.frontmatter %}{% assign hf = "" %}{% assign pg = "log_explorer" %}{% if fm.playground %}{% assign pg = fm.playground %}{% endif %}{% if fm.hero_frame %}{% assign hf = fm.hero_frame %}{% endif %}
-<main class="flex flex-col items-center">
+{% render "default/components/landing-theme" %}
+<style>
+  .product-page { overflow-wrap: anywhere; }
+  .product-scenery {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -3rem;
+    height: clamp(12rem, 16.67vw, 24rem);
+    pointer-events: none;
+    mask-image: linear-gradient(to top, transparent, #0009 3.5rem, #0002 8rem, transparent);
+  }
+  .product-scenery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus, 85%) 62%;
+  }
+  [data-theme="dark"] .product-scenery {
+    background: #14365e;
+    mask-image: linear-gradient(to top, transparent, #0008 3.5rem, #0001 8rem, transparent);
+  }
+  [data-theme="dark"] .product-scenery img { mix-blend-mode: luminosity; }
+  .product-heading {
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.26;
+    letter-spacing: -.015em;
+    text-wrap: balance;
+  }
+  .product-link {
+    background: var(--lp-surface);
+    border: 1px solid var(--lp-border);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+  .product-link:is(:hover, :focus-visible) { border-color: var(--lp-muted); }
+  .product-page summary:hover { color: light-dark(#095fd9, #74b6ff); }
+  .product-page .hljs-keyword { color: light-dark(#6641ad, #c4a6ff); }
+  .product-page :is(.hljs-string, .hljs-number) { color: light-dark(#096446, #8ddbb1); }
+  .product-page .home-btn-primary, .product-page .home-btn-secondary { padding-inline: .9rem; }
+</style>
+{% assign fm = this.frontmatter %}
+<main class="home product-page">
   {% if fm.h1 %}
-  <section class="tone-{% if fm.tone %}{{fm.tone}}{% else %}brand{% endif %} relative w-full mt-(--inset)">
-    <div aria-hidden="true" class="absolute inset-y-0 left-1/2 -translate-x-1/2 panel-w rounded-[2rem] overflow-hidden bg-(--tone-panel) border border-(--tone-weak)">{% if fm.art %}{% capture art_classes %}absolute inset-x-0 bottom-0 w-full h-64 md:h-[28rem] object-cover object-left-bottom [mask-image:linear-gradient(to_top,black_35%,rgb(0_0_0/.5)_60%,transparent)]{% endcapture %}{% render "default/components/section-art", art:fm.art, classes:art_classes, motion:true %}{% endif %}</div>
-    <div class="relative wrap max-w-[80rem] pt-20 sm:pt-28 {% if fm.art %}pb-48 md:pb-80{% else %}pb-16 md:pb-24{% endif %} space-y-14 md:space-y-20">
-      <div class="grid md:grid-cols-[3fr_2fr] gap-8 md:gap-x-16 items-end">
-        <div class="space-y-6">
-          <p class="inline-flex items-center gap-2 rounded-md px-2.5 py-1 eyebrow font-mono text-[12px] uppercase tracking-wider bg-(--tone-weak)">{% if fm.logo %}<svg class="size-3.5" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#{{fm.logo}}"></use></svg>{% endif %}{{fm.eyebrow}}</p>
-          <h1 class="text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.05] text-balance text-textStrong">{{fm.h1}}</h1>
+  <section class="relative overflow-hidden pt-14 sm:pt-20 pb-14 sm:pb-20">
+    <div class="relative">
+      {% if fm.art %}<div class="product-scenery" aria-hidden="true"{% if fm.art_focus %} style="--focus:{{fm.art_focus}}"{% endif %}>
+        <img src="/assets/img/home/art/{{fm.art}}" alt="">
+      </div>{% endif %}
+      <div class="home-wrap relative grid md:grid-cols-[1.05fr_0.95fr] gap-8 md:gap-12 items-end pb-24 sm:pb-28">
+        <div class="space-y-4">
+          <p class="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-wider home-muted">
+            {% if fm.logo %}<svg class="size-4" aria-hidden="true"><use href="/assets/deps/sprite.svg#{{fm.logo}}"></use></svg>
+            {% else %}<span class="size-1.5 rounded-full bg-sky-400" aria-hidden="true"></span>{% endif %}
+            {{fm.eyebrow}}
+          </p>
+          <h1 class="text-[clamp(2.5rem,4.6vw,3.5rem)] font-[550] leading-[1.04] tracking-[-0.025em] text-balance home-ink">{{fm.h1}}</h1>
         </div>
-        <div class="space-y-6 md:pb-2">
-          <p class="text-lg md:text-xl leading-relaxed text-textStrong/85 text-pretty max-w-[44ch]">{{fm.pitch}}</p>
-          <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a href="https://app.monoscope.tech/login?screen_hint=signup" class="btn h-auto min-h-11 py-3 px-6 rounded-xl bg-fillBrand-strong text-textInverse-strong text-base font-medium inline-flex items-center gap-2 whitespace-nowrap" data-tracking="feature-start" data-reddit-event="SignUp">{% if fm.cta %}{{fm.cta}}{% else %}Start for free{% endif %} <svg class="h-3 w-3" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#arrow-right"></use></svg></a>
-            <a href="{% if fm.docs %}{{fm.docs}}{% else %}https://app.monoscope.tech/p/00000000-0000-0000-0000-000000000000/{{pg}}{% endif %}" class="inline-flex items-center min-h-11 text-base font-medium text-textStrong whitespace-nowrap underline underline-offset-4 [text-decoration-thickness:from-font] decoration-strokeWeak hover:decoration-strokeStrong" data-tracking="feature-playground" data-reddit-event="ViewContent">{% if fm.docs %}Read the setup docs{% else %}Launch playground{% endif %}</a>
+        <div class="flex flex-col md:items-end md:text-right gap-5">
+          <p class="max-w-[56ch] text-[16px] lg:text-[17px] font-medium leading-[1.5] home-muted text-balance">{{fm.pitch}}</p>
+          <div class="flex flex-wrap items-center md:justify-end gap-2.5">
+            <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" rel="noopener noreferrer" class="home-btn-secondary" data-tracking="feature-talk-engineer" data-reddit-event="ScheduleDemo">Talk to an engineer</a>
+            <a href="https://app.monoscope.tech/login?screen_hint=signup" class="home-btn-primary" data-tracking="feature-start" data-reddit-event="SignUp">{% if fm.cta %}{{fm.cta}}{% else %}Start for free{% endif %}</a>
           </div>
+          <p class="text-[12.5px] home-muted tabular-nums">10k events/day free · No credit card ·
+            <a href="{% if fm.docs %}{{fm.docs}}{% else %}https://app.monoscope.tech/p/00000000-0000-0000-0000-000000000000/{% if fm.playground %}{{fm.playground}}{% else %}log_explorer{% endif %}{% endif %}" class="inline-block underline underline-offset-4 hover:decoration-2" data-tracking="feature-playground" data-reddit-event="ViewContent">{% if fm.docs %}Read the setup docs{% else %}Try the live playground{% endif %}</a>
+          </p>
         </div>
       </div>
-      {% if fm.hero_demo %}<div class="hidden sm:block">{% render "default/components/frame", demo:fm.hero_demo, label:hf %}</div>{% if fm.hero_shot %}<div class="sm:hidden">{% render "default/components/frame", shot:fm.hero_shot, label:hf, alt:fm.h1, eager:true %}</div>{% endif %}
-      {% elsif fm.hero_shot %}{% render "default/components/frame", shot:fm.hero_shot, label:hf, alt:fm.h1, eager:true %}
-      {% elsif fm.terminal %}{% render "default/components/agent-terminal", skin:fm.terminal, s:config.raw.agent_session %}{% endif %}
+    </div>
+    <div class="home-wrap relative">
+      {% if fm.hero_demo %}
+      <div class="hidden sm:block">{% render "default/components/frame", demo:fm.hero_demo, label:fm.hero_frame %}</div>
+      {% endif %}
+      {% if fm.hero_preview %}
+      <div class="sm:hidden home-frame"><div class="home-frame-inner">
+        {% render "default/components/product-preview", preview:fm.hero_preview, alt:fm.preview_alt %}
+      </div></div>
+      {% elsif fm.hero_shot %}
+      <div{% if fm.hero_demo %} class="sm:hidden"{% endif %}>{% render "default/components/frame", shot:fm.hero_shot, label:fm.hero_frame, alt:fm.h1, eager:true %}</div>
+      {% elsif fm.terminal %}
+      <div class="home-frame"><div class="home-frame-inner">{% render "default/components/agent-terminal", skin:fm.terminal, s:config.raw.agent_session %}</div></div>
+      {% endif %}
     </div>
   </section>
 
   {% for s in fm.sections %}{% render "default/components/chapter", s:s, n:forloop.index %}{% endfor %}
 
   {% if fm.show_all %}{% assign product = config.raw.main_nav | first %}
-  <section id="all" class="wrap max-w-[80rem] pt-28 md:pt-40 space-y-8 scroll-mt-24">
-    <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.2] text-balance text-textStrong">Everything in monoscope</h2>
-    <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-      {% for i in product.dropdown %}<li><a href="{{i.url}}" class="card group flex h-full items-start gap-3 rounded-xl border border-strokeWeak p-4">
-        <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-fillBrand-weak"><svg class="size-4 text-iconBrand" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#{{i.sprite}}"></use></svg></span>
-        <span class="space-y-1"><span class="block text-base font-semibold text-textStrong group-hover:text-textBrand transition-colors">{{i.title}}</span><span class="block text-sm leading-snug text-textWeak text-pretty">{{i.description}}</span></span>
-      </a></li>{% endfor %}
-    </ul>
+  <section id="all" class="home-divider py-16 sm:py-24 scroll-mt-16">
+    <div class="home-wrap space-y-8">
+      <h2 class="product-heading">Everything in monoscope</h2>
+      <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {% for i in product.dropdown %}<li><a href="{{i.url}}" class="product-link flex h-full items-start gap-3">
+          <svg class="size-4 mt-1 shrink-0 home-muted" aria-hidden="true"><use href="/assets/deps/sprite.svg#{{i.sprite}}"></use></svg>
+          <span class="space-y-1"><span class="block font-medium">{{i.title}}</span><span class="block text-[14px] leading-relaxed home-muted text-pretty">{{i.description}}</span></span>
+        </a></li>{% endfor %}
+      </ul>
+    </div>
   </section>
   {% endif %}
 
   {% if fm.faqs %}
-  <section id="faq" class="wrap max-w-[80rem] pt-28 md:pt-40 grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-16 scroll-mt-24">
-    <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.2] text-balance text-textStrong">Questions</h2>
-    <div class="divide-y divide-strokeWeak border-y border-strokeWeak">
-      {% for f in fm.faqs %}<details class="group py-2"{% if forloop.first %} open{% endif %}>
-        <summary class="flex items-center justify-between gap-6 min-h-12 cursor-pointer list-none text-lg font-medium text-textStrong [&::-webkit-details-marker]:hidden">{{f.q}}<svg class="size-4 shrink-0 text-textWeak transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <p class="pb-4 max-w-[65ch] text-base leading-relaxed text-textWeak text-pretty">{{f.a}}</p>
-      </details>{% endfor %}
+  <section id="faq" class="home-divider py-16 sm:py-24 scroll-mt-16">
+    <div class="home-wrap grid lg:grid-cols-[0.68fr_1.32fr] gap-8 lg:gap-14">
+      <h2 class="product-heading">Questions</h2>
+      <div class="divide-y divide-(--lp-border)">
+        {% for f in fm.faqs %}<details class="group py-1"{% if forloop.first %} open{% endif %}>
+          <summary class="flex items-center justify-between gap-6 min-h-12 cursor-pointer list-none text-[16px] font-medium [&::-webkit-details-marker]:hidden">{{f.q}}<svg class="size-4 shrink-0 home-muted group-open:rotate-180" aria-hidden="true"><use href="/assets/deps/sprite.svg#chevron-down"></use></svg></summary>
+          <p class="pb-4 max-w-[65ch] home-muted text-pretty [&_a]:underline">{{f.a}}</p>
+        </details>{% endfor %}
+      </div>
     </div>
   </section>
   {% endif %}
 
   {% if fm.logo %}{% for n in config.raw.main_nav %}{% if n.agents %}
-  <section class="wrap max-w-[80rem] pt-28 md:pt-40 space-y-8">
-    <h2 class="text-2xl font-medium tracking-tight text-textStrong">Also in your other agents</h2>
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-      {% for a in n.agents %}{% unless a.url == this.permalink %}<a href="{{a.url}}" class="card flex-row items-center gap-3 min-h-16 rounded-xl border border-strokeWeak px-5 font-medium text-textStrong transition-[border-color,transform] duration-200 hover:border-strokeStrong active:scale-[0.99]">
-        <svg class="size-5 shrink-0"{% if a.color %} style="color:{{a.color}}"{% endif %} aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#{{a.sprite}}"></use></svg>{{a.title}}</a>{% endunless %}{% endfor %}
+  <section class="home-divider py-12">
+    <div class="home-wrap space-y-6">
+      <h2 class="product-heading">Also in your other agents</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:justify-between gap-5">
+        {% for a in n.agents %}{% unless a.url == this.permalink %}<a href="{{a.url}}" class="home-link"><svg class="size-5 shrink-0" aria-hidden="true"><use href="/assets/deps/sprite.svg#{{a.sprite}}"></use></svg>{{a.title}}</a>{% endunless %}{% endfor %}
+      </div>
     </div>
   </section>
   {% endif %}{% endfor %}{% endif %}
 
   {% if fm.related %}
   {% assign products = file_list | where_glob: 'file_path', "./features/*/index.md" %}
-  <section class="wrap max-w-[80rem] pt-28 md:pt-40 space-y-8">
-    <h2 class="text-2xl font-medium tracking-tight text-textStrong">Works with</h2>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {% for p in products %}{% assign slug = p.file_path | split: "/" %}{% if fm.related contains slug[2] %}
-      <a href="{{p.permalink}}" class="card group tone-{% if p.frontmatter.tone %}{{p.frontmatter.tone}}{% else %}brand{% endif %} rounded-xl border border-strokeWeak p-6 flex flex-col gap-3 transition-[border-color,transform] duration-200 hover:border-(--tone-line) active:scale-[0.99]">
-        {% if p.frontmatter.h1 %}<p class="eyebrow font-mono text-[12px] uppercase tracking-wider">{{p.frontmatter.eyebrow}}</p>
-        <p class="text-lg font-semibold leading-snug text-balance text-textStrong">{{p.frontmatter.h1}}</p>{% endif %}
-        <span class="mt-auto inline-flex items-center gap-2 text-sm font-medium text-textBrand">Read more <svg class="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#arrow-right"></use></svg></span>
-      </a>
-      {% endif %}{% endfor %}
+  <section class="home-divider py-16 sm:py-24">
+    <div class="home-wrap space-y-8">
+      <h2 class="product-heading">Works with</h2>
+      <div class="grid sm:grid-cols-3 gap-4">
+        {% for p in products %}{% assign slug = p.file_path | split: "/" %}{% if fm.related contains slug[2] %}
+        <a href="{{p.permalink}}" class="product-link flex flex-col gap-3">
+          <span class="flex items-center justify-between font-mono text-[11.5px] uppercase tracking-wider home-muted">{{p.frontmatter.eyebrow}} <span aria-hidden="true">→</span></span>
+          <span class="text-[17px] font-medium leading-snug text-balance">{{p.frontmatter.h1}}</span>
+        </a>
+        {% endif %}{% endfor %}
+      </div>
     </div>
   </section>
   {% endif %}
   {% endif %}
   {{this.content}}
+  {% render "default/components/landing-close", demo:"footer-book-demo", start:"footer-start-trial" %}
 </main>
-<script src="/assets/js/demo-scene.js?v=2" data-width="1180" data-height="820" defer></script>
-<link rel="stylesheet" href="/assets/css/home-motion.css?v=4">
-<script defer src="/assets/js/home-motion.js?v=3"></script>
-{% render "default/components/foot", this:this, config:config %}
+{% if fm.hero_demo %}<script src="/assets/js/demo-scene.js?v=5" data-width="1180" data-height="820" defer></script>{% endif %}
+{% render "default/components/foot", this:this, config:config, hideFooterCta:true %}

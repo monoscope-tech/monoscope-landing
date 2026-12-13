@@ -1,30 +1,35 @@
-{% comment %}One numbered chapter, as on the homepage. Params: s (section from frontmatter), n (1-based index){% endcomment %}
-{% assign odd = n | modulo: 2 %}{% assign label = "" %}{% if s.frame %}{% assign label = s.frame %}{% endif %}{% assign tone = "brand" %}{% if s.tone %}{% assign tone = s.tone %}{% endif %}
-<section id="{{s.id}}" class="tone-{{tone}} relative w-full scroll-mt-16">
-  {% if odd == 0 or s.art %}<div aria-hidden="true" class="absolute top-(--inset) bottom-0 left-1/2 -translate-x-1/2 panel-w rounded-[2rem] overflow-hidden bg-(--tone-panel) border border-(--tone-weak)">{% if s.art %}{% capture art_classes %}absolute inset-x-0 bottom-0 w-full h-56 md:h-80 object-cover object-left-bottom [mask-image:linear-gradient(to_top,black_30%,rgb(0_0_0/.5)_58%,transparent)]{% endcapture %}{% render "default/components/section-art", art:s.art, classes:art_classes, lazy:true, motion:true %}{% endif %}</div>{% endif %}
-  <div class="relative wrap max-w-[80rem] pt-28 md:pt-40 {% if s.art %}pb-56 md:pb-96{% else %}pb-20 md:pb-28{% endif %} space-y-14">
-    <div aria-hidden="true" class="rail hidden lg:block absolute left-[23px] top-[calc(7rem+13px)] md:top-[calc(10rem+13px)] bottom-0 w-0.5 bg-(--tone-line)"></div>
-    <div class="relative space-y-6 max-w-3xl lg:ps-12 [&>p:first-of-type]:mb-3.5">
-      <span aria-hidden="true" class="hidden lg:block absolute left-1.5 top-[7px] size-3 rounded-full border-2 border-(--tone) bg-bgBase"></span>
-      <p class="inline-flex rounded-md px-2.5 py-1 eyebrow font-mono text-[12px] uppercase tracking-wider bg-(--tone-weak)">0{{n}} · {{s.eyebrow}}</p>
-      <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.2] text-balance text-textStrong">{{s.title}}</h2>
-      {% if s.lead %}<p class="max-w-[65ch] text-lg md:text-xl leading-[1.65] text-textWeak text-pretty">{{s.lead}}</p>{% endif %}
+{% assign tone = "brand" %}{% if s.tone %}{% assign tone = s.tone %}{% endif %}
+{% assign media = false %}{% if s.demo or s.shot or s.github_review or s.code %}{% assign media = true %}{% endif %}
+<section id="{{s.id}}" class="tone-{{tone}} home-divider py-16 sm:py-24 scroll-mt-16" style="--accent:var(--tone)">
+  <div class="home-wrap grid lg:grid-cols-[0.68fr_1.32fr] gap-8 lg:gap-14">
+    <div class="min-w-0 flex flex-col {% if s.shot %}justify-between{% endif %} gap-8">
+      <div class="space-y-4">
+        <p class="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-wider home-muted">
+          <span class="size-1.5 shrink-0 rounded-full bg-(--accent)" aria-hidden="true"></span>
+          0{{n}} · {{s.eyebrow}}
+        </p>
+        <h2 class="product-heading">{{s.title}}</h2>
+        {% if s.lead %}<p class="home-muted text-pretty">{{s.lead}}</p>{% endif %}
+        {% if s.link %}<a href="{{s.link}}" class="home-link">{% if s.link_label %}{{s.link_label}}{% else %}Learn more{% endif %} <span aria-hidden="true">→</span></a>{% endif %}
+      </div>
+      {% if media and s.bullets %}
+      <ul class="home-divider pt-6 space-y-4">
+        {% render "default/components/landing-bullets", bullets:s.bullets %}
+      </ul>
+      {% endif %}
     </div>
-    <div class="space-y-16 md:space-y-20">
-      {% if s.demo or s.shot or s.code or s.github_review %}<div class="relative min-w-0 space-y-6">
-        {% if s.github_review %}{% render "default/components/github-review", review:s.github_review %}{% endif %}
-        {% if s.demo %}<div class="hidden sm:block">{% render "default/components/frame", demo:s.demo, label:label %}</div>
-        {% elsif s.shot %}{% render "default/components/frame", shot:s.shot, label:label, alt:s.title %}{% endif %}
-        {% if s.code %}{% assign cl = "" %}{% assign cc = "" %}{% if s.code_label %}{% assign cl = s.code_label %}{% endif %}{% if s.code_class %}{% assign cc = s.code_class %}{% endif %}{% render "default/components/code-panel", code:s.code, label:cl, lang:cc %}{% endif %}
-      </div>{% endif %}
-      {% if s.bullets or s.link %}<div class="space-y-10 lg:ps-12">
-        {% if s.bullets %}<ul class="grid sm:grid-cols-2 {% if s.bullets.size == 4 %}lg:grid-cols-4{% else %}lg:grid-cols-3{% endif %} gap-x-8 gap-y-10">
-          {% render "default/components/feature-bullets", bullets:s.bullets, themed:true %}
-        </ul>{% endif %}
-        {% if s.link %}<div class="border-t border-strokeWeak pt-6">
-          <a href="{{s.link}}" class="inline-flex items-center gap-2 min-h-11 text-base font-medium text-textBrand underline underline-offset-4">{% if s.link_label %}{{s.link_label}}{% else %}Learn more{% endif %} <svg class="h-3 w-3" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#arrow-right"></use></svg></a>
-        </div>{% endif %}
-      </div>{% endif %}
+    {% if media %}
+    <div class="min-w-0 self-center space-y-5">
+      {% if s.github_review %}{% render "default/components/github-review", review:s.github_review %}{% endif %}
+      {% assign label = "" %}{% if s.frame %}{% assign label = s.frame %}{% endif %}
+      {% if s.demo %}{% render "default/components/frame", demo:s.demo, label:label %}
+      {% elsif s.shot %}{% render "default/components/frame", shot:s.shot, label:label, alt:s.title %}{% endif %}
+      {% if s.code %}{% assign cl = "" %}{% assign cc = "" %}{% if s.code_label %}{% assign cl = s.code_label %}{% endif %}{% if s.code_class %}{% assign cc = s.code_class %}{% endif %}{% render "default/components/code-panel", code:s.code, label:cl, lang:cc %}{% endif %}
     </div>
+    {% elsif s.bullets %}
+    <ul class="grid sm:grid-cols-2 gap-6 self-center">
+      {% render "default/components/landing-bullets", bullets:s.bullets %}
+    </ul>
+    {% endif %}
   </div>
 </section>

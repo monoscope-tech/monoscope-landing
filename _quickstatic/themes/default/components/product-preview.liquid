@@ -1,0 +1,152 @@
+<div class="product-art" role="img" aria-label="{{alt | escape}}">
+{% if preview == "alerts" %}
+  <div class="preview-message">
+    <img src="/static/android-chrome-192x192.png" alt="">
+    <div>
+      <strong>monoscope</strong> <small>AGENT</small> <time>7:54 AM</time>
+      <p><strong>Breaking change in a supplier API.</strong> Since 07:52, <code>POST /v1/shipments</code> omits <code>tracking_id</code> but still returns <code>200</code>. 41 shipments are stuck, so I opened a fix.</p>
+      <div class="preview-actions"><span>Open PR #491</span><span>View the 41 requests</span></div>
+    </div>
+  </div>
+{% elsif preview == "api-catalog" %}
+  <div class="preview-catalog">
+    <strong>Endpoints</strong><span>Most active ↓</span>
+    {% assign methods = "GET,POST" | split: "," %}
+    {% for method in methods %}
+    <div class="endpoint">
+      <i class="preview-highlight" style="--delay: {{forloop.index0 | times: 320}}ms"></i>
+      <code>{{method}}</code><b>/api/cart</b><span>{ }　Schema</span>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+<svg viewBox="0 0 360 225" class="block w-full" font-size="12" fill="var(--lp-muted)">
+  {% case preview %}
+  {% when "requests" %}
+    <g font-family="monospace">
+      <rect x="14" y="13" width="332" height="33" rx="7" fill="var(--art-panel)" stroke="var(--lp-border)"/>
+      <g fill="none" stroke="var(--lp-muted)" stroke-width="1.6"><circle cx="31" cy="28" r="5"/><path d="M35 32l4 4"/></g>
+      <text x="49" y="34" fill="var(--lp-ink)">service.name <tspan fill="var(--art-purple)">==</tspan> <tspan fill="var(--art-gold)">"checkout"</tspan></text>
+      <svg y="53" width="360" height="172">
+        <g class="preview-logs">
+          <text x="20" y="-8">09:41:58<tspan x="97" fill="var(--art-green)">200</tspan><tspan x="141" fill="var(--lp-ink)">GET  /api/cart</tspan></text>
+          <text x="20" y="18">09:42:01<tspan x="97" fill="var(--art-green)">200</tspan><tspan x="141" fill="var(--lp-ink)">GET /api/shipping</tspan></text>
+          <text x="20" y="44">09:42:02<tspan x="97" fill="var(--art-green)">200</tspan><tspan x="141" fill="var(--lp-ink)">POST /api/quote</tspan></text>
+          <rect x="13" y="56" width="334" height="103" rx="7" fill="var(--art-panel)" stroke="var(--lp-border)"/>
+          <path d="M14 86h332" stroke="var(--lp-border)"/>
+          <rect x="90" y="61" width="36" height="20" rx="5" fill="var(--art-warning)"/>
+          <text x="20" y="75">09:42:05<tspan x="97" fill="var(--art-error)">500</tspan><tspan x="141" fill="var(--lp-ink)">POST /api/orders</tspan></text>
+          <path d="M321 69l5 5 5-5" fill="none" stroke="var(--lp-ink)" stroke-width="1.5"/>
+          <text x="26" y="106" fill="var(--lp-ink)">{</text>
+          <text x="42" y="124" fill="var(--art-blue)">"error"<tspan fill="var(--lp-ink)">: </tspan><tspan fill="var(--art-gold)">"Payment declined"</tspan></text>
+          <text x="26" y="143" fill="var(--lp-ink)">}</text>
+        </g>
+      </svg>
+    </g>
+  {% when "metrics" %}
+    <text x="16" y="28" font-size="15" font-weight="600" fill="var(--lp-ink)">Checkout</text>
+    <text x="344" y="28" text-anchor="end">Last hour</text>
+    {% assign charts = "Requests|24,812|709fff|M0 33l8 -5 8 3 8 -14 8 6 8 -4 8 9 8 -6 8 2 8 -12 8 5 8 -9 8 7 8 -4 8 12 8 -5 8 3 8 -11 8 7 8 -8 8 3 8 -8 8 7 8 -5 8 3;P95 latency|186 ms|63d6ab|M0 27l8 -6 8 5 8 -3 8 4 8 -10 8 8 8 -5 8 4 8 -3 8 5 8 -21 8 17 8 -7 8 9 8 -3 8 8 8 -7 8 2 8 -6 8 8 8 -3 8 5 8 -4 8 2;Error rate|0.42%|fa8079|M0 33h16l8 -6 8 6h16l8 -12 8 12h16l8 -29 8 27 8 -12 8 14h24l8 -9 8 9h16l8 -5 8 5h8" | split: ";" %}
+    {% for chart in charts %}
+    {% assign f = chart | split: "|" %}
+    <g transform="translate(13 {{forloop.index0 | times: 59 | plus: 41}})">
+      <rect width="334" height="53" rx="7" fill="var(--art-panel)" stroke="var(--lp-border)"/>
+      <text x="13" y="19">{{f[0]}}</text>
+      <text x="13" y="41" font-size="18" font-weight="550" fill="var(--lp-ink)">{{f[1]}}</text>
+      <g transform="translate(128 6)">
+        <path d="{{f[3]}} V40H0Z" fill="#{{f[2]}}" opacity=".09"/>
+        <path class="preview-line" d="{{f[3]}}" pathLength="1" stroke-dasharray="1" fill="none" stroke="#{{f[2]}}" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+    </g>
+    {% endfor %}
+  {% when "session-replay" %}
+    <text x="16" y="25" fill="var(--lp-ink)" font-weight="550">Demo shopper</text>
+    <text x="343" y="25" text-anchor="end">/checkout</text>
+    <rect x="14" y="38" width="332" height="125" rx="7" fill="var(--art-panel)" stroke="var(--lp-border)"/>
+    <text x="30" y="63" fill="var(--lp-ink)" font-size="14" font-weight="600">Order summary</text>
+    <rect x="30" y="74" width="40" height="37" rx="5" fill="#254477"/>
+    <g stroke="#c3d6fd" stroke-width="2" stroke-linecap="round" fill="none">
+      <path d="M50 93l-7 12m7-12 7 12m-7-12v11"/>
+      <path d="M38 94l22-9" stroke-width="4"/><path d="M58 81l3 8" stroke-width="3"/>
+    </g>
+    <text x="80" y="90" fill="var(--lp-ink)">Telescope</text>
+    <text x="80" y="106" font-size="11">Qty 1</text>
+    <text x="330" y="94" text-anchor="end" fill="var(--lp-ink)">$129.00</text>
+    <rect x="206" y="120" width="124" height="31" rx="6" fill="var(--lp-blue)"/>
+    <text x="268" y="140" text-anchor="middle" fill="white" font-weight="550">Place order</text>
+    <g transform="translate(294 137)">
+      <circle class="preview-click" r="15" fill="none" opacity="0" stroke="white" stroke-width="2"/>
+      <path class="preview-cursor" d="M7 5l4 20 4-6 5 7 3-2-5-7 7-1Z" fill="white" stroke="#111821" stroke-linejoin="round"/>
+    </g>
+    <rect x="15" y="180" width="330" height="4" rx="2" fill="var(--lp-border)"/>
+    <rect x="15" y="180" width="205" height="4" rx="2" fill="var(--art-blue)"/>
+    <circle cx="220" cy="182" r="5" fill="var(--art-blue)"/>
+    <path d="M232 175v14" stroke="var(--art-error)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M17 198v13l11-6.5Z" fill="var(--lp-ink)"/>
+    <text x="40" y="209" font-family="monospace">00:18 / 00:29</text>
+    <text x="344" y="209" text-anchor="end" fill="var(--art-error)">1 error</text>
+  {% when "error-tracking" %}
+    <text x="17" y="29">Issues　/　#112357</text>
+    <rect x="283" y="13" width="60" height="22" rx="6" fill="var(--art-warning)"/>
+    <circle cx="296" cy="24" r="3" fill="var(--art-error)"/>
+    <text x="305" y="28" fill="var(--art-error)">Error</text>
+    <text x="17" y="63" font-size="18" font-weight="600" fill="var(--lp-ink)">500 errors on GET /api/data</text>
+    <text x="17" y="86" font-family="monospace">frontend-proxy</text>
+    <text x="343" y="86" text-anchor="end">4 events</text>
+    <rect x="13" y="104" width="334" height="108" rx="8" fill="var(--art-panel)" stroke="var(--lp-border)"/>
+    <text x="26" y="126" fill="var(--lp-ink)" font-weight="500">Error frequency</text>
+    <text x="334" y="126" text-anchor="end">Last 7 days</text>
+    <path d="M26 148H334M26 164H334M26 180H334" stroke="var(--lp-border)"/>
+    <path class="preview-errors" style="transform-origin: 0 180px" d="M250 180v-16m13 16v-32m26 32v-16" stroke="var(--art-error)" stroke-width="8"/>
+    <text x="26" y="201" font-size="11">7 days ago</text>
+    <text x="334" y="201" text-anchor="end" font-size="11">Now</text>
+  {% when "trace" %}
+    <g fill="var(--lp-ink)">
+    <text x="17" y="30" fill="var(--lp-ink)" font-size="15" font-weight="600">Trace breakdown</text>
+    <text x="343" y="30" text-anchor="end" fill="var(--lp-muted)">612 ms</text>
+    <text x="17" y="58" fill="var(--art-blue)">Waterfall</text>
+    <text x="96" y="58" fill="var(--lp-muted)">Timeline　　 Map</text>
+    <path d="M0 68H360M147 69V225M213 69V225M279 69V225" stroke="var(--lp-border)"/>
+    <path d="M15 68H78" stroke="var(--art-blue)" stroke-width="2"/>
+    <path d="M22 96v28h10m4 0v58h11m-11-29h11" stroke="#565960" fill="none"/>
+    <text x="32" y="99">frontend</text>
+    <text x="46" y="128">checkout</text>
+    <text x="61" y="157">shipping</text>
+    <text x="61" y="186">currency</text>
+    <g class="preview-spans" stroke-width="10" stroke-linecap="round">
+      <path pathLength="1" stroke-dasharray="1" style="--delay: 0ms" d="M22 95h.1M158 95h179" stroke="#49cf91"/>
+      <path pathLength="1" stroke-dasharray="1" style="--delay: 120ms" d="M36 124h.1M175 124h140" stroke="#789dff"/>
+      <path pathLength="1" stroke-dasharray="1" style="--delay: 240ms" d="M51 153h.1M185 153h65" stroke="#f5bb60"/>
+      <path pathLength="1" stroke-dasharray="1" style="--delay: 360ms" d="M51 182h.1M265 182h14" stroke="#b69aff"/>
+    </g>
+    <g font-size="11" fill="var(--lp-muted)">
+      <text x="264" y="157">243 ms</text>
+      <text x="293" y="186">78 ms</text>
+    </g>
+    </g>
+  {% when "uptime" %}
+    <defs>
+      <linearGradient id="preview-area" x2="0" y2="1">
+        <stop stop-color="#508aff" stop-opacity=".35"/>
+        <stop offset="1" stop-color="#508aff" stop-opacity="0"/>
+      </linearGradient>
+      <path id="preview-latency" pathLength="1" d="M25 168l9 -12 9 10 9 -6 9 12 9 -17 9 14 9 -2 9 -9 9 6 9 -16 9 -8 9 17 9 12 9 -3 9 -32 9 29 9 -5 9 -7 9 16 9 3 9 -12 9 5 9 -14 9 5 9 -9 9 -7 9 18 9 6 9 -5 9 9 9 -4 9 7 9 -9 9 10"/>
+    </defs>
+    <text x="17" y="30" fill="var(--lp-ink)" font-size="16" font-weight="600">Monoscope status</text>
+    <circle cx="264" cy="25" r="4" fill="#49cf91"/>
+    <text x="275" y="29" fill="var(--art-green)">Operational</text>
+    <text x="17" y="55">100% uptime　 ·　 42 probes　 ·　 0 failed</text>
+    <rect class="preview-probes" style="transform-box: fill-box" x="17" y="69" width="326" height="12" rx="2" fill="var(--art-green)"/>
+    <path d="M17 75H343" stroke="var(--art-bg)" stroke-width="12" stroke-dasharray="1 9"/>
+    <rect x="13" y="98" width="334" height="114" rx="8" fill="var(--art-panel)" stroke="var(--lp-border)"/>
+    <text x="26" y="121" fill="var(--lp-ink)" font-weight="500">Response time</text>
+    <text x="334" y="121" text-anchor="end">289.8 ms avg</text>
+    <path d="M25 145H335M25 163H335M25 181H335" stroke="var(--lp-border)"/>
+    <use href="#preview-latency" fill="url(#preview-area)"/>
+    <use class="preview-line" stroke-dasharray="1" href="#preview-latency" fill="none" stroke="var(--art-blue)" stroke-width="1.8" stroke-linejoin="round"/>
+    <text x="25" y="201" font-size="11">21:00</text>
+    <text x="334" y="201" font-size="11" text-anchor="end">22:00</text>
+  {% endcase %}
+</svg>
+{% endif %}
+</div>

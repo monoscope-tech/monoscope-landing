@@ -14,6 +14,7 @@
 //   type     { target, text, instant? }; types into the element's text or input value
 //   zoom     { to: selector | [x%, y%], scale, instant? } pushes the camera onto an element; 1 pulls back out.
 //            With `screen` and `instant`, the new screen starts pushed in, so a following `zoom: 1` settles it.
+//   scroll   target selector, or scroll container with top (px) and duration (ms)
 //   wait     ms to hold after the step (default 900)
 // The host carries data-screen=<current screen>, so the page can restyle the frame around it.
 // The stage scales to fit its box. Set data-width/data-height on the script to match captured screens.
@@ -64,20 +65,25 @@
   const playerSheet = new CSSStyleSheet(); playerSheet.replaceSync(css);
 
   class DemoScene extends HTMLElement {
+    setPaused(paused) {
+      this._paused = paused;
+      this.toggleAttribute('paused', paused);
+      if (!paused) this._resume?.();
+    }
     connectedCallback() {
       if (this._init) return; this._init = true;
-      this._paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      this.setPaused(reduced.matches);
+      reduced.addEventListener('change', e => this.setPaused(e.matches));
       const root = this.attachShadow({ mode: 'open' });
       root.adoptedStyleSheets = [playerSheet];
       root.innerHTML = `<div class="box"><div class="stage" inert></div><div class="caption"></div></div>`;
-      this.toggleAttribute('paused', this._paused);
-      matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => { if (e.matches) { this._paused = true; this.toggleAttribute('paused', true); } });
       this._visible = false;
       new IntersectionObserver(es => {
         this._visible = es[0].isIntersecting;
         if (this._visible && !this._started) { this._started = true; this._run(); }
         if (this._visible) this._resume?.();
-      }, { threshold: .2 }).observe(this);
+      }).observe(this);
       new ResizeObserver(() => this._fit()).observe(this);
     }
     _fit() {
@@ -115,7 +121,9 @@
       const show = async name => {
         const next = stage.querySelector(`[data-screen="${name}"]`);
         if (next === current) return;
-        await next._ready; current?.classList.remove('on'); next.classList.add('on'); current = next; this.dataset.screen = name;
+        await next._ready;
+        next.querySelectorAll('[data-scrolled]').forEach(el => el.scrollTop = 0);
+        current?.classList.remove('on'); next.classList.add('on'); current = next; this.dataset.screen = name;
       };
       // Steps mutate the current screen (focus, reveal, tab, type, swap); a pristine clone taken before the first
       // mutation restores it when the loop restarts. Untouched screens are never copied.
@@ -141,11 +149,26 @@
       await show(steps.find(s => s.screen).screen);
       if (steps[0].caption) { caption.textContent = steps[0].caption; caption.classList.add('on'); }
 
+      if (this._paused && steps[0].reveal) {
+        current.querySelectorAll(steps[0].reveal).forEach(el => el.classList.add('in'));
+      }
+
       const pause = async () => { while (!this._visible || this._paused) await new Promise(r => this._resume = r); };
       // Loop length estimated from the storyboard; `progress` (0..1) and `loop` events let a host drive a loader.
-      const total = steps.reduce((t, s) => t + (s.wait ?? 900) + (s.caption !== undefined ? CAP : 0) + (s.cursor ? CURSOR + (s.click ? CLICK : 0) : 0) + (s.type ? (s.type.instant ? 0 : s.type.text.length * 28) + 300 : 0) + (s.zoom && !s.zoom.instant ? ZOOM : 0), 500);
+      const total = steps.reduce((t, s) => t + (s.duration ?? 0) + (s.wait ?? 900) + (s.caption !== undefined ? CAP : 0) + (s.cursor ? CURSOR + (s.click ? CLICK : 0) : 0) + (s.type ? (s.type.instant ? 0 : s.type.text.length * 28) + 300 : 0) + (s.zoom && !s.zoom.instant ? ZOOM : 0), 500);
       let elapsed = 0;
-      const sleep = async ms => { for (let remaining = ms; remaining > 0; remaining -= 50) { await pause(); await new Promise(r => setTimeout(r, Math.min(50, remaining))); elapsed += Math.min(50, remaining); this.dispatchEvent(new CustomEvent('progress', { detail: Math.min(1, elapsed / total) })); } };
+      const sleep = async (ms, update) => {
+        for (let time = 0; time < ms;) {
+          await pause();
+          const start = performance.now();
+          await new Promise(resolve => update ? requestAnimationFrame(resolve) : setTimeout(resolve, Math.min(50, ms - time)));
+          const dt = Math.min(ms - time, 80, performance.now() - start);
+          time += dt;
+          elapsed += dt;
+          update?.(time / ms);
+          this.dispatchEvent(new CustomEvent('progress', { detail: Math.min(1, elapsed / total) }));
+        }
+      };
       const seek = +new URLSearchParams(location.search).get('step') || 0;
       for (;;) {
         reset();
@@ -158,14 +181,19 @@
             caption.classList.remove('on'); await sleep(CAP);
             if (step.caption) { caption.textContent = step.caption; caption.classList.add('on'); }
           }
-          if (step.swap || step.tab || step.hide || step.reveal || step.focus || step.type || step.scroll) touch();
-          if (step.scroll) {
+          if (step.swap || step.tab || step.hide || step.reveal || step.focus || step.type || (step.scroll && step.top == null)) touch();
+          if (step.screen || step.scroll) cursor.style.opacity = 0;
+          if (step.scroll && step.top != null) {
+            const sc = find(current, step.scroll), start = sc.scrollTop;
+            sc.dataset.scrolled = '';
+            await sleep(step.duration, t => sc.scrollTop = start + (step.top - start) * t * t * (3 - 2 * t));
+          } else if (step.scroll) {
             const el = find(current, step.scroll);
             let sc = el?.parentElement; while (sc && !(sc.scrollHeight > sc.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
             const k = sc ? sc.getBoundingClientRect().height / sc.clientHeight : 1; // stage scale × camera zoom
             sc?.scrollTo({ top: sc.scrollTop + (el.getBoundingClientRect().top - sc.getBoundingClientRect().top) / k - 24, behavior: 'smooth' });
           }
-          if (step.hide) current.querySelectorAll(step.hide).forEach(el => el.classList.add('reveal'));
+          if (step.hide) current.querySelectorAll(step.hide).forEach(el => { el.classList.remove('in'); el.classList.add('reveal'); });
           if (step.swap) { const [a, b] = step.swap.map(q => current.querySelector(q)); if (a) a.style.display = 'none'; if (b) b.style.display = ''; }
           if (step.tab) { const t = current.querySelector(step.tab); t?.parentElement.querySelectorAll('.tab').forEach(x => x.classList.remove('on')); t?.classList.add('on'); }
           if (step.reveal) current.querySelectorAll(step.reveal).forEach((el, n) => setTimeout(() => el.classList.add('in'), n * 90));

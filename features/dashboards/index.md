@@ -7,7 +7,9 @@ tone: success
 h1: "Dashboards and alerts on every query"
 pitch: "Chart latency, traffic and errors from your logs, traces and metrics. Alert on any query, and click from a spike to the requests behind it."
 playground: dashboards
-hero_demo: /assets/demos/dashboards-b.html
+hero_preview: metrics
+preview_alt: "Checkout traffic, latency and error rate over the last hour."
+hero_demo: /assets/demos/dashboards-b.html?v=3
 hero_frame: "app.monoscope.tech / dashboards"
 art: page-dashboards.webp
 sections:

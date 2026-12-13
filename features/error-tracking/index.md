@@ -13,8 +13,11 @@ tone: warning
 h1: "Error tracking with the request that caused it"
 pitch: "Exceptions, crashes and changed API responses become grouped issues, each with the headers, body and response exactly as they were. You hear about it in Slack before a customer writes in."
 playground: issues
-hero_demo: /assets/demos/know-b.html
+hero_preview: error-tracking
+preview_alt: "Four HTTP 500 responses grouped into one issue."
+hero_demo: /assets/demos/know-b.html?v=2
 hero_frame: "app.monoscope.tech / issues"
+art_focus: 15%
 art: page-issues.webp
 sections:
   - id: request

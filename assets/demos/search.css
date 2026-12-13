@@ -1,0 +1,14 @@
+.screen img { display: block; }
+.prompt {
+  position: absolute;
+  left: 136px;
+  top: 54px;
+  font: 500 16px/28px InterVariable, Inter, system-ui, sans-serif;
+  color: #f3f4f6;
+}
+.inbox-search[data-typed] {
+  left: 103px;
+  top: 57px;
+  min-width: 90px;
+  background: #111215;
+}

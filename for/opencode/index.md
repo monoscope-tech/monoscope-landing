@@ -7,7 +7,8 @@ tone: brand
 h1: "Give OpenCode the request that broke production"
 pitch: "Most observability tools hand your agent sampled spans and error strings. monoscope keeps every request and response, yours and your suppliers', so OpenCode reads the payload that failed before it edits a line."
 docs: /docs/ai/mcp/
-art: page-coding-agents.webp
+art_focus: 15%
+art: start-path.webp
 terminal: opencode
 sections:
   - id: evidence

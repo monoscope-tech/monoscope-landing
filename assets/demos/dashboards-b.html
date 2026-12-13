@@ -1,15 +1,22 @@
-<!-- Dashboards (lp/b hero tab): one dashboard. Golden signals across services, pick a service, its metrics fill in. ~10s loop. -->
-<link rel="stylesheet" href="screens-ipad/app.css">
-<section data-screen="overview" data-src="screens-ipad/dashboard.html"></section>
-<section data-screen="pick"     data-src="screens-ipad/dashboard-tab.html"></section>
-<section data-screen="svc"      data-src="screens-ipad/dashboard-svc.html"></section>
+<!-- The clip retains the Overview and Service navigation while the charts scroll beneath it. -->
+<link rel="stylesheet" href="dashboards.css?v=2">
+<section data-screen="overview" aria-label="Overview with golden signals, service metrics and traffic by country">
+  <div class="charts"><img src="/assets/demos/img/dashboard-overview.webp?v=2" width="1180" height="2710" alt="Request rates, errors and latency above a world map and top countries by traffic"></div>
+</section>
+<section data-screen="pick"><img src="/assets/demos/img/dashboard-picker.webp" width="1180" height="820" alt="Choose a service"></section>
+<section data-screen="svc" aria-label="Frontend service dashboard">
+  <div class="charts"><img src="/assets/demos/img/dashboard-frontend.webp" width="1180" height="1260" alt="Frontend request rate, latency percentiles and latency distribution"></div>
+</section>
 
 <script type="application/json" data-storyboard>
 [
-  { "screen": "overview", "wait": 1800 },
-  { "cursor": [18, 7.3], "click": true, "wait": 100 },
-  { "screen": "pick", "wait": 500 },
-  { "cursor": [36.3, 25.4], "click": true, "wait": 100 },
-  { "screen": "svc", "wait": 3800 }
+  { "screen": "overview", "wait": 1900 },
+  { "scroll": ".charts", "top": 1200, "duration": 1650, "wait": 1100 },
+  { "scroll": ".charts", "top": 1850, "duration": 1100, "wait": 2850 },
+  { "cursor": [20.4, 8.3], "click": true, "wait": 60 },
+  { "screen": "pick", "wait": 400 },
+  { "cursor": [36, 26.1], "click": true, "wait": 60 },
+  { "screen": "svc", "wait": 2000 },
+  { "scroll": ".charts", "top": 440, "duration": 1050, "wait": 2300 }
 ]
 </script>

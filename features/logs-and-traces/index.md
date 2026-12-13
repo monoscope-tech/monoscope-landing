@@ -6,7 +6,9 @@ eyebrow: "Logs & traces"
 tone: brand
 h1: "Every log, span and request, with its body"
 pitch: "Search logs, traces and API calls in one place. Open any request to see its headers, body and response, then the trace and logs around it."
-hero_demo: /assets/demos/prove-b.html
+hero_preview: requests
+preview_alt: "Checkout logs with a failed order and its response body."
+hero_demo: /assets/demos/prove-b.html?v=2
 hero_frame: "app.monoscope.tech / log_explorer"
 art: page-logs-traces.webp
 sections:

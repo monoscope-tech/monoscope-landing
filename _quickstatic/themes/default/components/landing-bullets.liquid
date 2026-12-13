@@ -1,0 +1,11 @@
+{% for b in bullets %}
+<li class="flex items-start gap-3">
+  {% if b.icon %}<span class="home-feature-icon mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg">
+    <svg class="size-3.5" aria-hidden="true"><use href="/assets/deps/sprite.svg#{{b.icon}}"></use></svg>
+  </span>{% endif %}
+  <div class="space-y-0.5">
+    <h3 class="text-[14px] font-medium home-ink">{{b.title}}</h3>
+    <p class="text-[13.5px] leading-[1.55] home-muted text-pretty">{{b.body}}</p>
+  </div>
+</li>
+{% endfor %}

@@ -17,6 +17,7 @@ pitch: "Point any OpenTelemetry SDK or collector at monoscope and your logs, tra
 playground: log_explorer
 hero_shot: log-explorer
 hero_frame: "app.monoscope.tech / log_explorer"
+art_focus: 15%
 art: page-opentelemetry.webp
 sections:
   - id: collector

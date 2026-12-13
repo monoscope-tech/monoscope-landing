@@ -8,8 +8,11 @@ eyebrow: "Your own bucket"
 tone: success
 h1: "Your S3 bucket is the database"
 pitch: "monoscope writes every request, response, log, trace, metric and session replay to your bucket as Delta Lake and Parquet, and queries it from there. Keep it as long as you like."
-hero_demo: /assets/demos/prove-b.html
+hero_preview: requests
+preview_alt: "Stored checkout requests and the response behind a failed payment."
+hero_demo: /assets/demos/prove-b.html?v=2
 hero_frame: "app.monoscope.tech / log_explorer"
+art_focus: 15%
 art: page-own-bucket.webp
 cta: "Get started"
 sections:

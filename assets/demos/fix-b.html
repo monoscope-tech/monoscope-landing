@@ -2,7 +2,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
 <link rel="stylesheet" href="slack.css">
 <section data-screen="slack"    data-src="screens/slack.html"></section>
-<section data-screen="pr"       data-src="screens/github-pr.html"></section>
+<section data-screen="pr"       data-src="screens/github-pr.html?v=3"></section>
 
 <script type="application/json" data-storyboard>
 [
@@ -11,6 +11,6 @@
   { "reveal": "#s3", "wait": 1800 },
   { "cursor": "text=Open PR #491", "click": true, "wait": 100 },
   { "screen": "pr", "wait": 1800 },
-  { "reveal": ".ck", "wait": 3100 }
+  { "swap": [".checks", ".passed"], "wait": 3100 }
 ]
 </script>

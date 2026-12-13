@@ -15,7 +15,7 @@ tone: brand
 h1: "Log management with the request behind every line"
 pitch: "Collect, search and alert on logs from every service, at $1 per million events. Each line links to the request and trace that wrote it, so the AI SRE reads the payload."
 playground: log_explorer
-hero_demo: /assets/demos/prove-b.html
+hero_demo: /assets/demos/prove-b.html?v=2
 hero_shot: log-explorer
 hero_frame: "app.monoscope.tech / log_explorer"
 art: page-log-management.webp

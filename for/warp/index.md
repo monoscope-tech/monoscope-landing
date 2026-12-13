@@ -9,7 +9,8 @@ tone: success
 h1: "Give Warp's agents the request that broke production"
 pitch: "Most observability tools hand your agent sampled spans and error strings. monoscope keeps every request and response, yours and your suppliers', so Warp's agents read the payload that failed before they edit a line."
 docs: /docs/ai/mcp/
-art: page-coding-agents.webp
+art_focus: 15%
+art: page-changelog.webp
 terminal: warp
 sections:
   - id: evidence

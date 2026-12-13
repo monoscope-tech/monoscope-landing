@@ -7,7 +7,7 @@ tone: brand
 h1: "Give Cursor the request that broke production"
 pitch: "Most observability tools hand your agent sampled spans and error strings. monoscope keeps every request and response, yours and your suppliers', so Cursor reads the payload that failed before it edits a line."
 docs: /docs/ai/mcp/
-art: page-coding-agents.webp
+art: page-about.webp
 terminal: cursor
 sections:
   - id: evidence
