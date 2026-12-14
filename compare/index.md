@@ -10,7 +10,7 @@ diffs:
   - { icon: database, title: "Priced per event, stored where you choose", body: "$1 per million events after the first 20M. Our cloud in the US or EU, or your own servers under AGPL." }
 pages:
   - { name: Datadog, slug: /compare/datadog/, img: datadog.svg, line: "Bodies and unsampled traces for $1 per million events, instead of per-host, per-GB and per-index pricing." }
-  - { name: Splunk, slug: /compare/splunk/, line: "One price per event instead of per-host APM plus a separate log ingest contract." }
+  - { name: Splunk, slug: /compare/splunk/, line: "25 tracing hosts and 20M spans a month cost $29 on monoscope. Splunk Standard APM host fees total $1,000." }
   - { name: Grafana, slug: /compare/grafana/, img: grafana.svg, line: "The request and response body, not only the span, with errors and an AI SRE on top." }
   - { name: Elastic, slug: /compare/elastic/, img: elastic.svg, line: "Every request and response kept, without running and tuning an ELK cluster." }
   - { name: Sentry, slug: /compare/sentry/, img: sentry.svg, line: "The request and response behind each error, next to logs, traces and metrics." }

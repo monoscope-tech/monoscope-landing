@@ -84,6 +84,8 @@ sections:
 faqs:
   - q: "How is this different from Sentry?"
     a: "Sentry shows the exception and the trace. monoscope also keeps the request and response bodies of the call that failed, including calls you made to suppliers, and flags API responses that changed shape even when nothing threw."
+  - q: "What would 10M spans and 10M separate errors cost?"
+    a: "Those 20M events cost $29 a month on monoscope Cloud. Sentry Team estimates about $1,926 with monthly billing and pay-as-you-go overages. <a href='/pricing/?workload=25,10,10#estimate'>Compare your error volume</a>."
   - q: "Which languages are supported?"
     a: "Any OpenTelemetry SDK sends errors, traces and logs. Our SDKs for Node.js, Python, Go, PHP, Java, .NET and Elixir also capture request and response bodies. Browser and Flutter SDKs add frontend errors, crashes and session replay."
   - q: "How do I keep passwords and tokens out of it?"

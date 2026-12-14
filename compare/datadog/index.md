@@ -1,6 +1,6 @@
 ---
 date: 2024-07-17
-updatedDate: 2026-10-29
+updatedDate: 2026-12-14
 title: monoscope vs Datadog
 description: monoscope keeps every request and response unsampled, gives its AI SRE the full payload and charges per event, not per host. A sourced comparison with Datadog.
 ogImage: https://raw.githubusercontent.com/monoscope/.github/main/images/compare-og.png
@@ -14,7 +14,7 @@ them:
   - { s: part, t: "Not in public docs" }
   - { s: part, t: "Not by default" }
   - { s: part, t: "Bits AI, billed in AI credits" }
-  - { list: ["$15/host Infrastructure", "$31/host APM", "$0.10/GB logs ingested", "$2.50/M logs indexed (30 days)", "$2.65/1k replays"] }
+  - { list: ["$15/host Infrastructure", "$31/host APM with Infrastructure", "$36/host standalone APM", "$0.10/GB logs ingested", "$2.50/M logs indexed (30 days)", "$2.65/1k replays"] }
   - { s: no, t: "No" }
   - { s: part, t: "Logs only, with log archives or BYOC Logs" }
   - { s: yes, t: "Logs, traces, metrics, errors, RUM and replay, plus infrastructure and security" }
@@ -25,7 +25,17 @@ fit_mono:
 fit_them:
   - You monitor a large infrastructure footprint (networks, databases, cloud security) from one vendor
   - You rely on Datadog-specific integrations your team has already built around
+price_title: "What Tracing Costs per Month"
+workload: "25,20"
+price_unit: Hosts / spans
+price_lead: "Each host sends traces all month. We compare monoscope Cloud with APM host fees alone, before any usage overages. Retention and features vary."
+volumes:
+  - ["5 / 10M", "$29", "$180 (6.2×)"]
+  - ["25 / 20M", "$29", "$900 (31.0×)"]
+  - ["50 / 50M", "$59", "$1,800 (30.5×)"]
+price_note: "Datadog standalone APM costs $36 per tracing host per month billed annually. Infrastructure Monitoring is optional. monoscope includes 20M spans for $29, then $1 per additional million. Multiples compare host fees with the monoscope bill. Prices checked 14 December 2026."
 sources:
+  - { t: "Standalone APM pricing in the APM FAQ", url: "https://www.datadoghq.com/pricing/?product=apm" }
   - { t: "List prices: Infrastructure Pro, APM, logs, custom metrics, RUM and Session Replay", url: "https://www.datadoghq.com/pricing/list/" }
   - { t: "Default trace sampling (the Agent targets 10 traces per second)", url: "https://docs.datadoghq.com/tracing/trace_pipeline/ingestion_mechanisms/" }
   - { t: "Payload capture is opt-in and documented for AWS service calls", url: "https://docs.datadoghq.com/tracing/guide/aws_payload_tagging/" }

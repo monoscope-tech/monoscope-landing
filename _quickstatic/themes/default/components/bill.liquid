@@ -1,25 +1,66 @@
 {% comment %}Bill estimator, shared by the homepage and /pricing/ so their numbers never disagree. Param: tracking (CTA data-tracking). Place inside a data-theme="dark" section; one per page.{% endcomment %}
+        <style>
+          .bill-presets { container-type: inline-size; }
+          .bill-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+          @container (min-width: 42rem) {
+            .bill-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+          }
+          .bill-options button { text-align: start; padding: .625rem clamp(.5rem, 3cqi, .75rem); }
+          .bill-options button[aria-pressed="true"] {
+            background: var(--color-fillBrand-weak);
+            border-color: var(--color-strokeBrand-strong);
+          }
+          @container (max-width: 22rem) {
+            .bill-options button { padding-inline: .375rem; }
+            .bill-options button > span:last-child { font-size: .6875rem; letter-spacing: -.025em; }
+          }
+          .bill-options svg { color: var(--color-textBrand); }
+          .bill-options button:not([aria-pressed="true"]) svg { opacity: 0; scale: .25; filter: blur(4px); }
+          #bill :is(button, summary):focus-visible { outline: 2px solid var(--color-fillBrand-strong); outline-offset: 2px; }
+          @media (prefers-reduced-motion: no-preference) {
+            .bill-options button { transition: scale 120ms ease-out, border-color 140ms, background-color 140ms; }
+            .bill-options button:active { scale: .96; }
+            .bill-options svg { transition: opacity 140ms, scale 140ms, filter 140ms; transition-timing-function: cubic-bezier(.2,0,0,1); }
+          }
+        </style>
         <div id="bill" class="rounded-2xl bg-bgRaised ring-1 ring-white/10 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.7)] overflow-hidden">
           <div class="grid md:grid-cols-[1fr_16rem] items-center gap-6 md:gap-10 p-5 md:p-7 border-b border-strokeWeak">
             <div class="space-y-2 min-w-0">
               <div class="flex flex-wrap items-baseline justify-between gap-3">
-                <label for="bill_events" class="text-sm text-textWeak">Events per month</label>
-                <p class="text-lg font-medium tabular-nums text-textStrong" id="bill_events_label">20M</p>
+                <label for="bill_events" class="text-sm text-textWeak">Spans per month</label>
+                <p class="text-lg font-medium tabular-nums text-textStrong" id="bill_events_label">10M</p>
               </div>
-              <input id="bill_events" type="range" min="0" max="1000" step="10" value="150" class="bill-range" aria-valuetext="20 million events per month">
+              <input id="bill_events" type="range" min="0" max="1000" step="10" value="0" class="bill-range" aria-valuetext="10 million spans per month">
               <div class="relative h-4 text-[12px] text-textWeak tabular-nums *:absolute *:-translate-x-1/2 [&>:first-child]:translate-x-0 [&>:last-child]:-translate-x-full" aria-hidden="true"><span style="left:0">10M</span><span style="left:34.9%">50M</span><span style="left:50%">100M</span><span style="left:84.9%">500M</span><span style="left:100%">1B</span></div>
-              <details class="group pt-2" id="bill_workload">
-                <summary class="flex items-center gap-2 min-h-11 cursor-pointer list-none text-[12px] text-textWeak hover:text-textStrong [&::-webkit-details-marker]:hidden"><span>Adjust workload <span id="bill_workload_label" class="block sm:inline">· 10 hosts · 400 series · 2k replays</span></span><svg class="size-4 shrink-0 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="bill-presets pt-2">
+                <div class="bill-options text-sm text-textStrong tabular-nums" role="group" aria-label="Example workloads">
+                  {% assign examples = "25,10,10|5,10,0.1|25,20,0.2|50,50,0.5" | split: "|" %}
+                  {% for example in examples %}
+                    {% assign pair = example | split: "," %}
+                    <button type="button" class="rounded-lg border border-strokeWeak cursor-pointer hover:border-strokeStrong" data-example="{{example}}" aria-pressed="{{forloop.first}}">
+                      <span class="flex items-center justify-between font-medium">{{pair[1]}}M spans<svg class="size-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+                      <span class="text-[12px] text-textWeak">{{pair[0]}} hosts · <span class="whitespace-nowrap">{% if pair[2] contains "." %}{{pair[2] | times: 1000 | round}}K{% else %}{{pair[2]}}M{% endif %} errors</span></span>
+                    </button>
+                  {% endfor %}
+                </div>
+              </div>
+              <details class="group" id="bill_workload">
+                <summary class="flex flex-wrap items-center gap-x-2 gap-y-1 min-h-11 cursor-pointer list-none text-sm text-textWeak hover:text-textStrong [&::-webkit-details-marker]:hidden">
+                  <span class="font-medium whitespace-nowrap">Adjust workload</span>
+                  <svg class="size-4 shrink-0 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span id="bill_workload_label" class="text-[12px] text-textWeak tabular-nums"></span>
+                </summary>
                 <div class="pt-3 pb-2">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 [&_input]:w-full [&_input]:min-h-11 [&_input]:rounded-lg [&_input]:border [&_input]:border-strokeWeak [&_input]:bg-bgBase [&_input]:px-3 [&_input]:py-2 [&_input]:text-base [&_input]:text-textStrong [&_input]:tabular-nums [&_input]:transition-colors [&_input:hover]:border-strokeStrong [&_label]:text-[12px] [&_label]:text-textWeak [&_label]:block [&_label]:mb-2">
-              <div><label for="bill_hosts">Hosts</label><input id="bill_hosts" type="number" min="1" max="500" value="10"></div>
-              <div><label for="bill_series">Metric series</label><input id="bill_series" type="number" min="0" max="1000000" step="100" value="400"></div>
-              <div><label for="bill_sessions">Replay sessions / month</label><input id="bill_sessions" type="number" min="0" max="10000000" step="1000" value="2000"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 [&_input]:w-full [&_input]:min-h-11 [&_input]:rounded-lg [&_input]:border [&_input]:border-strokeWeak [&_input]:bg-bgBase [&_input]:px-3 [&_input]:py-2 [&_input]:text-base [&_input]:text-textStrong [&_input]:tabular-nums [&_input]:transition-colors [&_input:hover]:border-strokeStrong [&_label]:text-[12px] [&_label]:text-textWeak [&_label]:block [&_label]:mb-2">
+              <div><label for="bill_hosts">APM hosts</label><input id="bill_hosts" type="number" min="1" max="500" value="25"></div>
+              <div><label for="bill_errors">Separate error events / month</label><input id="bill_errors" type="number" min="0" max="1000000000" value="10000000"></div>
+              <div><label for="bill_series">Metric series</label><input id="bill_series" type="number" min="0" max="1000000" step="100" value="0"></div>
+              <div><label for="bill_sessions">Replay sessions / month</label><input id="bill_sessions" type="number" min="0" max="10000000" step="1000" value="0"></div>
             </div>
                 </div>
               </details>
             </div>
-            <div class="space-y-3 md:border-s md:border-strokeWeak md:ps-7">
+            <div class="bill-total space-y-3 md:border-s md:border-strokeWeak md:ps-7">
               <p class="text-[12px] text-textWeak">monoscope Cloud · estimated bill</p>
               <p class="whitespace-nowrap"><span id="bill_estimate" class="text-5xl font-medium tracking-tight tabular-nums text-textStrong">$29</span><span class="text-sm text-textWeak"> /month</span></p>
               <p class="text-[12px] text-textWeak">30-day retention. No host fees.</p>
@@ -28,19 +69,20 @@
           </div>
           <p id="bill_summary" class="sr-only" role="status"></p>
           <div id="bill_rows" class="p-5 md:p-7 space-y-4">
-            <p class="text-[12px] text-textWeak">Estimated monthly cost · same workload · 30-day retention</p>
+            <p id="bill_comparison" class="text-lg font-medium text-textStrong">Monthly list prices</p>
+            <p class="text-sm text-textWeak">Datadog (annual) and Splunk show APM host fees only. Sentry Team uses monthly pay-as-you-go rates for spans, errors and replays. Only monoscope includes the selected metrics. Retention and features vary.</p>
             <div data-vendor="mono" class="grid grid-cols-[1fr_auto] sm:grid-cols-[16rem_1fr_8.5rem] items-center gap-x-5 gap-y-2">
               <span class="inline-flex items-center gap-3 text-lg font-medium text-textStrong"><span class="grid size-5 shrink-0 place-items-center rounded bg-fillBrand-strong font-mono text-[10px] font-bold text-white" aria-hidden="true">[·]</span>monoscope</span>
               <div class="col-span-2 sm:col-span-1 row-start-2 sm:row-start-auto h-1.5 rounded-full bg-fillWeak" aria-hidden="true"><div class="bar h-1.5 rounded-full bg-fillBrand-strong"></div></div>
               <p class="col-start-2 sm:col-start-3 row-start-1 text-end text-lg whitespace-nowrap"><span class="amount font-semibold tabular-nums text-textStrong"></span><span class="ratio inline-block min-w-16 ms-3 text-base font-medium tabular-nums text-textWeak"></span></p>
             </div>
             <div data-vendor="datadog" class="grid grid-cols-[1fr_auto] sm:grid-cols-[16rem_1fr_8.5rem] items-center gap-x-5 gap-y-2">
-              <span class="inline-flex items-center gap-3 text-lg font-medium text-textStrong"><img src="/assets/img/compare-logos/datadog-icon.svg" alt="" class="size-5 shrink-0 object-contain brightness-0 invert">Datadog</span>
+              <span class="inline-flex items-center gap-3 text-lg font-medium text-textStrong"><img src="/assets/img/compare-logos/datadog-icon.svg" alt="" class="size-5 shrink-0 object-contain brightness-0 invert">Datadog APM</span>
               <div class="col-span-2 sm:col-span-1 row-start-2 sm:row-start-auto h-1.5 rounded-full bg-fillWeak" aria-hidden="true"><div class="bar h-1.5 rounded-full bg-textDisabled"></div></div>
               <p class="col-start-2 sm:col-start-3 row-start-1 text-end text-lg whitespace-nowrap"><span class="amount font-semibold tabular-nums text-textStrong"></span><span class="ratio inline-block min-w-16 ms-3 text-base font-medium tabular-nums text-textWeak"></span></p>
             </div>
             <div data-vendor="splunk" class="grid grid-cols-[1fr_auto] sm:grid-cols-[16rem_1fr_8.5rem] items-center gap-x-5 gap-y-2">
-              <span class="inline-flex items-center gap-3 text-lg font-medium text-textStrong"><img src="/assets/img/opentelemetry-contrib-logos/splunk-icon.svg" alt="" class="size-5 shrink-0 object-contain brightness-0 invert">Splunk Observability</span>
+              <span class="inline-flex items-center gap-3 text-lg font-medium text-textStrong"><img src="/assets/img/opentelemetry-contrib-logos/splunk-icon.svg" alt="" class="size-5 shrink-0 object-contain brightness-0 invert">Splunk APM</span>
               <div class="col-span-2 sm:col-span-1 row-start-2 sm:row-start-auto h-1.5 rounded-full bg-fillWeak" aria-hidden="true"><div class="bar h-1.5 rounded-full bg-textDisabled"></div></div>
               <p class="col-start-2 sm:col-start-3 row-start-1 text-end text-lg whitespace-nowrap"><span class="amount font-semibold tabular-nums text-textStrong"></span><span class="ratio inline-block min-w-16 ms-3 text-base font-medium tabular-nums text-textWeak"></span></p>
             </div>
@@ -51,12 +93,13 @@
             </div>
           </div>
           <details class="group border-t border-strokeWeak px-5 md:px-7">
-            <summary class="min-h-11 py-3 flex items-center justify-between gap-4 cursor-pointer list-none text-[12px] text-textWeak hover:text-textStrong [&::-webkit-details-marker]:hidden"><span>Assumptions &amp; price sources <span class="hidden sm:inline">· September 2026</span></span><svg class="size-4 shrink-0 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <summary class="min-h-11 py-3 flex items-center justify-between gap-4 cursor-pointer list-none text-[12px] text-textWeak hover:text-textStrong [&::-webkit-details-marker]:hidden"><span>Assumptions &amp; price sources <span class="hidden sm:inline">· December 2026</span></span><svg class="size-4 shrink-0 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
             <div id="bill_note" class="pb-6 space-y-3 text-base leading-relaxed text-textWeak max-w-[70ch]">
-              <p>Estimates from public list prices, September 2026, annual billing where offered, 30-day retention on every vendor, 2 kB average event, one metric datapoint per series per minute.</p>
-              <p>Datadog: Infrastructure $15 and APM $31 per host; logs $0.10 per GB ingested plus $2.50 per million indexed; custom metrics $5 per 100 series beyond 100 per host; RUM $0.15 plus Session Replay $2.50 per 1,000 sessions.</p>
-              <p>Splunk: Observability Cloud App & Infrastructure $60 per host; Splunk Cloud log ingest at about $12.50 per GB/day per month; RUM $14 per 10,000 sessions; custom metrics not modelled.</p>
-              <p>Sentry: Team $26; spans $1.60 per million beyond 5M; errors at $0.29 per 1,000 assuming 0.5% of events are errors; replays $3.75 per 1,000; no metrics product.</p>
+              <p>Each span and each separately reported exception counts as one monoscope event. Leave errors at zero for exceptions already attached to spans. Count only errors Sentry accepts after filtering and rate limits. Count only hosts sending traces for the whole month. Host fees exclude usage overages and add-ons. Free editions have limits.</p>
+              <p><a class="underline" href="https://www.datadoghq.com/pricing/?product=apm">Datadog standalone APM</a> costs $36 per host per month billed annually, without Infrastructure Monitoring.</p>
+              <p><a class="underline" href="https://www.splunk.com/en_us/products/pricing.html">Splunk</a> offers a free edition through 15 hosts. Above that we use Standard APM at $40 per host for the whole fleet.</p>
+              <p><a class="underline" href="https://sentry.io/pricing/">Sentry Team</a> starts at $29 a month billed monthly including 50k errors, 5M spans and 50 replays. We apply <a class="underline" href="https://docs.sentry.io/pricing/">pay-as-you-go tiers</a> to the rest.</p>
+              <p>Metric series send one point per minute for 30 days.</p>
               <p>monoscope Cloud: $29 includes 20M events, 20M metric datapoints and 2,000 replay sessions; then $1 per million events, $1 per 10 million metric datapoints and $1 per 1,000 sessions. Everything else is included.</p>
             </div>
           </details>
@@ -65,35 +108,70 @@
         (function () {
           const $ = id => document.getElementById(id); if (!$('bill_events')) return;
           const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
-          const KB = 2, DPM = 43200; // event size in kB; datapoints per series per month at 1/min
+          const DPM = 30 * 24 * 60;
+          const errors = [[50, 0], [100, .3625], [500, .2188], [10000, .1875], [20000, .1625], [Infinity, .15]];
+          const replays = [[.05, 0], [5, 3.75], [100, 3.563], [900, 3.206], [4500, 2.886], [Infinity, 2.453]];
+          const perThousand = (n, tiers) => tiers.reduce((sum, [limit, rate], i) =>
+            sum + Math.max(0, Math.min(n / 1000, limit) - (tiers[i-1]?.[0] || 0)) * rate, 0);
           const price = {
-            datadog: (m, h, s, r) => h * (15 + 31) + m * (0.10 * KB / 1000 * 1000 + 2.50) + Math.max(0, s - 100 * h) / 100 * 5 + r / 1000 * (0.15 + 2.50),
-            splunk:  (m, h, s, r) => h * 60 + (m * KB / 30) * 12.5 + r / 10000 * 14, // App & Infra per host; Splunk Cloud ingest per GB/day; RUM
-            sentry:  (m, h, s, r) => 26 + Math.max(0, m - 5) * 1.60 + m * 1e6 * 0.005 / 1000 * 0.29 + Math.max(0, r - 50) / 1000 * 3.75,
-            mono:    (m, h, s, r) => 29 + Math.max(0, m - 20) + Math.max(0, s * DPM - 20e6) / 10e6 + Math.max(0, r - 2000) / 1000,
+            datadog: ({h}) => h * 36,
+            splunk:  ({h}) => h <= 15 ? 0 : h * 40,
+            sentry:  ({m, e, r}) => 29 + (Math.min(m, 100) - 5) * 2 + Math.max(0, m - 100) * 1.80
+              + perThousand(e, errors) + perThousand(r, replays),
+            mono:    ({m, e, s, r}) => 29 + Math.max(0, m + e / 1e6 - 20) + Math.max(0, s * DPM - 20e6) / 10e6 + Math.max(0, r - 2000) / 1000,
           };
+          const count = id => {
+            const field = $(id);
+            return Math.max(+field.min, Math.min(+field.max, Math.round(+field.value)));
+          };
+          const presets = [...document.querySelectorAll('#bill [data-example]')];
           function render() {
-            const p = +$('bill_events').value, raw = 10 * 100 ** (p / 1000), m = raw < 100 ? Math.round(raw) : Math.round(raw / 10) * 10, h = +$('bill_hosts').value || 0, s = +$('bill_series').value || 0, r = +$('bill_sessions').value || 0;
+            const p = +$('bill_events').value, raw = 10 * 100 ** (p / 1000), m = raw < 100 ? Math.round(raw) : Math.round(raw / 10) * 10;
+            const h = count('bill_hosts'), e = count('bill_errors'), s = count('bill_series'), r = count('bill_sessions');
+            const key = [h, m, e / 1e6].join(',');
+            const selected = !s && !r && presets.find(button => button.dataset.example === key);
+            presets.forEach(button => button.setAttribute('aria-pressed', button === selected));
             $('bill_events_label').textContent = m >= 1000 ? '1B' : m + 'M';
-            $('bill_events').setAttribute('aria-valuetext', m >= 1000 ? '1 billion events per month' : m + ' million events per month');
+            $('bill_events').setAttribute('aria-valuetext', m >= 1000 ? '1 billion spans per month' : m + ' million spans per month');
             $('bill_events').style.setProperty('--bill-progress', p / 10 + '%');
-            const cost = Object.fromEntries(Object.entries(price).map(([k, f]) => [k, f(m, h, s, r)]));
+            const cost = Object.fromEntries(Object.entries(price).map(([k, f]) => [k, f({m, h, e, s, r})]));
             $('bill_estimate').textContent = fmt(cost.mono);
-            const compact = n => n.toLocaleString('en-US', { notation: 'compact' }).toLowerCase();
-            $('bill_workload_label').textContent = `· ${h} hosts · ${compact(s)} series · ${compact(r)} replays`;
+            const compact = n => n.toLocaleString('en-US', { notation: 'compact' });
+            $('bill_workload_label').textContent = selected ? '' : [
+              `${h} ${h === 1 ? 'host' : 'hosts'}`, e && `${compact(e)} errors`, s && `${compact(s)} series`, r && `${compact(r)} replays`
+            ].filter(Boolean).join(' · ');
+            const multiple = c => c < cost.mono / 10 ? '<0.1×' : (c / cost.mono).toFixed(1) + '×';
+            const [label, amount] = cost.sentry > cost.datadog ? ['Sentry Team costs ', cost.sentry] : ['Datadog APM host fees alone cost ', cost.datadog];
+            $('bill_comparison').textContent = amount >= 1.1 * cost.mono
+              ? label + multiple(amount) + ' as much as monoscope Cloud.'
+              : 'Monthly list prices · multiples of the monoscope bill';
             const max = Math.max(...Object.values(cost));
             document.querySelectorAll('#bill_rows [data-vendor]').forEach(row => {
               const k = row.dataset.vendor, c = cost[k];
-              row.querySelector('.bar').style.width = Math.max(1.5, c / max * 100) + '%';
+              row.querySelector('.bar').style.width = (c ? Math.max(1.5, c / max * 100) : 0) + '%';
               row.querySelector('.amount').textContent = fmt(c);
-              const ratio = row.querySelector('.ratio'); if (ratio) ratio.textContent = (c / cost.mono).toFixed(1) + '×';
+              row.querySelector('.ratio').textContent = c ? multiple(c) : 'Free';
             });
           }
-          ['bill_events', 'bill_hosts', 'bill_series', 'bill_sessions'].forEach(id => {
+          function applyWorkload(example) {
+            const [hosts, spans, extra = 0] = example.split(',');
+            $('bill_hosts').value = hosts;
+            $('bill_errors').value = extra * 1e6;
+            $('bill_events').value = 500 * Math.log10(spans / 10);
+            $('bill_series').value = $('bill_sessions').value = 0;
+            $('bill_events').dispatchEvent(new Event('change'));
+          }
+          presets.forEach(button => button.addEventListener('click', () => applyWorkload(button.dataset.example)));
+          ['bill_events', 'bill_hosts', 'bill_errors', 'bill_series', 'bill_sessions'].forEach(id => {
             $(id).addEventListener('input', render);
             $(id).addEventListener('change', () => {
+              $(id).value = count(id);
+              render();
               $('bill_summary').textContent = 'monoscope Cloud estimated monthly bill: ' + $('bill_estimate').textContent + '. ' + $('bill_rows').innerText;
             });
-          }); render();
+          });
+          const workload = new URLSearchParams(location.search).get('workload');
+          if (workload === '25,20' || presets.some(button => button.dataset.example === workload)) applyWorkload(workload);
+          else render();
         })();
         </script>

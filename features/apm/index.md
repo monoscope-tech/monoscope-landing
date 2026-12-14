@@ -102,7 +102,7 @@ faqs:
   - q: "Do I need a monoscope agent on every host?"
     a: "No. APM comes from OpenTelemetry traces, from our SDKs or any OpenTelemetry SDK. There's no per-host agent and no per-host fee."
   - q: "How is APM priced?"
-    a: "Per event. A span is one event. Free for 10k events a day; Cloud is $29 a month for 20M events, then $1 per million."
+    a: "Tracing 20M spans across 25 hosts costs $29 a month on monoscope Cloud. Datadog’s standalone APM host fees total $900 a month at annual rates. <a href='/pricing/?workload=25,20#estimate'>Compare your host count</a>."
   - q: "Are traces sampled?"
     a: "Not on Cloud: every span you send is kept for 30 days, so the slow request you're looking for is there. The free plan covers 10k events a day."
   - q: "Which languages are supported?"

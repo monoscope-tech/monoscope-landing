@@ -543,11 +543,77 @@ security:
     .home-track { animation: none; }
   }
 
-  .home-pricing [data-bill-root] { box-shadow: 0 16px 48px -20px #13274b33; }
-  .home-pricing [data-bill-root],
-  .home-pricing .card {
-    background: var(--lp-surface) !important;
-    border-color: var(--lp-border) !important;
+  .demo-controls { display: none; }
+  @media (width < 80rem) {
+    #nav-links, #nav-actions { padding: .5rem; }
+    #nav-links .nav-dropdown-panel > .flex-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr)); }
+    #nav-links .nav-dropdown-panel > .flex-col p { grid-column: 1 / -1; }
+    #nav-links .nav-dropdown-panel > .flex-col a { padding-inline: .5rem; gap: .5rem; font-size: 14px; white-space: normal; }
+    #header.menu-open { max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; background: var(--color-bgBase); }
+    #header.menu-open nav > div:first-child { position: sticky; top: 0; z-index: 1; background: inherit; }
+    #header.menu-open nav { position: static; background: inherit; }
+  }
+  @media (width < 64rem) {
+    .home :is(.home-btn-primary, .home-btn-secondary, .home-tab, [data-playback], [name=agtab] + span),
+    #ms-consent [data-choice] { min-height: 44px; }
+    .home [data-playback] { min-width: 44px; }
+    .home [data-copy] { width: 44px; height: 44px; top: 0; inset-inline-end: 0; }
+    .home-query summary { min-height: 44px; }
+    .home-bar:has(.demo-controls) { height: 44px; padding-right: 4px; }
+    .demo-controls { display: flex; margin-left: auto; }
+    .demo-controls button { padding-inline: 12px; min-height: 44px; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .demo-controls button:active { color: var(--lp-blue); }
+    .demo-viewport:has(demo-scene[data-zoom]) { overflow: auto; width: 100%; height: 55dvh; }
+    .demo-viewport demo-scene[data-zoom] { width: 1100px; height: auto; bottom: auto; }
+    .home-intro { align-items: center; }
+    .home-intro .hero-note { display: flex; flex-wrap: wrap; align-items: center; column-gap: .5rem; }
+    .hero-note a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; }
+    .hero-note > span { display: none; }
+    .home-title a::after, .home .hero-action { display: none; }
+    .home .home-link { min-height: 44px; margin-block: -8px; }
+    .home .home-hero-art img { height: 460px; }
+    .home-pricing .bill-range { min-height: 44px; margin-block: -6px; }
+    .home-pricing :is(summary, .plan-action) { min-height: 44px; }
+    .home-pricing [data-vendor] img { filter: brightness(0); }
+    [data-theme="dark"] .home-pricing [data-vendor] img { filter: brightness(0) invert(1); }
+  }
+  @media (width < 48rem) {
+    .home-pricing #bill > .grid { gap: .75rem; }
+    .home-pricing .bill-total { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+    .home-pricing .bill-total > p { margin: 0; }
+    .home-pricing .bill-total > p:is(:first-child, :last-of-type) { width: 100%; }
+    .home-pricing .bill-total > p:last-of-type { order: 1; }
+    .home-pricing #bill_estimate { font-size: 2.25rem; }
+  }
+  @media (width < 40rem) {
+    .home .home-wrap { padding-inline: clamp(16px, 5vw, 24px); }
+    .home > section.home-divider { padding-block: 2.75rem; }
+    .home .home-wrap:is(.space-y-10, .space-y-14) > :not(:last-child) { margin-block-end: 1.5rem; }
+    .home .home-hero { padding-block: 2rem; }
+    .home-intro { gap: 1.25rem; padding-bottom: 1.25rem; }
+    .home-intro > div:last-child { gap: 1rem; }
+    .home-intro h1 { font-size: clamp(29px, 9.3vw, 46px); line-height: 1.1; }
+    .home-intro .font-mono { font-size: clamp(10px, 2.9vw, 12px); }
+    .home-intro p { text-wrap: pretty; }
+    .home-intro .hero-note { justify-content: center; row-gap: 4px; }
+    .home-query pre { white-space: pre-line; overflow-wrap: anywhere; }
+    .home :is(.home-btn-primary, .home-btn-secondary) { flex: 1 0 auto; padding-inline: .75rem; }
+    .home .customer-logos { margin-top: 1.25rem; padding-top: 1.25rem; gap: 1rem; }
+    .home-shots { position: relative; }
+    .home-shots li { width: 100%; position: relative; scroll-snap-stop: always; }
+    .home-shots p { padding-right: 96px; min-height: 44px; }
+    .home-shots button { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--lp-border); border-radius: 50%; background: var(--lp-surface); }
+    .home-shots button:active { background: var(--lp-border); }
+    .home-stats > div { display: flex; gap: 12px; justify-content: space-between; align-items: center; padding: 1rem; }
+    .home-stats p:first-child { font-size: 1.25rem; white-space: nowrap; margin: 0; }
+    .home-stats p:last-child { text-align: right; }
+    .home :is(figure, [data-home-ctx] .p-6, [data-home-ctx] .px-6, #start .p-6) { padding: 1rem; }
+    [data-home-ctx] pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+    [data-home-ctx] pre > span { padding-inline: .65rem; }
+    [data-home-ctx] .ctx-hl { width: auto; flex-direction: column; gap: 0; }
+    [data-home-ctx] .ctx-hl span:last-child { text-align: right; }
+    .home-pricing .bill-range + div span:nth-last-child(2) { translate: -85% 0; }
+    .home-pricing #bill { box-shadow: 0 8px 26px -14px #13274b33; }
   }
 
 </style>
@@ -557,13 +623,13 @@ security:
 <div class="home">
 
   <!-- Hero -->
-  <section class="relative overflow-hidden pt-14 sm:pt-20 pb-14 sm:pb-20">
+  <section class="home-hero relative overflow-hidden pt-14 sm:pt-20 pb-14 sm:pb-20">
     <div aria-hidden="true" class="home-hero-art">
       <img class="dark:hidden" src="/assets/img/home/art/hero-morning.webp" alt="" width="2464" height="1856" fetchpriority="high">
       <img class="hidden dark:block" src="/assets/img/home/art/hero-night.webp" alt="" width="1456" height="816" fetchpriority="high">
     </div>
     <div class="home-wrap relative z-10">
-      <div class="grid md:grid-cols-[1.05fr_0.95fr] gap-8 md:gap-12 items-end pb-10 sm:pb-12">
+      <div class="home-intro grid md:grid-cols-[1.05fr_0.95fr] gap-8 md:gap-12 items-end pb-10 sm:pb-12">
         <div class="space-y-4">
           <p class="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-wider home-muted">
             <span class="size-1.5 rounded-full bg-sky-400" aria-hidden="true"></span>
@@ -582,16 +648,16 @@ security:
             <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" rel="noopener noreferrer" class="home-btn-secondary" data-tracking="home-talk-engineer" data-reddit-event="ScheduleDemo"><span>Talk to an engineer</span><svg class="hero-action size-3.5" aria-hidden="true"><use href="/assets/deps/sprite.svg#calendar"></use></svg></a>
             <a href="https://app.monoscope.tech/login?screen_hint=signup" class="home-btn-primary" data-tracking="home-start-hero" data-reddit-event="SignUp"><span>Start for free</span><svg class="hero-action size-3.5" aria-hidden="true"><use href="/assets/deps/sprite.svg#arrow-right"></use></svg></a>
           </div>
-          <p class="text-[12.5px] home-muted tabular-nums">10k events/day free · No credit card · <a href="https://app.monoscope.tech/p/00000000-0000-0000-0000-000000000000/log_explorer" class="underline underline-offset-4 hover:decoration-2" data-tracking="home-playground" data-reddit-event="ViewContent">Try the live playground</a></p>
+          <p class="hero-note text-[12.5px] home-muted tabular-nums">10k events/day free · No credit card <span>·</span> <a href="https://app.monoscope.tech/p/00000000-0000-0000-0000-000000000000/log_explorer" class="underline underline-offset-4 hover:decoration-2" data-tracking="home-playground" data-reddit-event="ViewContent">Try the live playground</a></p>
         </div>
       </div>
 
       <!-- Mobile swipeable product strip -->
-      <div class="sm:hidden -mx-3 px-3 pb-4">
-        <ul aria-label="Product screens" class="flex gap-3.5 overflow-x-auto snap-x snap-mandatory scroll-pl-3 [scrollbar-width:none]">
+      <div class="home-shots sm:hidden">
+        <ul id="home-screens" aria-label="Product screens" class="flex gap-3.5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
           {% assign shots = "alerts|The alert lands in Slack with the failing request;requests|Request and response bodies, next to the trace;ai-sre|The AI SRE finds the cause and opens the fix;countries|Traffic by country on your dashboard;session-replay|What the customer saw" | split: ";" %}
           {% for sh in shots %}{% assign f = sh | split: "|" %}
-          <li class="snap-start shrink-0 w-[88%] space-y-2.5">
+          <li class="snap-start shrink-0 space-y-2.5">
             <div class="home-thumb">
               {% if f[0] == "countries" %}
               <svg class="absolute top-1/2 -translate-y-1/2 w-full overflow-hidden" viewBox="64 2256 727 398" role="img" aria-label="{{f[1]}}">
@@ -601,10 +667,18 @@ security:
               <img src="/assets/img/home/capabilities/{{f[0]}}.webp?v=5" alt="{{f[1]}}" width="1280" height="800" loading="lazy">
               {% endif %}
             </div>
-            <p class="flex items-center justify-between gap-2 text-[13px] home-muted"><span>{{f[1]}}</span><span class="font-mono text-[11px] home-muted tabular-nums">{{forloop.index}}/{{forloop.length}}</span></p>
+            <p class="flex items-center text-[13px] home-muted"><span>{{f[1]}}</span><span class="sr-only">{{forloop.index}}/{{forloop.length}}</span></p>
           </li>
           {% endfor %}
         </ul>
+        <div class="absolute right-0 bottom-0 flex gap-1">
+          {% assign directions = "Previous,Next" | split: "," %}
+          {% for direction in directions %}
+          <button type="button" aria-controls="home-screens" aria-label="{{direction}} product screen">
+            <svg class="size-4{% if forloop.first %} rotate-180{% endif %}" aria-hidden="true"><use href="/assets/deps/sprite.svg#arrow-right"></use></svg>
+          </button>
+          {% endfor %}
+        </div>
       </div>
 
       <!-- Desktop full-width obsidian frame -->
@@ -642,6 +716,15 @@ security:
           const hero = root.closest('section'), track = root.querySelector('[role=tablist]');
           const classic = new URLSearchParams(location.search).get('hero') === 'classic';
           const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+          const screens = document.getElementById('home-screens');
+          hero.querySelectorAll('[aria-controls="home-screens"]').forEach((button, i) => {
+            button.onclick = () => {
+              const step = screens.children[1].offsetLeft - screens.children[0].offsetLeft;
+              const n = screens.children.length;
+              const next = (Math.round(screens.scrollLeft / step) + (i ? 1 : -1) + n) % n;
+              screens.scrollTo({ left: next * step, behavior: reduced.matches || Math.abs(next * step - screens.scrollLeft) > step * 1.5 ? 'instant' : 'smooth' });
+            };
+          });
           const playback = root.querySelector('[data-playback]');
           const playbackLabel = paused => {
             playback.title = paused ? 'Play demo' : 'Pause demo';
@@ -756,7 +839,7 @@ security:
       </div>
 
       <div class="rounded-2xl border border-(--lp-tone)/[0.08] home-surface backdrop-blur-sm overflow-hidden">
-        <div class="grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-(--lp-tone)/[0.08]">
+        <div class="home-stats grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-(--lp-tone)/[0.08]">
           <div class="p-6 space-y-1"><p class="text-3xl font-medium tracking-tight home-ink">Open source</p><p class="text-[14.5px] home-muted">AGPL 3.0</p></div>
           <div class="p-6 space-y-1"><p class="text-3xl font-medium tracking-tight tabular-nums home-ink">20x</p><p class="text-[14.5px] home-muted">faster MTTR at Blockradar</p></div>
           <div class="p-6 space-y-1"><p class="text-3xl font-medium tracking-tight tabular-nums home-ink">780+</p><p class="text-[14.5px] home-muted">OpenTelemetry integrations</p></div>
@@ -908,12 +991,16 @@ security:
         <div class="min-w-0 flex flex-col gap-4">
           <div class="home-frame" style="--frame-glow: {{s.accent_glow}};">
             <div class="home-frame-inner">
-              <div class="flex items-center gap-1.5 px-3.5 h-[30px] home-bar" aria-hidden="true">
+              <div class="flex items-center gap-1.5 px-3.5 h-[30px] home-bar">
                 <span class="size-2 rounded-full bg-(--lp-tone)/[0.12]"></span>
                 <span class="size-2 rounded-full bg-(--lp-tone)/[0.12]"></span>
                 <span class="size-2 rounded-full bg-(--lp-tone)/[0.12]"></span>
+                <div class="demo-controls">
+                  <button type="button" data-pause>Pause</button>
+                  <button type="button" data-zoom-toggle>Zoom in</button>
+                </div>
               </div>
-              <div class="relative bg-[#0f0f11]" style="aspect-ratio: 1180 / 820;">
+              <div class="demo-viewport relative bg-[#0f0f11]" style="aspect-ratio: 1180 / 820;">
                 <demo-scene src="{{s.demo}}" class="absolute inset-0"></demo-scene>
               </div>
             </div>
@@ -966,6 +1053,22 @@ security:
     </div>
   </section>
   {% endfor %}
+
+  <script>
+    customElements.whenDefined('demo-scene').then(() => {
+      document.querySelectorAll('.demo-controls').forEach(controls => {
+        const scene = controls.closest('.home-frame').querySelector('demo-scene');
+        const pause = controls.querySelector('[data-pause]'), zoom = controls.querySelector('[data-zoom-toggle]');
+        const sync = () => { pause.textContent = scene.hasAttribute('paused') ? 'Play' : 'Pause'; };
+        new MutationObserver(sync).observe(scene, { attributes: true, attributeFilter: ['paused'] });
+        sync();
+        pause.onclick = () => scene.setPaused(!scene.hasAttribute('paused'));
+        zoom.onclick = () => {
+          zoom.textContent = scene.toggleAttribute('data-zoom') ? 'Zoom out' : 'Zoom in';
+        };
+      });
+    });
+  </script>
 
   <!-- 6. DATA OWNERSHIP AND SECURITY -->
   <section id="security" class="home-divider py-16 sm:py-20 scroll-mt-16">

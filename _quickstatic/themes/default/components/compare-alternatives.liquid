@@ -19,9 +19,11 @@
         </table>
       </div>
       <p class="max-w-[80ch] text-sm leading-relaxed text-textWeak text-pretty">{{f.price_note}}</p>
+      {% if f.workload %}<a class="inline-flex items-center min-h-11 underline underline-offset-4 text-textBrand" href="/pricing/?workload={{f.workload}}#estimate">Adjust this workload in the calculator →</a>{% endif %}
     </div>
   </section>
 
+  {% if f.gaps %}
   <section class="relative w-full">
     <div class="relative wrap max-w-[80rem] pt-24 md:pt-36 space-y-12">
       <div class="space-y-6 max-w-3xl [&>p:first-child]:mb-3.5">
@@ -60,4 +62,5 @@
       </div>
     </div>
   </section>
+  {% endif %}
 </section>

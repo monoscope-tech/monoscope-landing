@@ -127,7 +127,7 @@ faqs:
       <div id="estimate" class="space-y-6 max-w-3xl [&>p:first-child]:mb-3.5 scroll-mt-24">
         <p class="inline-flex rounded-md px-2.5 py-1 eyebrow font-mono text-[12px] uppercase tracking-wider bg-(--tone-weak)">Estimate your bill</p>
         <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.2] text-balance text-textStrong">Pay per million events, <span class="text-textWeak">not per host, per GB and per index</span></h2>
-        <p class="max-w-[65ch] text-lg md:text-xl leading-[1.65] text-textWeak text-pretty">Move the slider to your monthly volume. Open “Adjust workload” to add hosts, metric series and replays, and compare the same workload at list prices.</p>
+        <p class="max-w-[65ch] text-lg md:text-xl leading-[1.65] text-textWeak text-pretty">Choose an example or enter your own numbers. Each span and each separate error counts as one event. The first 20M events cost $29 a month across all your hosts.</p>
       </div>
       <div class="space-y-6">
         {% render "default/components/bill", tracking: "pricing-calculator" %}
