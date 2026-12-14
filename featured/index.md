@@ -24,6 +24,10 @@ badges:
   - { href: "https://www.outdr.lol/card/monoscopehq.com", img: "https://www.outdr.lol/badge/monoscopehq.com.svg?theme=light", alt: "Domain Rating 41 on outdr.lol", w: 168, h: 40, rel: "noopener" }
   - { href: "https://rankcert.com/product/monoscope", img: "https://rankcert.com/badge/monoscope?style=card&theme=light", alt: "Monoscope on RankCert", w: 240, h: 64, rel: "nofollow noopener" }
   - { href: "https://www.startupinspire.com", img: "https://www.startupinspire.com/images/badge_1.svg", alt: "Featured on Startup Inspire", w: 200, h: 54, rel: "noopener" }
+  - { href: "https://bigideasdb.com/launchdb/launches/monoscope?ref=badge", img: "https://bigideasdb.com/assets/launchdb/launchdb-badge.png", alt: "Featured on LaunchDB", w: 250, h: 75, rel: "noopener" }
+  - { href: "https://vibecodinglist.com/projects/monoscope?utm_source=vcl_badge&utm_medium=builder_site&utm_campaign=listed_badge&utm_content=monoscope", img: "https://vibecodinglist.com/assets/embed-widget/featured-on-badge-dark.png", alt: "Featured on VibeCodingList", w: 200, h: 54, rel: "noopener" }
+  - { href: "https://yo.directory", img: "https://assets.yo.directory/badges/yo-directory-featured-light.svg", alt: "Featured on Yo.directory", w: 260, h: 94, rel: "noopener" }
+  - { href: "https://proofstories.io/directory/products/monoscope/", img: "https://proofstories.io/directory/badges/l/monoscope.svg", alt: "Listed on ProofStories", w: 160, h: 44, rel: "noopener" }
 ---
 
 ```=html
