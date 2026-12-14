@@ -1160,7 +1160,7 @@ security:
       {% render "default/components/bill", tracking: "index-pricing-plan" %}
       <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[13.5px] home-muted">
         <p><span class="home-ink font-medium">Free forever</span> · 10k events/day, no credit card</p>
-        <p>Optional: your own S3 bucket, +$199/month</p>
+        <p>Optional: your own S3 bucket, $199/month</p>
         <a href="https://github.com/monoscope-tech/monoscope" target="_blank" rel="noopener noreferrer" class="home-link">Self-host for free <span aria-hidden="true">↗</span></a>
       </div>
     </div>

@@ -9,7 +9,7 @@ plans:
     icon: zap
     price: Free
     price_note: up to 10k events a day
-    bullets: ["10k events a day", "Request and response bodies included", "Unlimited team members", "30 days of retention", "No credit card"]
+    bullets: ["10k events a day", "Request and response bodies included", "1 user, the project owner", "30 days of retention", "No credit card"]
     cta: { label: Start for free, href: "https://app.monoscope.tech/login?screen_hint=signup", tracking: pricing-plan-free, event: SignUp }
   - eyebrow: monoscope Cloud
     name: Keep every event
@@ -19,7 +19,7 @@ plans:
     price_unit: /month
     price_note: includes 20M events, then $1 per million
     bullets: ["Every event kept, never sampled", "Request and response bodies included", "20M metric datapoints, then $1 per 10M", "2,000 session replays, then $1 per 1,000", "30 days of retention", "No host or seat fees"]
-    addon: { name: "Your own S3 bucket", price: "+$199/month", note: "Every event written to your bucket as open Delta Lake and Parquet. Unlimited retention, queryable from monoscope, DuckDB or Spark." }
+    addon: { name: "Your own S3 bucket", price: "$199/month", note: "Replaces the $29 base. Every event written to your bucket as open Delta Lake and Parquet. Unlimited retention, queryable from monoscope, DuckDB or Spark." }
     cta: { label: Get started, href: "https://app.monoscope.tech/login?screen_hint=signup", tracking: pricing-plan-cloud, event: SignUp }
   - eyebrow: Self-hosted
     name: Run it on your servers
@@ -37,8 +37,8 @@ plan_rows:
   - [Session replays, "Counts toward the 10k a day", "2,000 included, then $1 per 1,000", "2,000 included, then $1 per 1,000", Unlimited]
   - [Retention, 30 days, 30 days, Unlimited, You decide]
   - [Where your data lives, monoscope Cloud, monoscope Cloud, Your S3 bucket, Your servers]
-  - [Team members, Unlimited, Unlimited, Unlimited, Unlimited]
-  - [Price, Free, From $29/month, From $228/month, "Free, Enterprise from $500/month"]
+  - [Team members, Project owner only, Unlimited, Unlimited, Unlimited]
+  - [Price, Free, From $29/month, From $199/month, "Free, Enterprise from $500/month"]
 event_example:
   - [POST /checkout, incoming request, "span"]
   - [POST api.stripe.com/v1/charges, outgoing call, "span"]
@@ -54,7 +54,7 @@ faqs:
   - q: How does the bill grow with usage?
     a: "$29 a month covers 20M events. After that it's $1 per million, so 50M events a month is $59 ($29 plus $30 for the extra 30M). There are no host, seat or indexing fees. Use the estimator above to add metrics and replays."
   - q: What does my own S3 bucket add?
-    a: For $199 a month on top of Cloud, every event is written to your S3-compatible bucket as open Delta Lake and Parquet tables. Retention is unlimited, and you can query the data from monoscope, DuckDB, Spark or any Postgres client.
+    a: For $199 a month, in place of the $29 Cloud plan, every event is written to your S3-compatible bucket as open Delta Lake and Parquet tables. Retention is unlimited, and you can query the data from monoscope, DuckDB, Spark or any Postgres client.
   - q: Can I self-host monoscope for free?
     a: Yes. The Community Edition is open source under AGPL-3.0 and free to run on your own servers. Enterprise adds SSO, an SLA and priority support, starting at $500 a month.
   - q: Can I switch plans later?
