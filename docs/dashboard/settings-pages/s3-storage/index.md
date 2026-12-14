@@ -12,7 +12,7 @@ Connect your own S3 or S3-compatible bucket and Monoscope uses it as the databas
 
 The data is stored as open [Delta Lake](https://delta.io/) tables of Parquet files. The bucket is yours: you control access, encryption and retention, and you can query the data directly with DuckDB, Spark, Polars or your own code.
 
-Your own bucket is a paid option of $199/month on top of the Cloud plan. See [pricing](/pricing/).
+Your own bucket is a paid plan of $199/month, in place of the $29 Cloud plan. See [pricing](/pricing/).
 
 ## Why Use Your Own S3 Bucket?
 
