@@ -22,6 +22,8 @@ badges:
   - { href: "https://superlaunchlist.com", img: "https://superlaunchlist.com/badge.svg", alt: "Featured on SuperLaunch List", w: 174, h: 42, rel: "noopener" }
   - { href: "https://sitepatent.com/?utm_source=partner-site&utm_medium=badge", img: "https://sitepatent.com/api/badge?style=classic", alt: "Listed on SitePatent", w: 200, h: 54, rel: "nofollow noopener noreferrer" }
   - { href: "https://www.outdr.lol/card/monoscopehq.com", img: "https://www.outdr.lol/badge/monoscopehq.com.svg?theme=light", alt: "Domain Rating 41 on outdr.lol", w: 168, h: 40, rel: "noopener" }
+  - { href: "https://rankcert.com/product/monoscope", img: "https://rankcert.com/badge/monoscope?style=card&theme=light", alt: "Monoscope on RankCert", w: 240, h: 64, rel: "nofollow noopener" }
+  - { href: "https://www.startupinspire.com", img: "https://www.startupinspire.com/images/badge_1.svg", alt: "Featured on Startup Inspire", w: 200, h: 54, rel: "noopener" }
 ---
 
 ```=html
