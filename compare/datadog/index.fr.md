@@ -16,10 +16,10 @@ them:
   - { s: yes, t: "Logs, traces, métriques, erreurs, RUM et replay, plus l’infrastructure et la sécurité" }
 fit_mono:
   - Vous voulez un AI SRE qui voit la requête et la réponse complètes, pas un span échantillonné
-  - Votre facture grandit avec les hôtes, les index de logs et les métriques personnalisées, et vous voulez un prix unique par événement
+  - Votre facture augmente avec les hôtes, les index de logs et les métriques personnalisées, et vous voulez un prix unique par événement
   - Vous avez besoin de votre télémétrie dans votre propre bucket ou sur vos propres serveurs, dans un format ouvert
 fit_them:
-  - Vous surveillez une large infrastructure (réseaux, bases de données, sécurité cloud) avec un seul fournisseur
+  - Vous surveillez une vaste infrastructure (réseaux, bases de données, sécurité cloud) avec un seul fournisseur
   - Vous dépendez d’intégrations propres à Datadog autour desquelles votre équipe a déjà construit ses processus
 price_title: Ce que coûte le tracing chaque mois
 price_unit: Hôtes / spans

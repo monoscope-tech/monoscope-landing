@@ -1281,7 +1281,7 @@ security:
         {% for t in this.frontmatter.testimonials %}{% if t.stat %}
         <div class="p-5 flex flex-col justify-between gap-5">
           <div class="space-y-1">
-            <p class="text-2xl font-medium tracking-tight tabular-nums home-ink">{{t.stat}}</p>
+            <p class="text-2xl font-medium tracking-tight tabular-nums home-ink">{{ t.logo | split: "." | first | prepend: "home.testimonials." | append: ".stat" | t: default: t.stat }}</p>
             <p class="text-[13px] leading-snug home-muted">{{ t.logo | split: "." | first | prepend: "home.testimonials." | append: ".desc" | t: default: t.desc }}</p>
           </div>
           <img class="h-4 w-auto self-start brightness-0 dark:invert opacity-45" src="/assets/img/customers/{{t.logo}}" alt="" loading="lazy" decoding="async">

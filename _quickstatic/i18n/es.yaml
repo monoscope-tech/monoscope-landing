@@ -371,8 +371,10 @@ home:
   testimonials:
     blockradar-full:
       desc: "MTTR más rápido"
+      stat: "20×"
     coronams-logo:
       desc: "depuración de incidentes más rápida"
+      stat: "5×"
     david_odohi:
       quote: "Me enamoré de monoscope porque se integró sin esfuerzo con mi aplicación y me dio información valiosa sobre mis APIs. Cada vez que necesité ayuda, el equipo estuvo listo para escuchar y resolver cualquier problema. Por eso pagamos su servicio."
       title: "CTO de Grovepay"
@@ -381,12 +383,16 @@ home:
       title: "Fundador de Community Fluency"
     partna:
       desc: "recuperación del sistema más rápida"
+      stat: "3×"
     payfonte:
       desc: "menos en endpoints lentos"
+      stat: "500ms"
     platnova:
       desc: "menos llamadas a soporte"
+      stat: "9×"
     sameday:
       desc: "menos diagnóstico manual"
+      stat: "70%"
     samuel_joseph:
       quote: "La mejor herramienta de observabilidad que usamos hoy en Woodcore. monoscope nos avisa de cualquier cambio, por pequeño que sea, en el sistema, y las funciones que usamos aquí nos costarían mucho más en otro lado."
       title: "CEO de Woodcore"
