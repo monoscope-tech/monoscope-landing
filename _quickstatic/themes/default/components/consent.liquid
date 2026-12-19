@@ -60,11 +60,11 @@
 <template id="ms-consent-tpl">
   <section id="ms-consent" role="dialog" aria-modal="false" aria-labelledby="ms-consent-title" aria-describedby="ms-consent-desc"
     class="fixed z-[70] inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-[23rem] rounded-2xl border border-strokeWeak bg-bgRaised p-5 text-sm text-textStrong shadow-[0_12px_32px_-8px_rgba(0,0,0,0.18),0_2px_6px_rgba(0,0,0,0.06)] transition-[opacity,translate] duration-200 ease-out starting:opacity-0 starting:translate-y-2 motion-reduce:transition-none">
-    <h2 id="ms-consent-title" class="text-[0.9375rem] font-semibold">Cookies</h2>
-    <p id="ms-consent-desc" class="mt-1.5 text-textWeak leading-relaxed text-pretty">We use cookies to measure our ads and see which pages help. Change this any time under Cookie settings in the footer. <a href="/privacy-policy/" class="underline underline-offset-2 decoration-strokeStrong hover:text-textStrong focus-visible:text-textStrong">Privacy policy</a></p>
+    <h2 id="ms-consent-title" class="text-[0.9375rem] font-semibold">{{ "consent.title" | t: default: "Cookies" }}</h2>
+    <p id="ms-consent-desc" class="mt-1.5 text-textWeak leading-relaxed text-pretty">{{ "consent.body" | t: default: "We use cookies to measure our ads and see which pages help. Change this any time under Cookie settings in the footer." }} <a href="/privacy-policy/" class="underline underline-offset-2 decoration-strokeStrong hover:text-textStrong focus-visible:text-textStrong">{{ "consent.privacy" | t: default: "Privacy policy" }}</a></p>
     <div class="mt-4 grid grid-cols-2 gap-2">
-      <button type="button" data-choice="denied" class="btn btn-secondary min-h-10 rounded-lg px-4 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-strokeFocus">Reject</button>
-      <button type="button" data-choice="granted" class="btn btn-primary min-h-10 rounded-lg px-4 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-strokeFocus">Accept</button>
+      <button type="button" data-choice="denied" class="btn btn-secondary min-h-10 rounded-lg px-4 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-strokeFocus">{{ "consent.reject" | t: default: "Reject" }}</button>
+      <button type="button" data-choice="granted" class="btn btn-primary min-h-10 rounded-lg px-4 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-strokeFocus">{{ "consent.accept" | t: default: "Accept" }}</button>
     </div>
   </section>
 </template>

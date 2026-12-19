@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ this.locale }}">
   <head itemscope>
     <title>
       {% if this.frontmatter.title %}
@@ -8,11 +8,13 @@
     </title>
     <meta
       name="description"
-      content="{% if this.frontmatter.description %}{{ this.frontmatter.description }}{% else %}Monoscope is open-source observability with an AI SRE built in. Every error, log, trace and metric comes with the exact request behind it, and the AI investigates, opens the fix and answers in Slack.{%- endif %}"
+      content="{% if this.frontmatter.description %}{{ this.frontmatter.description }}{% else %}{{ "meta.description" | t: default: "Monoscope is open-source observability with an AI SRE built in. Every error, log, trace and metric comes with the exact request behind it, and the AI investigates, opens the fix and answers in Slack." }}{%- endif %}"
     >
     <link rel="alternate" type="application/atom+xml" title="monoscope blog" href="/blog/feed.xml">
     <link rel="alternate" type="application/atom+xml" title="monoscope changelog" href="/changelog/feed.xml">
-    <link rel="canonical" href="https://monoscopehq.com{{this.permalink}}">
+    <link rel="canonical" href="https://monoscopehq.com{{this.permalink}}">{% if this.translations.size > 1 %}{% for tr in this.translations %}
+    <link rel="alternate" hreflang="{{ tr.locale }}" href="https://monoscopehq.com{{ tr.permalink }}">{% endfor %}
+    <link rel="alternate" hreflang="x-default" href="https://monoscopehq.com{{ this.translations.first.permalink }}">{% endif %}
     {% if this.frontmatter.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
@@ -25,7 +27,7 @@
     >
     <meta
       property="og:description"
-      content="{% if this.frontmatter.description %}{{ this.frontmatter.description }}{% else %}Monoscope is open-source observability with an AI SRE built in. Every error, log, trace and metric comes with the exact request behind it, and the AI investigates, opens the fix and answers in Slack.{%- endif %}"
+      content="{% if this.frontmatter.description %}{{ this.frontmatter.description }}{% else %}{{ "meta.description" | t: default: "Monoscope is open-source observability with an AI SRE built in. Every error, log, trace and metric comes with the exact request behind it, and the AI investigates, opens the fix and answers in Slack." }}{%- endif %}"
     >
     {% assign og_parts = this.permalink | split: '/' %}{% assign og_slug = '' %}{% for p in og_parts %}{% if p != '' %}{% if og_slug != '' %}{% assign og_slug = og_slug | append: '/' %}{% endif %}{% assign og_slug = og_slug | append: p %}{% endif %}{% endfor %}{% if og_slug == '' %}{% assign og_slug = 'index' %}{% endif %}
     <meta

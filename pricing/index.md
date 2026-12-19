@@ -79,9 +79,9 @@ faqs:
     <div aria-hidden="true" class="absolute inset-y-0 left-1/2 -translate-x-1/2 panel-w rounded-[2rem] overflow-hidden bg-(--tone-panel) border border-(--tone-weak)"></div>
     <div class="relative wrap max-w-[80rem] pt-20 md:pt-32 pb-16 md:pb-24 space-y-14">
       <div class="space-y-6 max-w-3xl [&>p:first-child]:mb-3.5">
-        <p class="inline-flex rounded-md px-2.5 py-1 eyebrow font-mono text-[12px] uppercase tracking-wider bg-(--tone-weak)">Pricing</p>
-        <h1 class="text-4xl md:text-6xl font-medium tracking-tight leading-[1.15] text-balance text-textStrong">Pay per event. <span class="text-textWeak">Every request and response included.</span></h1>
-        <p class="max-w-[60ch] text-lg md:text-xl leading-[1.65] text-textWeak text-pretty">Free up to 10k events a day. Cloud is $29 a month for 20M events, then $1 per million. Bodies, hosts and team members never add to the bill.</p>
+        <p class="inline-flex rounded-md px-2.5 py-1 eyebrow font-mono text-[12px] uppercase tracking-wider bg-(--tone-weak)">{{ "pricing.eyebrow" | t: default: "Pricing" }}</p>
+        <h1 class="text-4xl md:text-6xl font-medium tracking-tight leading-[1.15] text-balance text-textStrong">{{ "pricing.title" | t: default: "Pay per event." }} <span class="text-textWeak">{{ "pricing.title_sub" | t: default: "Every request and response included." }}</span></h1>
+        <p class="max-w-[60ch] text-lg md:text-xl leading-[1.65] text-textWeak text-pretty">{{ "pricing.lead" | t: default: "Free up to 10k events a day. Cloud is $29 a month for 20M events, then $1 per million. Bodies, hosts and team members never add to the bill." }}</p>
       </div>
       <div class="grid lg:grid-cols-3 gap-4 items-stretch">
         {% for p in this.frontmatter.plans %}
@@ -109,11 +109,11 @@ faqs:
       </div>
       <div class="card rounded-2xl border border-strokeWeak p-5 md:p-6 grid lg:grid-cols-[1fr_auto] items-center gap-5 lg:gap-10">
         <div class="space-y-1.5">
-          <h2 class="text-xl font-semibold leading-[1.35] text-textStrong">Volume and Enterprise</h2>
-          <p class="text-base leading-relaxed text-textWeak text-pretty max-w-[70ch]">Sending over a billion events a month, or need SSO, an SLA and priority support? We’ll price it with you, in the cloud or on your servers.</p>
+          <h2 class="text-xl font-semibold leading-[1.35] text-textStrong">{{ "pricing.enterprise" | t: default: "Volume and Enterprise" }}</h2>
+          <p class="text-base leading-relaxed text-textWeak text-pretty max-w-[70ch]">{{ "pricing.enterprise_body" | t: default: "Sending over a billion events a month, or need SSO, an SLA and priority support? We’ll price it with you, in the cloud or on your servers." }}</p>
         </div>
         <div class="flex flex-wrap gap-3">
-          <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" rel="noopener noreferrer" class="press btn btn-secondary py-2.5 px-5 rounded-lg" data-tracking="pricing-enterprise-call" data-reddit-event="ScheduleDemo">Talk to an engineer</a>
+          <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" rel="noopener noreferrer" class="press btn btn-secondary py-2.5 px-5 rounded-lg" data-tracking="pricing-enterprise-call" data-reddit-event="ScheduleDemo">{{ "cta.engineer" | t: default: "Talk to an engineer" }}</a>
           <a href="mailto:hello@monoscope.tech" class="inline-flex items-center min-h-11 px-2 text-base font-medium text-textBrand underline underline-offset-4">hello@monoscope.tech</a>
         </div>
       </div>
@@ -125,9 +125,9 @@ faqs:
     <div aria-hidden="true" class="hero-paint absolute inset-y-0 left-1/2 -translate-x-1/2 panel-w rounded-[2rem] overflow-hidden ring-1 ring-white/10"><img src="/assets/img/home/art/pricing-night.webp" alt="" loading="lazy" data-art data-lamp="0.767,0.17" class="absolute inset-x-0 bottom-0 w-full h-56 md:h-80 object-cover object-right-bottom [mask-image:linear-gradient(to_top,black_30%,rgb(0_0_0/.8)_44%,rgb(0_0_0/.52)_58%,rgb(0_0_0/.26)_72%,rgb(0_0_0/.09)_86%,transparent)]"></div>
     <div class="relative wrap max-w-[80rem] pt-20 md:pt-28 pb-56 md:pb-80 space-y-10">
       <div id="estimate" class="space-y-6 max-w-3xl [&>p:first-child]:mb-3.5 scroll-mt-24">
-        <p class="inline-flex rounded-md px-2.5 py-1 eyebrow font-mono text-[12px] uppercase tracking-wider bg-(--tone-weak)">Estimate your bill</p>
-        <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.2] text-balance text-textStrong">Pay per million events, <span class="text-textWeak">not per host, per GB and per index</span></h2>
-        <p class="max-w-[65ch] text-lg md:text-xl leading-[1.65] text-textWeak text-pretty">Choose an example or enter your own numbers. Each span and each separate error counts as one event. The first 20M events cost $29 a month across all your hosts.</p>
+        <p class="inline-flex rounded-md px-2.5 py-1 eyebrow font-mono text-[12px] uppercase tracking-wider bg-(--tone-weak)">{{ "pricing.estimate_eyebrow" | t: default: "Estimate your bill" }}</p>
+        <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.2] text-balance text-textStrong">{{ "pricing.estimate_title" | t: default: "Pay per million events," }} <span class="text-textWeak">{{ "pricing.estimate_sub" | t: default: "not per host, per GB and per index" }}</span></h2>
+        <p class="max-w-[65ch] text-lg md:text-xl leading-[1.65] text-textWeak text-pretty">{{ "pricing.estimate_lead" | t: default: "Choose an example or enter your own numbers. Each span and each separate error counts as one event. The first 20M events cost $29 a month across all your hosts." }}</p>
       </div>
       <div class="space-y-6">
         {% render "default/components/bill", tracking: "pricing-calculator" %}
@@ -139,36 +139,36 @@ faqs:
   <section id="events" class="tone-success relative w-full scroll-mt-16">
     <div class="relative wrap max-w-[80rem] pt-24 md:pt-36 space-y-14">
       <div class="space-y-6 max-w-3xl [&>p:first-child]:mb-3.5">
-        <p class="inline-flex rounded-md px-2.5 py-1 eyebrow font-mono text-[12px] uppercase tracking-wider bg-(--tone-weak)">What counts as an event</p>
-        <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.2] text-balance text-textStrong">One log line or one span is one event. <span class="text-textWeak">The bodies come free.</span></h2>
-        <p class="max-w-[65ch] text-lg md:text-xl leading-[1.65] text-textWeak text-pretty">You don’t pay by the gigabyte, so a large response body costs the same as an empty one. Keep every payload and never decide what to drop.</p>
+        <p class="inline-flex rounded-md px-2.5 py-1 eyebrow font-mono text-[12px] uppercase tracking-wider bg-(--tone-weak)">{{ "pricing.events_eyebrow" | t: default: "What counts as an event" }}</p>
+        <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.2] text-balance text-textStrong">{{ "pricing.events_title" | t: default: "One log line or one span is one event." }} <span class="text-textWeak">{{ "pricing.events_sub" | t: default: "The bodies come free." }}</span></h2>
+        <p class="max-w-[65ch] text-lg md:text-xl leading-[1.65] text-textWeak text-pretty">{{ "pricing.events_lead" | t: default: "You don’t pay by the gigabyte, so a large response body costs the same as an empty one. Keep every payload and never decide what to drop." }}</p>
       </div>
       <div class="grid lg:grid-cols-[3fr_2fr] gap-8 lg:gap-12 items-start">
         <figure class="card rounded-2xl border border-strokeWeak overflow-hidden">
-          <figcaption class="px-5 md:px-6 py-3 border-b border-strokeWeak text-sm text-textWeak">One checkout, as monoscope counts it</figcaption>
+          <figcaption class="px-5 md:px-6 py-3 border-b border-strokeWeak text-sm text-textWeak">{{ "pricing.checkout" | t: default: "One checkout, as monoscope counts it" }}</figcaption>
           <ol class="divide-y divide-strokeWeak">
             {% for e in this.frontmatter.event_example %}
             <li class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 px-5 md:px-6 py-3.5">
-              <span class="min-w-0 truncate font-mono text-sm text-textStrong">{% if e[2] == 'log' %}<span class="text-textWeak">log </span>“{{e[0]}}”{% else %}{{e[0]}}{% endif %}</span>
-              <span class="row-span-2 inline-flex items-center rounded-md bg-(--tone-weak) px-2 py-0.5 font-mono text-[12px] tabular-nums text-textStrong">1 event</span>
-              <span class="text-sm text-textWeak">{{e[1]}}{% if e[2] == 'span' %} · headers, request body and response body included{% endif %}</span>
+              <span class="min-w-0 truncate font-mono text-sm text-textStrong">{% if e[2] == 'log' %}<span class="text-textWeak">{{ "pricing.log" | t: default: "log" }} </span>“{{e[0]}}”{% else %}{{e[0]}}{% endif %}</span>
+              <span class="row-span-2 inline-flex items-center rounded-md bg-(--tone-weak) px-2 py-0.5 font-mono text-[12px] tabular-nums text-textStrong">{{ "pricing.one_event" | t: default: "1 event" }}</span>
+              <span class="text-sm text-textWeak">{{e[1]}}{% if e[2] == 'span' %} · {{ "pricing.span_included" | t: default: "headers, request body and response body included" }}{% endif %}</span>
             </li>
             {% endfor %}
           </ol>
-          <p class="flex items-baseline justify-between gap-4 px-5 md:px-6 py-4 border-t border-strokeWeak bg-fillWeak"><span class="text-base font-semibold text-textStrong">Total</span><span class="text-base font-semibold tabular-nums text-textStrong">4 events, bodies included</span></p>
+          <p class="flex items-baseline justify-between gap-4 px-5 md:px-6 py-4 border-t border-strokeWeak bg-fillWeak"><span class="text-base font-semibold text-textStrong">{{ "pricing.total" | t: default: "Total" }}</span><span class="text-base font-semibold tabular-nums text-textStrong">{{ "pricing.total_events" | t: default: "4 events, bodies included" }}</span></p>
         </figure>
         <dl class="grid gap-6">
           <div class="border-t border-strokeWeak pt-4 space-y-1">
-            <dt class="font-semibold text-textStrong">Counts as one event</dt>
-            <dd class="text-base leading-relaxed text-textWeak text-pretty">Each log record and each span, including every HTTP request your services receive or send.</dd>
+            <dt class="font-semibold text-textStrong">{{ "pricing.counts" | t: default: "Counts as one event" }}</dt>
+            <dd class="text-base leading-relaxed text-textWeak text-pretty">{{ "pricing.counts_body" | t: default: "Each log record and each span, including every HTTP request your services receive or send." }}</dd>
           </div>
           <div class="border-t border-strokeWeak pt-4 space-y-1">
-            <dt class="font-semibold text-textStrong">Metered on its own</dt>
-            <dd class="text-base leading-relaxed text-textWeak text-pretty">Metric datapoints: 20M included, then $1 per 10M. Session replays: 2,000 included, then $1 per 1,000.</dd>
+            <dt class="font-semibold text-textStrong">{{ "pricing.metered" | t: default: "Metered on its own" }}</dt>
+            <dd class="text-base leading-relaxed text-textWeak text-pretty">{{ "pricing.metered_body" | t: default: "Metric datapoints: 20M included, then $1 per 10M. Session replays: 2,000 included, then $1 per 1,000." }}</dd>
           </div>
           <div class="border-t border-strokeWeak pt-4 space-y-1">
-            <dt class="font-semibold text-textStrong">Never on the bill</dt>
-            <dd class="text-base leading-relaxed text-textWeak text-pretty">Request and response bodies, headers, hosts, containers and team members.</dd>
+            <dt class="font-semibold text-textStrong">{{ "pricing.never" | t: default: "Never on the bill" }}</dt>
+            <dd class="text-base leading-relaxed text-textWeak text-pretty">{{ "pricing.never_body" | t: default: "Request and response bodies, headers, hosts, containers and team members." }}</dd>
           </div>
         </dl>
       </div>
@@ -179,20 +179,20 @@ faqs:
   <section id="compare-plans" class="tone-brand relative w-full scroll-mt-16">
     <div class="relative wrap max-w-[80rem] pt-24 md:pt-36 space-y-10">
       <div class="space-y-6 max-w-3xl">
-        <h2 class="text-3xl md:text-4xl font-medium tracking-tight leading-[1.1] text-balance text-textStrong">Plans side by side</h2>
+        <h2 class="text-3xl md:text-4xl font-medium tracking-tight leading-[1.1] text-balance text-textStrong">{{ "pricing.side_by_side" | t: default: "Plans side by side" }}</h2>
       </div>
       <div class="overflow-x-auto rounded-2xl card border border-strokeWeak p-2 pe-10 md:p-3 max-md:[mask-image:linear-gradient(to_left,transparent,black_2.5rem)]">
         <table class="w-full min-w-[46rem]! table-fixed border-separate border-spacing-0 text-base text-start">
-          <caption class="sr-only">monoscope plans compared</caption>
+          <caption class="sr-only">{{ "pricing.table_caption" | t: default: "monoscope plans compared" }}</caption>
           <thead><tr><td class="sticky left-0 z-10 bg-(--card-bg) w-36 md:w-60"></td>{% for c in this.frontmatter.plan_cols %}<th scope="col" class="px-4 pt-4 pb-3 text-start align-bottom font-semibold {% if forloop.index == 2 %}bg-fillBrand-weak border-x border-x-strokeBrand-strong rounded-t-xl border-t border-t-strokeBrand-strong text-textStrong{% else %}text-textWeak{% endif %}">{{c}}</th>{% endfor %}</tr></thead>
           <tbody>
             {% for r in this.frontmatter.plan_rows %}
-            <tr><th scope="row" class="sticky left-0 z-10 bg-(--card-bg) border-t border-strokeWeak px-4 py-3.5 text-start align-top text-sm md:text-[15px] leading-snug font-medium text-textStrong text-pretty">{{r[0]}}</th>{% assign last_row = forloop.last %}{% for cell in r offset:1 %}<td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty tabular-nums {% if forloop.index == 2 %}bg-fillBrand-weak border-x border-x-strokeBrand-strong text-textStrong{% if last_row %} rounded-b-xl border-b border-b-strokeBrand-strong{% endif %}{% else %}text-textWeak{% endif %}">{% if cell == 'Included' %}<span class="inline-flex items-center gap-1.5 text-textSuccess">{{check}}Included</span>{% else %}{{cell}}{% endif %}</td>{% endfor %}</tr>
+            <tr><th scope="row" class="sticky left-0 z-10 bg-(--card-bg) border-t border-strokeWeak px-4 py-3.5 text-start align-top text-sm md:text-[15px] leading-snug font-medium text-textStrong text-pretty">{{r[0]}}</th>{% assign last_row = forloop.last %}{% for cell in r offset:1 %}<td class="border-t border-strokeWeak px-4 py-3.5 align-top text-pretty tabular-nums {% if forloop.index == 2 %}bg-fillBrand-weak border-x border-x-strokeBrand-strong text-textStrong{% if last_row %} rounded-b-xl border-b border-b-strokeBrand-strong{% endif %}{% else %}text-textWeak{% endif %}">{% if cell == 'Included' %}<span class="inline-flex items-center gap-1.5 text-textSuccess">{{check}}{{ "pricing.included" | t: default: "Included" }}</span>{% else %}{{cell}}{% endif %}</td>{% endfor %}</tr>
             {% endfor %}
           </tbody>
         </table>
       </div>
-      <a href="/compare/" class="inline-flex items-center gap-2 min-h-11 text-base font-medium text-textBrand underline underline-offset-4">Compare monoscope with Datadog, Sentry and others <svg class="h-3 w-3" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#arrow-right"></use></svg></a>
+      <a href="{{ "/compare/" | lang_url }}" class="inline-flex items-center gap-2 min-h-11 text-base font-medium text-textBrand underline underline-offset-4">{{ "pricing.compare_link" | t: default: "Compare monoscope with Datadog, Sentry and others" }} <svg class="h-3 w-3" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#arrow-right"></use></svg></a>
     </div>
   </section>
 
@@ -200,9 +200,9 @@ faqs:
   <section id="faq" class="relative w-full scroll-mt-16">
     <div class="relative wrap max-w-[80rem] pt-24 md:pt-36 grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16">
       <div class="space-y-4">
-        <h2 class="text-3xl md:text-4xl font-medium tracking-tight leading-[1.1] text-balance text-textStrong">Questions about pricing</h2>
-        <p class="text-lg leading-[1.65] text-textWeak text-pretty">Anything else, ask an engineer at <a href="mailto:hello@monoscope.tech" class="text-textBrand underline underline-offset-4">hello@monoscope.tech</a>.</p>
-        <a href="/docs/faqs/" class="inline-flex items-center gap-2 min-h-11 text-base font-medium text-textBrand underline underline-offset-4">Read all FAQs <svg class="h-3 w-3" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#arrow-right"></use></svg></a>
+        <h2 class="text-3xl md:text-4xl font-medium tracking-tight leading-[1.1] text-balance text-textStrong">{{ "pricing.faq_title" | t: default: "Questions about pricing" }}</h2>
+        <p class="text-lg leading-[1.65] text-textWeak text-pretty">{{ "pricing.faq_lead" | t: default: 'Anything else, ask an engineer at <a href="mailto:hello@monoscope.tech" class="text-textBrand underline underline-offset-4">hello@monoscope.tech</a>.' }}</p>
+        <a href="{{ "/docs/faqs/" | lang_url }}" class="inline-flex items-center gap-2 min-h-11 text-base font-medium text-textBrand underline underline-offset-4">{{ "pricing.faq_link" | t: default: "Read all FAQs" }} <svg class="h-3 w-3" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#arrow-right"></use></svg></a>
       </div>
       <div class="border-b border-strokeWeak">
         {% for faq in this.frontmatter.faqs %}

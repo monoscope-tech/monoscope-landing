@@ -13,15 +13,23 @@ const fontRegular = readFileSync('assets/fonts/Inter-Regular.ttf');
 const fontBold = readFileSync('assets/fonts/Inter-Bold.ttf');
 const logoPng = readFileSync('assets/brand/logo_full_white_clean.png');
 const logoDataUri = `data:image/png;base64,${logoPng.toString('base64')}`;
+const { languages = {}, default_language = 'en' } = matter(`---\n${readFileSync('quickstatic.yaml', 'utf-8')}\n---`).data;
+
+// pricing/index.es.md → es/pricing, matching the permalink QuickStatic gives a translation
+function slugOf(filePath) {
+  const m = filePath.match(/^(.*?)\.([\w-]+)\.md$/);
+  const [base, lang] = m && m[2] in languages && m[2] !== default_language ? [m[1] + '.md', m[2]] : [filePath, ''];
+  const slug = base.replace(/(^|\/)index\.md$/, '').replace(/\.md$/, '');
+  return [lang, slug].filter(Boolean).join('/') || 'index';
+}
 
 function deriveSection(filePath) {
-  const parts = filePath.replace(/\/index\.md$/, '').replace(/\.md$/, '').split('/');
+  const parts = slugOf(filePath).split('/').filter(p => !(p in languages));
   return parts.slice(0, -1).map(p => p.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase())).join(' / ');
 }
 
 function outPath(filePath) {
-  const slug = filePath.replace(/\/index\.md$/, '').replace(/\.md$/, '');
-  return join(OUT_DIR, `${slug}.png`);
+  return join(OUT_DIR, `${slugOf(filePath)}.png`);
 }
 
 function titleSize(title) {

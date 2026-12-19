@@ -1,11 +1,11 @@
 <header id="header" class="w-full flex flex-col items-center top-0 left-0 right-0 sticky bg-bgBase/65 backdrop-blur-lg z-30 border-b border-strokeWeak group">
   <nav class="py-2 xl:py-2 flex-1 flex flex-col xl:flex-row max-w-9xl px-3 w-full justify-between items-center sticky top-0 z-10">
       <div class="flex justify-between w-full xl:w-auto ">
-        <a href="/" class="py-1 xl:px-0 " aria-label="Back to homepage">
+        <a href="{{ "/" | lang_url }}" class="py-1 xl:px-0 " aria-label="{{ "nav.home" | t: default: "Back to homepage" }}">
           <img class="h-6 dark:hidden" src="/assets/brand/logo_full_color.svg" alt="monoscope full color logo">
           <img class="h-6 hidden dark:inline-block" src="/assets/brand/logo_full_white.svg" alt="monoscope white logo">
         </a>
-        <button type="button" class="nav-toggle p-2 rounded-lg active:scale-[0.96] transition-transform motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-strokeFocus focus-visible:ring-inset" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links nav-actions">
+        <button type="button" class="nav-toggle p-2 rounded-lg active:scale-[0.96] transition-transform motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-strokeFocus focus-visible:ring-inset" aria-label="{{ "nav.open_menu" | t: default: "Open menu" }}" aria-expanded="false" aria-controls="nav-links nav-actions">
           <svg class="h-5 w-5" aria-hidden="true"><use href="/assets/deps/sprite.svg#menu"></use></svg>
         </button>
       </div>
@@ -16,27 +16,27 @@
           {% if navItem.dropdown %}
             <details class="relative group/nv nav-disclosure">
               <summary class="flex items-center gap-1.5 px-4 py-2.5 text-textWeak hover:text-textStrong hover:bg-fillWeak rounded-lg nav-link font-normal focus-visible:ring-2 focus-visible:ring-strokeFocus focus-visible:ring-inset">
-                {{navItem.title}}
+                {{ navItem.title | slugify | prepend: "menu." | t: default: navItem.title }}
                 <svg class="shrink-0 h-4 w-4 text-current nav-chevron group-open/nv:rotate-180"><use xlink:href="/assets/deps/sprite.svg#chevron-down"></use></svg>
               </summary>
               {% assign wide = navItem.dropdown.size %}<div class="nav-dropdown xl:absolute xl:top-full xl:left-0 {% if navItem.agents %}xl:w-[880px]{% elsif wide > 7 %}xl:w-[760px]{% else %}xl:w-[420px]{% endif %}">
 
                 <div class="nav-dropdown-panel bg-bgBase rounded-2xl p-2 mt-2{% if navItem.agents %} xl:grid xl:grid-cols-[12rem_1fr]{% endif %}">
                   {% if navItem.agents %}<div class="flex flex-col gap-0.5 pb-2 mb-2 border-b xl:pb-0 xl:mb-0 xl:pe-2 xl:me-2 xl:border-b-0 xl:border-e border-strokeWeak">
-                    <p class="px-3 pt-2 pb-1.5 text-xs font-medium text-textWeak">For agents</p>
-                    {% for a in navItem.agents %}<a href="{{a.url}}" class="flex items-center gap-3 min-h-11 px-3 rounded-lg text-base font-medium whitespace-nowrap text-textStrong hover:bg-fillWeak active:bg-fillPress nav-link focus-visible:ring-2 focus-visible:ring-strokeFocus focus-visible:ring-inset">
+                    <p class="px-3 pt-2 pb-1.5 text-xs font-medium text-textWeak">{{ "nav.for_agents" | t: default: "For agents" }}</p>
+                    {% for a in navItem.agents %}<a href="{{ a.url | lang_url }}" class="flex items-center gap-3 min-h-11 px-3 rounded-lg text-base font-medium whitespace-nowrap text-textStrong hover:bg-fillWeak active:bg-fillPress nav-link focus-visible:ring-2 focus-visible:ring-strokeFocus focus-visible:ring-inset">
                       <svg class="size-5 shrink-0"{% if a.color %} style="color:{{a.color}}"{% endif %} aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#{{a.sprite}}"></use></svg>{{a.title}}</a>{% endfor %}
                   </div>
-                  <div><p class="px-3 pt-2 pb-1.5 text-xs font-medium text-textWeak">Product</p>{% endif %}
+                  <div><p class="px-3 pt-2 pb-1.5 text-xs font-medium text-textWeak">{{ "menu.product" | t: default: "Product" }}</p>{% endif %}
                   <div class="{% if wide > 7 %}xl:grid xl:grid-cols-2 xl:gap-x-1{% endif %}">
                   {% for subItem in navItem.dropdown %}
-                    <a href="{{subItem.url}}" class="flex items-start gap-3 px-3 {% if navItem.agents %}py-2{% else %}py-2.5{% endif %} hover:bg-fillWeak active:bg-fillPress rounded-lg nav-link group/item focus-visible:ring-2 focus-visible:ring-strokeFocus focus-visible:ring-inset">
+                    <a href="{{ subItem.url | lang_url }}" class="flex items-start gap-3 px-3 {% if navItem.agents %}py-2{% else %}py-2.5{% endif %} hover:bg-fillWeak active:bg-fillPress rounded-lg nav-link group/item focus-visible:ring-2 focus-visible:ring-strokeFocus focus-visible:ring-inset">
                       <div class="{% if navItem.agents %}size-5{% else %}size-8 bg-fillBrand-weak rounded-lg group-hover/item:bg-[rgb(0_104_255/0.12)] transition-colors{% endif %} flex items-center justify-center shrink-0">
                         <svg class="size-4 text-iconBrand" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#{{subItem.sprite}}"></use></svg>
                       </div>
                       <div class="min-w-0 flex flex-col {% if navItem.agents %}gap-0.5{% else %}gap-1{% endif %}">
-                        <span class="text-base font-semibold leading-5 text-textStrong">{{subItem.title}}</span>
-                        <span class="text-sm text-textWeak leading-5 text-pretty">{{subItem.description}}</span>
+                        <span class="text-base font-semibold leading-5 text-textStrong">{{ subItem.title | slugify | prepend: "nav." | append: ".title" | t: default: subItem.title }}</span>
+                        <span class="text-sm text-textWeak leading-5 text-pretty">{{ subItem.title | slugify | prepend: "nav." | append: ".description" | t: default: subItem.description }}</span>
                       </div>
                     </a>
                   {% endfor %}
@@ -46,20 +46,30 @@
               </div>
             </details>
           {% else %}
-            <a href="{{navItem.url}}" class="px-4 py-2.5 text-textWeak hover:text-textStrong hover:bg-fillWeak active:bg-fillPress rounded-lg nav-link font-normal focus-visible:ring-2 focus-visible:ring-strokeFocus focus-visible:ring-inset">{{navItem.title}}</a>
+            <a href="{{ navItem.url | lang_url }}" class="px-4 py-2.5 text-textWeak hover:text-textStrong hover:bg-fillWeak active:bg-fillPress rounded-lg nav-link font-normal focus-visible:ring-2 focus-visible:ring-strokeFocus focus-visible:ring-inset">{{ navItem.title | slugify | prepend: "menu." | t: default: navItem.title }}</a>
           {% endif %}
         {% endfor %}
         <a href="https://github.com/monoscope-tech/monoscope" target="_blank" rel="noopener noreferrer" class="hidden xl:flex items-center gap-2 px-3 py-2 border border-strokeWeak bg-bgBase hover:bg-fillWeak active:bg-fillPress active:scale-[0.98] rounded-lg nav-link text-sm group/gh focus-visible:ring-2 focus-visible:ring-strokeFocus">
           <svg class="h-4 w-4 fill-current text-textStrong" viewBox="0 0 16 16" aria-hidden="true">
             <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
           </svg>
-          <span class="text-textWeak group-hover/gh:text-textStrong">Star</span>
+          <span class="text-textWeak group-hover/gh:text-textStrong">{{ "nav.star" | t: default: "Star" }}</span>
           <span class="px-2 py-0.5 bg-fillWeak rounded-full text-xs font-medium text-textStrong" id="github-stars">-</span>
         </a>
       </div>
-      <div id="nav-actions" class="nav-actions gap-3 items-center w-full xl:w-auto flex-wrap">
-        <a href="https://app.monoscope.tech" class="text-textWeak hover:text-textStrong transition-colors font-normal" data-tracking="nav-login" data-reddit-event="SignUp">Login</a>
-        <a href="https://app.monoscope.tech/login?screen_hint=signup" class="btn px-5 py-2.5 bg-fillBrand-strong text-textInverse-strong rounded-lg font-semibold" data-tracking="nav-start-trial" data-reddit-event="SignUp">Start for free</a>
+      <div id="nav-actions" class="nav-actions gap-3 items-center w-full xl:w-auto flex-wrap">{% if this.translations.size > 1 %}
+        <details class="relative group/lang">
+          <summary class="flex items-center gap-1.5 min-h-10 px-2 rounded-lg cursor-pointer list-none text-textWeak hover:text-textStrong hover:bg-fillWeak focus-visible:ring-2 focus-visible:ring-strokeFocus [&::-webkit-details-marker]:hidden">
+            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span class="text-sm uppercase">{{ this.lang }}</span><span class="sr-only">{{ "nav.language" | t: default: "Change language" }}</span>
+            <svg class="size-3.5 group-open/lang:rotate-180" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#chevron-down"></use></svg>
+          </summary>
+          <ul class="xl:absolute xl:end-0 xl:top-full mt-2 min-w-40 p-1.5 rounded-xl bg-bgBase border border-strokeWeak shadow-lg z-40">
+            {% for tr in this.translations %}<li><a href="{{ tr.permalink }}" hreflang="{{ tr.locale }}" lang="{{ tr.locale }}" class="flex min-h-10 items-center px-3 rounded-lg text-sm hover:bg-fillWeak {% if tr.lang == this.lang %}font-semibold text-textStrong" aria-current="page{% else %}text-textWeak{% endif %}">{{ tr.name }}</a></li>{% endfor %}
+          </ul>
+        </details>{% endif %}
+        <a href="https://app.monoscope.tech" class="text-textWeak hover:text-textStrong transition-colors font-normal" data-tracking="nav-login" data-reddit-event="SignUp">{{ "nav.login" | t: default: "Login" }}</a>
+        <a href="https://app.monoscope.tech/login?screen_hint=signup" class="btn px-5 py-2.5 bg-fillBrand-strong text-textInverse-strong rounded-lg font-semibold" data-tracking="nav-start-trial" data-reddit-event="SignUp">{{ "cta.start" | t: default: "Start for free" }}</a>
       </div>
     </nav>
 </header>

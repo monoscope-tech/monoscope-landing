@@ -27,50 +27,50 @@
           <div class="grid md:grid-cols-[1fr_16rem] items-center gap-6 md:gap-10 p-5 md:p-7 border-b border-strokeWeak">
             <div class="space-y-2 min-w-0">
               <div class="flex flex-wrap items-baseline justify-between gap-3">
-                <label for="bill_events" class="text-sm text-textWeak">Spans per month</label>
+                <label for="bill_events" class="text-sm text-textWeak">{{ "bill.spans_label" | t: default: "Spans per month" }}</label>
                 <p class="text-lg font-medium tabular-nums text-textStrong" id="bill_events_label">10M</p>
               </div>
-              <input id="bill_events" type="range" min="0" max="1000" step="10" value="0" class="bill-range" aria-valuetext="10 million spans per month">
+              <input id="bill_events" type="range" min="0" max="1000" step="10" value="0" class="bill-range" aria-valuetext="{{ "bill.valuetext" | t: default: "{n} million spans per month" | replace: "{n}", "10" }}">
               <div class="relative h-4 text-[12px] text-textWeak tabular-nums *:absolute *:-translate-x-1/2 [&>:first-child]:translate-x-0 [&>:last-child]:-translate-x-full" aria-hidden="true"><span style="left:0">10M</span><span style="left:34.9%">50M</span><span style="left:50%">100M</span><span style="left:84.9%">500M</span><span style="left:100%">1B</span></div>
               <div class="bill-presets pt-2">
-                <div class="bill-options text-sm text-textStrong tabular-nums" role="group" aria-label="Example workloads">
+                <div class="bill-options text-sm text-textStrong tabular-nums" role="group" aria-label="{{ "bill.examples" | t: default: "Example workloads" }}">
                   {% assign examples = "25,10,10|5,10,0.1|25,20,0.2|50,50,0.5" | split: "|" %}
                   {% for example in examples %}
                     {% assign pair = example | split: "," %}
                     <button type="button" class="rounded-lg border border-strokeWeak cursor-pointer hover:border-strokeStrong" data-example="{{example}}" aria-pressed="{{forloop.first}}">
-                      <span class="flex items-center justify-between font-medium">{{pair[1]}}M spans<svg class="size-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
-                      <span class="text-[12px] text-textWeak">{{pair[0]}} hosts · <span class="whitespace-nowrap">{% if pair[2] contains "." %}{{pair[2] | times: 1000 | round}}K{% else %}{{pair[2]}}M{% endif %} errors</span></span>
+                      <span class="flex items-center justify-between font-medium">{{pair[1]}}M {{ "bill.spans" | t: default: "spans" }}<svg class="size-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+                      <span class="text-[12px] text-textWeak">{{pair[0]}} {{ "bill.hosts" | t: default: "hosts" }} · <span class="whitespace-nowrap">{% if pair[2] contains "." %}{{pair[2] | times: 1000 | round}}K{% else %}{{pair[2]}}M{% endif %} {{ "bill.errors" | t: default: "errors" }}</span></span>
                     </button>
                   {% endfor %}
                 </div>
               </div>
               <details class="group" id="bill_workload">
                 <summary class="flex flex-wrap items-center gap-x-2 gap-y-1 min-h-11 cursor-pointer list-none text-sm text-textWeak hover:text-textStrong [&::-webkit-details-marker]:hidden">
-                  <span class="font-medium whitespace-nowrap">Adjust workload</span>
+                  <span class="font-medium whitespace-nowrap">{{ "bill.adjust" | t: default: "Adjust workload" }}</span>
                   <svg class="size-4 shrink-0 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   <span id="bill_workload_label" class="text-[12px] text-textWeak tabular-nums"></span>
                 </summary>
                 <div class="pt-3 pb-2">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 [&_input]:w-full [&_input]:min-h-11 [&_input]:rounded-lg [&_input]:border [&_input]:border-strokeWeak [&_input]:bg-bgBase [&_input]:px-3 [&_input]:py-2 [&_input]:text-base [&_input]:text-textStrong [&_input]:tabular-nums [&_input]:transition-colors [&_input:hover]:border-strokeStrong [&_label]:text-[12px] [&_label]:text-textWeak [&_label]:block [&_label]:mb-2">
-              <div><label for="bill_hosts">APM hosts</label><input id="bill_hosts" type="number" min="1" max="500" value="25"></div>
-              <div><label for="bill_errors">Separate error events / month</label><input id="bill_errors" type="number" min="0" max="1000000000" value="10000000"></div>
-              <div><label for="bill_series">Metric series</label><input id="bill_series" type="number" min="0" max="1000000" step="100" value="0"></div>
-              <div><label for="bill_sessions">Replay sessions / month</label><input id="bill_sessions" type="number" min="0" max="10000000" step="1000" value="0"></div>
+              <div><label for="bill_hosts">{{ "bill.apm_hosts" | t: default: "APM hosts" }}</label><input id="bill_hosts" type="number" min="1" max="500" value="25"></div>
+              <div><label for="bill_errors">{{ "bill.error_events" | t: default: "Separate error events / month" }}</label><input id="bill_errors" type="number" min="0" max="1000000000" value="10000000"></div>
+              <div><label for="bill_series">{{ "bill.metric_series" | t: default: "Metric series" }}</label><input id="bill_series" type="number" min="0" max="1000000" step="100" value="0"></div>
+              <div><label for="bill_sessions">{{ "bill.replay_sessions" | t: default: "Replay sessions / month" }}</label><input id="bill_sessions" type="number" min="0" max="10000000" step="1000" value="0"></div>
             </div>
                 </div>
               </details>
             </div>
             <div class="bill-total space-y-3 md:border-s md:border-strokeWeak md:ps-7">
-              <p class="text-[12px] text-textWeak">monoscope Cloud · estimated bill</p>
-              <p class="whitespace-nowrap"><span id="bill_estimate" class="text-5xl font-medium tracking-tight tabular-nums text-textStrong">$29</span><span class="text-sm text-textWeak"> /month</span></p>
-              <p class="text-[12px] text-textWeak">30-day retention. No host fees.</p>
-              <a href="https://app.monoscope.tech/login?screen_hint=signup" class="plan-action btn h-auto min-h-11 py-2.5 px-5 rounded-lg bg-fillBrand-strong text-textInverse-strong text-sm font-medium" data-tracking="{{tracking}}" data-reddit-event="SignUp">Start for free</a>
+              <p class="text-[12px] text-textWeak">{{ "bill.estimated" | t: default: "monoscope Cloud · estimated bill" }}</p>
+              <p class="whitespace-nowrap"><span id="bill_estimate" class="text-5xl font-medium tracking-tight tabular-nums text-textStrong">{{ "bill.base" | t: default: "$29" }}</span><span class="text-sm text-textWeak"> {{ "bill.per_month" | t: default: "/month" }}</span></p>
+              <p class="text-[12px] text-textWeak">{{ "bill.retention" | t: default: "30-day retention. No host fees." }}</p>
+              <a href="https://app.monoscope.tech/login?screen_hint=signup" class="plan-action btn h-auto min-h-11 py-2.5 px-5 rounded-lg bg-fillBrand-strong text-textInverse-strong text-sm font-medium" data-tracking="{{tracking}}" data-reddit-event="SignUp">{{ "cta.start" | t: default: "Start for free" }}</a>
             </div>
           </div>
           <p id="bill_summary" class="sr-only" role="status"></p>
           <div id="bill_rows" class="p-5 md:p-7 space-y-4">
-            <p id="bill_comparison" class="text-lg font-medium text-textStrong">Monthly list prices</p>
-            <p class="text-sm text-textWeak">Datadog (annual) and Splunk show APM host fees only. Sentry Team uses monthly pay-as-you-go rates for spans, errors and replays. Only monoscope includes the selected metrics. Retention and features vary.</p>
+            <p id="bill_comparison" class="text-lg font-medium text-textStrong">{{ "bill.list_prices" | t: default: "Monthly list prices" }}</p>
+            <p class="text-sm text-textWeak">{{ "bill.disclaimer" | t: default: "Datadog (annual) and Splunk show APM host fees only. Sentry Team uses monthly pay-as-you-go rates for spans, errors and replays. Only monoscope includes the selected metrics. Retention and features vary." }}</p>
             <div data-vendor="mono" class="grid grid-cols-[1fr_auto] sm:grid-cols-[16rem_1fr_8.5rem] items-center gap-x-5 gap-y-2">
               <span class="inline-flex items-center gap-3 text-lg font-medium text-textStrong"><span class="grid size-5 shrink-0 place-items-center rounded bg-fillBrand-strong font-mono text-[10px] font-bold text-white" aria-hidden="true">[·]</span>monoscope</span>
               <div class="col-span-2 sm:col-span-1 row-start-2 sm:row-start-auto h-1.5 rounded-full bg-fillWeak" aria-hidden="true"><div class="bar h-1.5 rounded-full bg-fillBrand-strong"></div></div>
@@ -93,21 +93,30 @@
             </div>
           </div>
           <details class="group border-t border-strokeWeak px-5 md:px-7">
-            <summary class="min-h-11 py-3 flex items-center justify-between gap-4 cursor-pointer list-none text-[12px] text-textWeak hover:text-textStrong [&::-webkit-details-marker]:hidden"><span>Assumptions &amp; price sources <span class="hidden sm:inline">· December 2026</span></span><svg class="size-4 shrink-0 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <summary class="min-h-11 py-3 flex items-center justify-between gap-4 cursor-pointer list-none text-[12px] text-textWeak hover:text-textStrong [&::-webkit-details-marker]:hidden"><span>{{ "bill.assumptions" | t: default: "Assumptions &amp; price sources" }} <span class="hidden sm:inline">· {{ "bill.assumptions_date" | t: default: "December 2026" }}</span></span><svg class="size-4 shrink-0 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
             <div id="bill_note" class="pb-6 space-y-3 text-base leading-relaxed text-textWeak max-w-[70ch]">
-              <p>Each span and each separately reported exception counts as one monoscope event. Leave errors at zero for exceptions already attached to spans. Count only errors Sentry accepts after filtering and rate limits. Count only hosts sending traces for the whole month. Host fees exclude usage overages and add-ons. Free editions have limits.</p>
-              <p><a class="underline" href="https://www.datadoghq.com/pricing/?product=apm">Datadog standalone APM</a> costs $36 per host per month billed annually, without Infrastructure Monitoring.</p>
-              <p><a class="underline" href="https://www.splunk.com/en_us/products/pricing.html">Splunk</a> offers a free edition through 15 hosts. Above that we use Standard APM at $40 per host for the whole fleet.</p>
-              <p><a class="underline" href="https://sentry.io/pricing/">Sentry Team</a> starts at $29 a month billed monthly including 50k errors, 5M spans and 50 replays. We apply <a class="underline" href="https://docs.sentry.io/pricing/">pay-as-you-go tiers</a> to the rest.</p>
-              <p>Metric series send one point per minute for 30 days.</p>
-              <p>monoscope Cloud: $29 includes 20M events, 20M metric datapoints and 2,000 replay sessions; then $1 per million events, $1 per 10 million metric datapoints and $1 per 1,000 sessions. Everything else is included.</p>
+              <p>{{ "bill.note_events" | t: default: "Each span and each separately reported exception counts as one monoscope event. Leave errors at zero for exceptions already attached to spans. Count only errors Sentry accepts after filtering and rate limits. Count only hosts sending traces for the whole month. Host fees exclude usage overages and add-ons. Free editions have limits." }}</p>
+              <p>{{ "bill.note_datadog" | t: default: '<a class="underline" href="https://www.datadoghq.com/pricing/?product=apm">Datadog standalone APM</a> costs $36 per host per month billed annually, without Infrastructure Monitoring.' }}</p>
+              <p>{{ "bill.note_splunk" | t: default: '<a class="underline" href="https://www.splunk.com/en_us/products/pricing.html">Splunk</a> offers a free edition through 15 hosts. Above that we use Standard APM at $40 per host for the whole fleet.' }}</p>
+              <p>{{ "bill.note_sentry" | t: default: '<a class="underline" href="https://sentry.io/pricing/">Sentry Team</a> starts at $29 a month billed monthly including 50k errors, 5M spans and 50 replays. We apply <a class="underline" href="https://docs.sentry.io/pricing/">pay-as-you-go tiers</a> to the rest.' }}</p>
+              <p>{{ "bill.note_metrics" | t: default: "Metric series send one point per minute for 30 days." }}</p>
+              <p>{{ "bill.note_mono" | t: default: "monoscope Cloud: $29 includes 20M events, 20M metric datapoints and 2,000 replay sessions; then $1 per million events, $1 per 10 million metric datapoints and $1 per 1,000 sessions. Everything else is included." }}</p>
             </div>
           </details>
         </div>
         <script>
         (function () {
           const $ = id => document.getElementById(id); if (!$('bill_events')) return;
-          const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+          const locale = document.documentElement.lang || 'en';
+          const L = {
+            valuetext: "{{ 'bill.valuetext' | t: default: '{n} million spans per month' }}", billion: "{{ 'bill.billion' | t: default: '1 billion spans per month' }}", billionShort: "{{ 'bill.billion_short' | t: default: '1B' }}",
+            host: "{{ 'bill.host' | t: default: '{n} host' }}", hosts: "{{ 'bill.hosts_n' | t: default: '{n} hosts' }}", errors: "{{ 'bill.errors_n' | t: default: '{n} errors' }}", series: "{{ 'bill.series_n' | t: default: '{n} series' }}", replays: "{{ 'bill.replays_n' | t: default: '{n} replays' }}",
+            sentry: "{{ 'bill.cmp_sentry' | t: default: 'Sentry Team costs {x} as much as monoscope Cloud.' }}", datadog: "{{ 'bill.cmp_datadog' | t: default: 'Datadog APM host fees alone cost {x} as much as monoscope Cloud.' }}",
+            multiples: "{{ 'bill.multiples' | t: default: 'Monthly list prices · multiples of the monoscope bill' }}", free: "{{ 'bill.free' | t: default: 'Free' }}", summary: "{{ 'bill.summary' | t: default: 'monoscope Cloud estimated monthly bill: ' }}",
+          };
+          const fill = (text, values) => Object.entries(values).reduce((s, [k, v]) => s.replace('{' + k + '}', v), text);
+          const fmt = n => Math.round(n).toLocaleString(locale, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+          const decimal = n => n.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
           const DPM = 30 * 24 * 60;
           const errors = [[50, 0], [100, .3625], [500, .2188], [10000, .1875], [20000, .1625], [Infinity, .15]];
           const replays = [[.05, 0], [5, 3.75], [100, 3.563], [900, 3.206], [4500, 2.886], [Infinity, 2.453]];
@@ -131,26 +140,24 @@
             const key = [h, m, e / 1e6].join(',');
             const selected = !s && !r && presets.find(button => button.dataset.example === key);
             presets.forEach(button => button.setAttribute('aria-pressed', button === selected));
-            $('bill_events_label').textContent = m >= 1000 ? '1B' : m + 'M';
-            $('bill_events').setAttribute('aria-valuetext', m >= 1000 ? '1 billion spans per month' : m + ' million spans per month');
+            $('bill_events_label').textContent = m >= 1000 ? L.billionShort : m + 'M';
+            $('bill_events').setAttribute('aria-valuetext', m >= 1000 ? L.billion : fill(L.valuetext, { n: m }));
             $('bill_events').style.setProperty('--bill-progress', p / 10 + '%');
             const cost = Object.fromEntries(Object.entries(price).map(([k, f]) => [k, f({m, h, e, s, r})]));
             $('bill_estimate').textContent = fmt(cost.mono);
-            const compact = n => n.toLocaleString('en-US', { notation: 'compact' });
+            const compact = n => n.toLocaleString(locale, { notation: 'compact' });
             $('bill_workload_label').textContent = selected ? '' : [
-              `${h} ${h === 1 ? 'host' : 'hosts'}`, e && `${compact(e)} errors`, s && `${compact(s)} series`, r && `${compact(r)} replays`
+              fill(h === 1 ? L.host : L.hosts, { n: h }), e && fill(L.errors, { n: compact(e) }), s && fill(L.series, { n: compact(s) }), r && fill(L.replays, { n: compact(r) })
             ].filter(Boolean).join(' · ');
-            const multiple = c => c < cost.mono / 10 ? '<0.1×' : (c / cost.mono).toFixed(1) + '×';
-            const [label, amount] = cost.sentry > cost.datadog ? ['Sentry Team costs ', cost.sentry] : ['Datadog APM host fees alone cost ', cost.datadog];
-            $('bill_comparison').textContent = amount >= 1.1 * cost.mono
-              ? label + multiple(amount) + ' as much as monoscope Cloud.'
-              : 'Monthly list prices · multiples of the monoscope bill';
+            const multiple = c => c < cost.mono / 10 ? '<' + decimal(0.1) + '×' : decimal(c / cost.mono) + '×';
+            const [label, amount] = cost.sentry > cost.datadog ? [L.sentry, cost.sentry] : [L.datadog, cost.datadog];
+            $('bill_comparison').textContent = amount >= 1.1 * cost.mono ? fill(label, { x: multiple(amount) }) : L.multiples;
             const max = Math.max(...Object.values(cost));
             document.querySelectorAll('#bill_rows [data-vendor]').forEach(row => {
               const k = row.dataset.vendor, c = cost[k];
               row.querySelector('.bar').style.width = (c ? Math.max(1.5, c / max * 100) : 0) + '%';
               row.querySelector('.amount').textContent = fmt(c);
-              row.querySelector('.ratio').textContent = c ? multiple(c) : 'Free';
+              row.querySelector('.ratio').textContent = c ? multiple(c) : L.free;
             });
           }
           function applyWorkload(example) {
@@ -167,7 +174,7 @@
             $(id).addEventListener('change', () => {
               $(id).value = count(id);
               render();
-              $('bill_summary').textContent = 'monoscope Cloud estimated monthly bill: ' + $('bill_estimate').textContent + '. ' + $('bill_rows').innerText;
+              $('bill_summary').textContent = L.summary + $('bill_estimate').textContent + '. ' + $('bill_rows').innerText;
             });
           });
           const workload = new URLSearchParams(location.search).get('workload');

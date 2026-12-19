@@ -633,48 +633,48 @@ security:
         <div class="space-y-4">
           <p class="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-wider home-muted">
             <span class="size-1.5 rounded-full bg-sky-400" aria-hidden="true"></span>
-            AI SRE + Open-Source Observability
+            {{ "home.eyebrow" | t: default: "AI SRE + Open-Source Observability" }}
           </p>
           <h1 class="home-title text-[clamp(2.5rem,4.6vw,3.5rem)] font-[550] leading-[1.04] tracking-[-0.025em] text-balance home-ink">
-            <a href="#know" data-note="41 shipments stuck · HTTP 200">Know what happened.</a><br>
-            <span class="home-muted"><a href="#prove" data-note="PR #214 · p95 840 ms → 210 ms">Prove it.</a> <a href="#fix" data-note="✓ Pull request #491 opened">Fix it.</a></span>
+            <a href="#know" data-note="{{ "home.note_know" | t: default: "41 shipments stuck · HTTP 200" }}">{{ "tagline.know" | t: default: "Know what happened." }}</a><br>
+            <span class="home-muted"><a href="#prove" data-note="{{ "home.note_prove" | t: default: "PR #214 · p95 840 ms → 210 ms" }}">{{ "tagline.prove" | t: default: "Prove it." }}</a> <a href="#fix" data-note="{{ "home.note_fix" | t: default: "✓ Pull request #491 opened" }}">{{ "tagline.fix" | t: default: "Fix it." }}</a></span>
           </h1>
         </div>
         <div class="flex flex-col md:items-end md:text-right gap-5">
           <p class="max-w-[56ch] text-[16px] lg:text-[17px] font-medium leading-[1.5] home-muted text-balance">
-            Catch issues, verify PRs and continuously improve production with an AI SRE and observability data lake.
+            {{ "home.lead" | t: default: "Catch issues, verify PRs and continuously improve production with an AI SRE and observability data lake." }}
           </p>
           <div class="flex flex-wrap items-center md:justify-end gap-2.5">
-            <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" rel="noopener noreferrer" class="home-btn-secondary" data-tracking="home-talk-engineer" data-reddit-event="ScheduleDemo"><span>Talk to an engineer</span><svg class="hero-action size-3.5" aria-hidden="true"><use href="/assets/deps/sprite.svg#calendar"></use></svg></a>
-            <a href="https://app.monoscope.tech/login?screen_hint=signup" class="home-btn-primary" data-tracking="home-start-hero" data-reddit-event="SignUp"><span>Start for free</span><svg class="hero-action size-3.5" aria-hidden="true"><use href="/assets/deps/sprite.svg#arrow-right"></use></svg></a>
+            <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" rel="noopener noreferrer" class="home-btn-secondary" data-tracking="home-talk-engineer" data-reddit-event="ScheduleDemo"><span>{{ "cta.engineer" | t: default: "Talk to an engineer" }}</span><svg class="hero-action size-3.5" aria-hidden="true"><use href="/assets/deps/sprite.svg#calendar"></use></svg></a>
+            <a href="https://app.monoscope.tech/login?screen_hint=signup" class="home-btn-primary" data-tracking="home-start-hero" data-reddit-event="SignUp"><span>{{ "cta.start" | t: default: "Start for free" }}</span><svg class="hero-action size-3.5" aria-hidden="true"><use href="/assets/deps/sprite.svg#arrow-right"></use></svg></a>
           </div>
-          <p class="hero-note text-[12.5px] home-muted tabular-nums">10k events/day free · No credit card <span>·</span> <a href="https://app.monoscope.tech/p/00000000-0000-0000-0000-000000000000/log_explorer" class="underline underline-offset-4 hover:decoration-2" data-tracking="home-playground" data-reddit-event="ViewContent">Try the live playground</a></p>
+          <p class="hero-note text-[12.5px] home-muted tabular-nums">{{ "home.free_note" | t: default: "10k events/day free · No credit card" }} <span>·</span> <a href="https://app.monoscope.tech/p/00000000-0000-0000-0000-000000000000/log_explorer" class="underline underline-offset-4 hover:decoration-2" data-tracking="home-playground" data-reddit-event="ViewContent">{{ "home.playground" | t: default: "Try the live playground" }}</a></p>
         </div>
       </div>
 
       <!-- Mobile swipeable product strip -->
       <div class="home-shots sm:hidden">
-        <ul id="home-screens" aria-label="Product screens" class="flex gap-3.5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
+        <ul id="home-screens" aria-label="{{ "home.screens_label" | t: default: "Product screens" }}" class="flex gap-3.5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]">
           {% assign shots = "alerts|The alert lands in Slack with the failing request;requests|Request and response bodies, next to the trace;ai-sre|The AI SRE finds the cause and opens the fix;countries|Traffic by country on your dashboard;session-replay|What the customer saw" | split: ";" %}
-          {% for sh in shots %}{% assign f = sh | split: "|" %}
+          {% for sh in shots %}{% assign f = sh | split: "|" %}{% assign label = f[0] | prepend: "home.shots." | t: default: f[1] %}
           <li class="snap-start shrink-0 space-y-2.5">
             <div class="home-thumb">
               {% if f[0] == "countries" %}
-              <svg class="absolute top-1/2 -translate-y-1/2 w-full overflow-hidden" viewBox="64 2256 727 398" role="img" aria-label="{{f[1]}}">
+              <svg class="absolute top-1/2 -translate-y-1/2 w-full overflow-hidden" viewBox="64 2256 727 398" role="img" aria-label="{{label}}">
                 <image href="/assets/demos/img/dashboard-overview.webp?v=2" width="1180" height="2710"/>
               </svg>
               {% else %}
-              <img src="/assets/img/home/capabilities/{{f[0]}}.webp?v=5" alt="{{f[1]}}" width="1280" height="800" loading="lazy">
+              <img src="/assets/img/home/capabilities/{{f[0]}}.webp?v=5" alt="{{label}}" width="1280" height="800" loading="lazy">
               {% endif %}
             </div>
-            <p class="flex items-center text-[13px] home-muted"><span>{{f[1]}}</span><span class="sr-only">{{forloop.index}}/{{forloop.length}}</span></p>
+            <p class="flex items-center text-[13px] home-muted"><span>{{label}}</span><span class="sr-only">{{forloop.index}}/{{forloop.length}}</span></p>
           </li>
           {% endfor %}
         </ul>
         <div class="absolute right-0 bottom-0 flex gap-1">
           {% assign directions = "Previous,Next" | split: "," %}
           {% for direction in directions %}
-          <button type="button" aria-controls="home-screens" aria-label="{{direction}} product screen">
+          <button type="button" aria-controls="home-screens" aria-label="{% if forloop.first %}{{ "home.prev_screen" | t: default: "Previous product screen" }}{% else %}{{ "home.next_screen" | t: default: "Next product screen" }}{% endif %}">
             <svg class="size-4{% if forloop.first %} rotate-180{% endif %}" aria-hidden="true"><use href="/assets/deps/sprite.svg#arrow-right"></use></svg>
           </button>
           {% endfor %}
@@ -686,15 +686,15 @@ security:
         <div class="home-frame" style="--frame-glow: oklch(0.62 0.14 255 / 0.22);">
           <div class="home-frame-inner">
             <div class="flex items-center justify-between gap-4 px-3.5 py-2.5 home-bar">
-              <button type="button" data-playback class="grid size-8 shrink-0 place-items-center cursor-pointer rounded-md home-muted hover:bg-(--lp-tone)/[0.08]" aria-label="Pause demo">
+              <button type="button" data-playback class="grid size-8 shrink-0 place-items-center cursor-pointer rounded-md home-muted hover:bg-(--lp-tone)/[0.08]" aria-label="{{ "home.pause_demo" | t: default: "Pause demo" }}">
                 <svg class="size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg>
               </button>
-              <div role="tablist" aria-label="Product demos" class="flex items-center gap-1">
+              <div role="tablist" aria-label="{{ "home.demos_label" | t: default: "Product demos" }}" class="flex items-center gap-1">
                 {% for s in this.frontmatter.hero_tabs %}
                 <button type="button" role="tab" id="home-tab-{{s.id}}" aria-controls="home-panel-{{s.id}}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" {% unless forloop.first %}tabindex="-1"{% endunless %} class="home-tab">
                   <span data-fill aria-hidden="true" class="home-tab-fill"></span>
                   <svg class="relative size-3.5 opacity-80" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#{{s.icon}}"></use></svg>
-                  <span class="relative whitespace-nowrap">{% if s.short %}<span class="lg:hidden">{{s.short}}</span><span class="hidden lg:inline">{{s.label}}</span>{% else %}{{s.label}}{% endif %}</span>
+                  <span class="relative whitespace-nowrap">{% assign tk = s.id | prepend: "home.tabs." %}{% if s.short %}<span class="lg:hidden">{{ tk | append: ".short" | t: default: s.short }}</span><span class="hidden lg:inline">{{ tk | append: ".label" | t: default: s.label }}</span>{% else %}{{ tk | append: ".label" | t: default: s.label }}{% endif %}</span>
                 </button>
                 {% endfor %}
               </div>
@@ -727,7 +727,7 @@ security:
           });
           const playback = root.querySelector('[data-playback]');
           const playbackLabel = paused => {
-            playback.title = paused ? 'Play demo' : 'Pause demo';
+            playback.title = paused ? '{{ "home.play_demo" | t: default: "Play demo" }}' : '{{ "home.pause_demo" | t: default: "Pause demo" }}';
             playback.setAttribute('aria-label', playback.title);
             playback.querySelector('path').setAttribute('d', paused ? 'M4 2l10 6-10 6z' : 'M4 2h3v12H4zM9 2h3v12H9z');
           };
@@ -811,7 +811,7 @@ security:
 
       <!-- Quiet customer logo strip -->
       <div class="customer-logos mt-10 pt-8 border-t border-(--lp-tone)/[0.07] grid grid-cols-4 sm:grid-cols-8 gap-6 items-center">
-        <p class="col-span-full text-center text-[13px] home-muted">Trusted by engineering teams at</p>
+        <p class="col-span-full text-center text-[13px] home-muted">{{ "home.trusted" | t: default: "Trusted by engineering teams at" }}</p>
         {% assign customers = "Andela|andela.svg,Partna|partna.svg|Woodcore|woodcore-logo-full.svg|0s,Grovepay|grovepay.svg,Sameday|sameday.svg|Shipbubble|shipbubble.svg|-2.5s,Platnova|platnova.png|Corona Management Systems|coronams-logo.svg|5s,Payfonte|payfonte.svg,Thepeer|thepeer.svg|Community Fluency|community_fluency.png|2.5s,Blockradar|blockradar-full.svg" | split: "," %}
         {% for c in customers %}{% assign cn = c | split: "|" %}
         <div class="customer-mark"{% if cn[3] %} style="--delay: {{cn[4]}}"{% endif %}>
@@ -829,29 +829,29 @@ security:
     <div class="home-wrap relative z-10 space-y-10">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <h2 class="max-w-4xl text-3xl md:text-4xl font-medium leading-[1.25] tracking-[-0.02em] text-balance home-ink">
-          monoscope watches, fixes and improves production,<br class="hidden lg:block">
-          <span class="home-muted">so your engineers can focus on building.</span>
+          {{ "home.proof_title" | t: default: "monoscope watches, fixes and improves production," }}<br class="hidden lg:block">
+          <span class="home-muted">{{ "home.proof_sub" | t: default: "so your engineers can focus on building." }}</span>
         </h2>
         <a href="https://www.trustpilot.com/review/apitoolkit.io" target="_blank" rel="noopener noreferrer" class="home-link text-[13px]">
           <span class="inline-flex gap-0.5" aria-hidden="true">{% for i in (1..5) %}<svg class="size-3.5 text-[#00b67a]"><use xlink:href="/assets/deps/sprite.svg#star"></use></svg>{% endfor %}</span>
-          <span>4.5/5 on Trustpilot</span>
+          <span>{{ "home.trustpilot" | t: default: "4.5/5 on Trustpilot" }}</span>
         </a>
       </div>
 
       <div class="rounded-2xl border border-(--lp-tone)/[0.08] home-surface backdrop-blur-sm overflow-hidden">
         <div class="home-stats grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-(--lp-tone)/[0.08]">
-          <div class="p-6 space-y-1"><p class="text-3xl font-medium tracking-tight home-ink">Open source</p><p class="text-[14.5px] home-muted">AGPL 3.0</p></div>
-          <div class="p-6 space-y-1"><p class="text-3xl font-medium tracking-tight tabular-nums home-ink">20x</p><p class="text-[14.5px] home-muted">faster MTTR at Blockradar</p></div>
-          <div class="p-6 space-y-1"><p class="text-3xl font-medium tracking-tight tabular-nums home-ink">780+</p><p class="text-[14.5px] home-muted">OpenTelemetry integrations</p></div>
+          <div class="p-6 space-y-1"><p class="text-3xl font-medium tracking-tight home-ink">{{ "home.stat_oss" | t: default: "Open source" }}</p><p class="text-[14.5px] home-muted">AGPL 3.0</p></div>
+          <div class="p-6 space-y-1"><p class="text-3xl font-medium tracking-tight tabular-nums home-ink">20x</p><p class="text-[14.5px] home-muted">{{ "home.stat_mttr" | t: default: "faster MTTR at Blockradar" }}</p></div>
+          <div class="p-6 space-y-1"><p class="text-3xl font-medium tracking-tight tabular-nums home-ink">780+</p><p class="text-[14.5px] home-muted">{{ "home.stat_otel" | t: default: "OpenTelemetry integrations" }}</p></div>
         </div>
         <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-(--lp-tone)/[0.08] border-t border-(--lp-tone)/[0.08]">
           {% assign reviews = "sebastian_zwach.jpeg|Sebastian Zwach|Founder of Neorent GmbH|Easy onboarding and they added an integration just for our use case, thanks again! We didn’t have insights into our API load before and this helps very much.;joshua.jpeg|Joshua Chinemezum|CEO of Platnova|We had a major incident, and our tech support could see via monoscope which third-party integration partner was responsible, and could take action without needing the engineering team’s help." | split: ";" %}
-          {% for r in reviews %}{% assign f = r | split: "|" %}
+          {% for r in reviews %}{% assign f = r | split: "|" %}{% assign rk = f[0] | split: "." | first | prepend: "home.reviews." %}
           <figure class="p-6 flex flex-col gap-5 justify-between">
-            <blockquote class="text-base md:text-[17px] leading-[1.6] home-ink text-pretty flex-1">“{{f[3]}}”</blockquote>
+            <blockquote class="text-base md:text-[17px] leading-[1.6] home-ink text-pretty flex-1">“{{ rk | append: ".quote" | t: default: f[3] }}”</blockquote>
             <figcaption class="flex items-center gap-3">
               <img class="size-9 rounded-lg grayscale object-cover ring-1 ring-(--lp-tone)/10" src="/assets/img/love/sm/{{f[0] | split: '.' | first}}.webp" width="120" height="120" loading="lazy" decoding="async" alt="{{f[1]}}">
-              <div class="text-[14.5px]"><span class="home-ink font-medium">{{f[1]}}</span><span class="home-muted">, {{f[2]}}</span></div>
+              <div class="text-[14.5px]"><span class="home-ink font-medium">{{f[1]}}</span><span class="home-muted">, {{ rk | append: ".title" | t: default: f[2] }}</span></div>
             </figcaption>
           </figure>
           {% endfor %}
@@ -865,17 +865,17 @@ security:
     <div class="home-wrap space-y-10">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <h2 class="text-[28px] font-medium leading-[1.28] tracking-[-0.015em] home-ink">
-          One data lake for <span class="home-muted">every production signal.</span>
+          {{ "home.cap_title" | t: default: "One data lake for" }} <span class="home-muted">{{ "home.cap_sub" | t: default: "every production signal." }}</span>
         </h2>
-        <a href="/docs/" class="home-link">Explore the platform <span aria-hidden="true">→</span></a>
+        <a href="{{ "/docs/" | lang_url }}" class="home-link">{{ "home.explore_platform" | t: default: "Explore the platform" }} <span aria-hidden="true">→</span></a>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4">
-        {% for c in this.frontmatter.capabilities %}
-        <a href="{{c.link}}" class="home-product" aria-labelledby="product-{{forloop.index}}">
-          {% render "default/components/product-preview", preview:c.preview, alt:c.visual_alt %}
+        {% for c in this.frontmatter.capabilities %}{% assign ck = c.preview | prepend: "home.capabilities." %}{% assign calt = ck | append: ".alt" | t: default: c.visual_alt %}
+        <a href="{{ c.link | lang_url }}" class="home-product" aria-labelledby="product-{{forloop.index}}">
+          {% render "default/components/product-preview", preview:c.preview, alt:calt %}
           <div class="p-4 xl:p-5 space-y-1.5">
-            <h3 id="product-{{forloop.index}}" class="flex items-center justify-between gap-1 text-[15px] xl:text-[16px] font-medium home-ink">{{c.title}} <span class="home-muted" aria-hidden="true">→</span></h3>
-            <p class="text-[14px] leading-[1.55] home-muted text-pretty">{{c.details}}</p>
+            <h3 id="product-{{forloop.index}}" class="flex items-center justify-between gap-1 text-[15px] xl:text-[16px] font-medium home-ink">{{ ck | append: ".title" | t: default: c.title }} <span class="home-muted" aria-hidden="true">→</span></h3>
+            <p class="text-[14px] leading-[1.55] home-muted text-pretty">{{ ck | append: ".details" | t: default: c.details }}</p>
           </div>
         </a>
         {% endfor %}
@@ -888,65 +888,65 @@ security:
     <div class="home-wrap space-y-10">
       <div class="grid lg:grid-cols-2 gap-6 items-end">
         <h2 class="text-[28px] font-medium leading-[1.28] tracking-[-0.015em] home-ink">
-          200 OK. <span class="text-sky-800 dark:text-sky-400">41 orders stuck.</span>
+          200 OK. <span class="text-sky-800 dark:text-sky-400">{{ "home.ctx_title" | t: default: "41 orders stuck." }}</span>
         </h2>
         <p class="text-[15px] leading-[1.6] home-muted max-w-[56ch] text-pretty">
-          monoscope keeps API requests and responses alongside your logs and traces, so you and your AI can investigate with full context.
+          {{ "home.ctx_lead" | t: default: "monoscope keeps API requests and responses alongside your logs and traces, so you and your AI can investigate with full context." }}
         </p>
       </div>
 
       <div class="rounded-2xl border border-(--lp-tone)/[0.08] home-surface overflow-hidden" data-home-ctx>
         <div class="px-6 py-4 border-b border-(--lp-tone)/[0.08] bg-(--lp-tone)/[0.02] flex flex-wrap items-baseline gap-x-6 gap-y-1">
-          <span class="font-mono text-[11.5px] uppercase tracking-wider text-sky-800 dark:text-sky-400/90">Example investigation</span>
-          <p class="text-[14px] home-ink">A shipping service returns 200 OK but leaves out <code class="font-mono home-ink">tracking_id</code>. 41 orders are stuck.</p>
+          <span class="font-mono text-[11.5px] uppercase tracking-wider text-sky-800 dark:text-sky-400/90">{{ "home.ctx_example" | t: default: "Example investigation" }}</span>
+          <p class="text-[14px] home-ink">{{ "home.ctx_scenario" | t: default: 'A shipping service returns 200 OK but leaves out <code class="font-mono home-ink">tracking_id</code>. 41 orders are stuck.' }}</p>
         </div>
 
         <div class="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-(--lp-tone)/[0.08]">
           <div class="p-6 flex flex-col justify-between gap-5">
             <div class="space-y-3">
-              <h3 class="text-[15px] font-medium home-ink"><span class="font-mono text-[12px] text-sky-800 dark:text-sky-400/80 me-2.5">01</span>Missing payloads</h3>
+              <h3 class="text-[15px] font-medium home-ink"><span class="font-mono text-[12px] text-sky-800 dark:text-sky-400/80 me-2.5">01</span>{{ "home.ctx_missing_payloads" | t: default: "Missing payloads" }}</h3>
               <dl class="space-y-1.5 text-[13px] font-mono">
                 <div class="flex justify-between home-muted"><dt>POST /v1/shipments</dt><dd class="ctx-status home-ink">200 OK</dd></div>
-                <div class="flex justify-between home-muted"><dt>Response body</dt><dd class="ctx-body text-rose-800 dark:text-rose-400/90"><span>{ unavailable }</span></dd></div>
+                <div class="flex justify-between home-muted"><dt>{{ "home.ctx_body" | t: default: "Response body" }}</dt><dd class="ctx-body text-rose-800 dark:text-rose-400/90"><span>{{ "home.ctx_unavailable" | t: default: "{ unavailable }" }}</span></dd></div>
               </dl>
             </div>
-            <p class="rounded-lg bg-(--lp-tone)/[0.03] px-3.5 py-2.5 text-[13px] home-muted ring-1 ring-(--lp-tone)/[0.06]"><span class="text-rose-800 dark:text-rose-400/90 font-medium">AI without body:</span> “Supplier returned 200. Check your code.”</p>
+            <p class="rounded-lg bg-(--lp-tone)/[0.03] px-3.5 py-2.5 text-[13px] home-muted ring-1 ring-(--lp-tone)/[0.06]"><span class="text-rose-800 dark:text-rose-400/90 font-medium">{{ "home.ctx_ai_body" | t: default: "AI without body:" }}</span> “{{ "home.ctx_ai_body_quote" | t: default: "Supplier returned 200. Check your code." }}”</p>
           </div>
 
           <div class="p-6 flex flex-col justify-between gap-5">
             <div class="space-y-3">
-              <h3 class="text-[15px] font-medium home-ink"><span class="font-mono text-[12px] text-sky-800 dark:text-sky-400/80 me-2.5">02</span>Sampled requests</h3>
+              <h3 class="text-[15px] font-medium home-ink"><span class="font-mono text-[12px] text-sky-800 dark:text-sky-400/80 me-2.5">02</span>{{ "home.ctx_sampled" | t: default: "Sampled requests" }}</h3>
               <div class="grid grid-cols-14 gap-1.5 max-w-[15rem]" aria-hidden="true">{% for i in (1..41) %}<span style="--i:{{i}}" class="ctx-dot size-1.5 rounded-full {% if i == 3 or i == 18 or i == 36 %}kept bg-rose-400{% else %}bg-(--lp-tone)/[0.12]{% endif %}"></span>{% endfor %}</div>
-              <p class="text-[13px] home-muted">Only 3 of 41 failures retained.</p>
+              <p class="text-[13px] home-muted">{{ "home.ctx_kept" | t: default: "Only 3 of 41 failures retained." }}</p>
             </div>
-            <p class="rounded-lg bg-(--lp-tone)/[0.03] px-3.5 py-2.5 text-[13px] home-muted ring-1 ring-(--lp-tone)/[0.06]"><span class="text-rose-800 dark:text-rose-400/90 font-medium">AI on sample:</span> “Only a few errors. Probably noise.”</p>
+            <p class="rounded-lg bg-(--lp-tone)/[0.03] px-3.5 py-2.5 text-[13px] home-muted ring-1 ring-(--lp-tone)/[0.06]"><span class="text-rose-800 dark:text-rose-400/90 font-medium">{{ "home.ctx_ai_sample" | t: default: "AI on sample:" }}</span> “{{ "home.ctx_ai_sample_quote" | t: default: "Only a few errors. Probably noise." }}”</p>
           </div>
 
           <div class="p-6 flex flex-col justify-between gap-5">
             <div class="space-y-3">
-              <h3 class="text-[15px] font-medium home-ink"><span class="font-mono text-[12px] text-sky-800 dark:text-sky-400/80 me-2.5">03</span>Short retention</h3>
+              <h3 class="text-[15px] font-medium home-ink"><span class="font-mono text-[12px] text-sky-800 dark:text-sky-400/80 me-2.5">03</span>{{ "home.ctx_retention" | t: default: "Short retention" }}</h3>
               <div class="flex items-center gap-2 pt-2">
                 <span class="h-0.5 flex-1 border-t border-dashed border-(--lp-tone)/[0.2]"></span>
                 <span class="h-4 w-px bg-(--lp-tone)/[0.35]"></span>
                 <span class="h-0.5 w-24 bg-sky-400/80"></span>
               </div>
-              <p class="flex justify-between text-[12.5px] home-muted"><span>Earlier history lost</span><span class="home-ink">Last 15 days</span></p>
+              <p class="flex justify-between text-[12.5px] home-muted"><span>{{ "home.ctx_lost" | t: default: "Earlier history lost" }}</span><span class="home-ink">{{ "home.ctx_15d" | t: default: "Last 15 days" }}</span></p>
             </div>
-            <p class="rounded-lg bg-(--lp-tone)/[0.03] px-3.5 py-2.5 text-[13px] home-muted ring-1 ring-(--lp-tone)/[0.06]"><span class="text-rose-800 dark:text-rose-400/90 font-medium">AI on 15d window:</span> “No previous occurrence found.”</p>
+            <p class="rounded-lg bg-(--lp-tone)/[0.03] px-3.5 py-2.5 text-[13px] home-muted ring-1 ring-(--lp-tone)/[0.06]"><span class="text-rose-800 dark:text-rose-400/90 font-medium">{{ "home.ctx_ai_window" | t: default: "AI on 15d window:" }}</span> “{{ "home.ctx_ai_window_quote" | t: default: "No previous occurrence found." }}”</p>
           </div>
         </div>
 
         <div class="p-6 border-t border-(--lp-tone)/[0.08] bg-(--lp-tone)/[0.015] grid lg:grid-cols-[1.25fr_1fr] gap-6 items-center">
           <div class="rounded-xl overflow-hidden home-inset ring-1 ring-(--lp-tone)/[0.08]">
-            <p class="px-4 py-2 font-mono text-[11.5px] home-muted border-b border-(--lp-tone)/[0.07]">Response body · before / after 07:52</p>
-            <pre class="py-3 text-[13px] leading-[1.6] font-mono home-ink overflow-x-auto [&>span]:block [&>span]:px-4"><span><span class="home-muted">HTTP/1.1</span> 200 OK</span><span>{</span><span>  <span class="text-sky-800 dark:text-sky-300/90">"shipment_id"</span>: <span class="text-amber-800 dark:text-amber-200/90">"shp_7Hk2m9"</span>,</span><span>  <span class="text-sky-800 dark:text-sky-300/90">"status"</span>: <span class="text-amber-800 dark:text-amber-200/90">"acknowledged"</span>,</span><span class="ctx-hl flex! justify-between gap-6 w-max min-w-full! bg-rose-500/15"><span class="text-rose-800 dark:text-rose-300 line-through decoration-rose-400/60">  "tracking_id": "AX-99812-NG",</span><span class="text-rose-800 dark:text-rose-300/90 whitespace-nowrap">missing since 07:52</span></span><span>  <span class="text-sky-800 dark:text-sky-300/90">"eta"</span>: <span class="text-amber-800 dark:text-amber-200/90">"2026-10-09"</span></span><span>}</span></pre>
+            <p class="px-4 py-2 font-mono text-[11.5px] home-muted border-b border-(--lp-tone)/[0.07]">{{ "home.ctx_diff" | t: default: "Response body · before / after 07:52" }}</p>
+            <pre class="py-3 text-[13px] leading-[1.6] font-mono home-ink overflow-x-auto [&>span]:block [&>span]:px-4"><span><span class="home-muted">HTTP/1.1</span> 200 OK</span><span>{</span><span>  <span class="text-sky-800 dark:text-sky-300/90">"shipment_id"</span>: <span class="text-amber-800 dark:text-amber-200/90">"shp_7Hk2m9"</span>,</span><span>  <span class="text-sky-800 dark:text-sky-300/90">"status"</span>: <span class="text-amber-800 dark:text-amber-200/90">"acknowledged"</span>,</span><span class="ctx-hl flex! justify-between gap-6 w-max min-w-full! bg-rose-500/15"><span class="text-rose-800 dark:text-rose-300 line-through decoration-rose-400/60">  "tracking_id": "AX-99812-NG",</span><span class="text-rose-800 dark:text-rose-300/90 whitespace-nowrap">{{ "home.ctx_missing_since" | t: default: "missing since 07:52" }}</span></span><span>  <span class="text-sky-800 dark:text-sky-300/90">"eta"</span>: <span class="text-amber-800 dark:text-amber-200/90">"2026-10-09"</span></span><span>}</span></pre>
           </div>
           <div class="space-y-4">
-            <p class="font-mono text-[11.5px] uppercase tracking-wider text-emerald-800 dark:text-emerald-400/90">With monoscope</p>
-            <p class="text-[18px] font-medium leading-[1.4] home-ink text-pretty">“The shipping service stopped sending <code class="font-mono text-[16px]">tracking_id</code>. All 41 failures started at 07:52.”</p>
+            <p class="font-mono text-[11.5px] uppercase tracking-wider text-emerald-800 dark:text-emerald-400/90">{{ "home.ctx_with" | t: default: "With monoscope" }}</p>
+            <p class="text-[18px] font-medium leading-[1.4] home-ink text-pretty">“{{ "home.ctx_answer" | t: default: 'The shipping service stopped sending <code class="font-mono text-[16px]">tracking_id</code>. All 41 failures started at 07:52.' }}”</p>
             <div class="rounded-xl border border-emerald-400/20 bg-emerald-500/[0.05] p-4 space-y-1">
-              <p class="flex items-center gap-2 text-[14px] font-medium home-ink"><svg class="size-4 text-emerald-800 dark:text-emerald-400" aria-hidden="true"><use href="/assets/deps/sprite.svg#github"></use></svg>monoscope opened PR #491</p>
-              <p class="text-[13.5px] home-muted">Fall back when <code class="font-mono text-[12.5px] home-ink">tracking_id</code> is absent — ready for review.</p>
+              <p class="flex items-center gap-2 text-[14px] font-medium home-ink"><svg class="size-4 text-emerald-800 dark:text-emerald-400" aria-hidden="true"><use href="/assets/deps/sprite.svg#github"></use></svg>{{ "home.ctx_pr" | t: default: "monoscope opened PR #491" }}</p>
+              <p class="text-[13.5px] home-muted">{{ "home.ctx_pr_body" | t: default: 'Fall back when <code class="font-mono text-[12.5px] home-ink">tracking_id</code> is absent — ready for review.' }}</p>
             </div>
           </div>
         </div>
@@ -963,7 +963,7 @@ security:
   </section>
 
   <!-- 5. THREE ASYMMETRIC FEATURE CHAPTERS (with subtle chapter-coded accents) -->
-  {% for s in this.frontmatter.sections %}
+  {% for s in this.frontmatter.sections %}{% assign sk = s.id | prepend: "home.sections." | append: "." %}
   <section id="{{s.id}}" class="home-divider py-16 sm:py-24 scroll-mt-16">
     <div class="home-wrap space-y-14">
       <div class="grid lg:grid-cols-[0.68fr_1.32fr] gap-10 lg:gap-14 items-stretch">
@@ -971,17 +971,17 @@ security:
           <div class="space-y-4">
             <p class="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-wider home-muted">
               <span class="size-1.5 rounded-full" style="background: {{s.accent}};" aria-hidden="true"></span>
-              0{{forloop.index}} · {{s.eyebrow}}
+              0{{forloop.index}} · {{ sk | append: "eyebrow" | t: default: s.eyebrow }}
             </p>
-            <h2 class="text-[28px] font-medium leading-[1.26] tracking-[-0.015em] text-balance home-ink">{{s.title}}</h2>
-            <p class="text-[15px] leading-[1.6] home-muted text-pretty">{{s.lead}}</p>
+            <h2 class="text-[28px] font-medium leading-[1.26] tracking-[-0.015em] text-balance home-ink">{{ sk | append: "title" | t: default: s.title }}</h2>
+            <p class="text-[15px] leading-[1.6] home-muted text-pretty">{{ sk | append: "lead" | t: default: s.lead }}</p>
             <div class="pt-1">
-              <a href="{{s.link}}" class="home-link">{{s.link_label}} <span aria-hidden="true">→</span></a>
+              <a href="{{ s.link | lang_url }}" class="home-link">{{ sk | append: "link_label" | t: default: s.link_label }} <span aria-hidden="true">→</span></a>
             </div>
           </div>
 
           <div class="pt-6 border-t border-(--lp-tone)/[0.08] space-y-4">
-            <h3 class="text-[13px] font-medium home-ink">{{s.sub_heading}}</h3>
+            <h3 class="text-[13px] font-medium home-ink">{{ sk | append: "sub_heading" | t: default: s.sub_heading }}</h3>
             <ul class="space-y-3.5" style="--accent: {{s.accent}};">
               {% render "default/components/landing-bullets", bullets:s.bullets %}
             </ul>
@@ -996,8 +996,8 @@ security:
                 <span class="size-2 rounded-full bg-(--lp-tone)/[0.12]"></span>
                 <span class="size-2 rounded-full bg-(--lp-tone)/[0.12]"></span>
                 <div class="demo-controls">
-                  <button type="button" data-pause>Pause</button>
-                  <button type="button" data-zoom-toggle>Zoom in</button>
+                  <button type="button" data-pause>{{ "home.pause" | t: default: "Pause" }}</button>
+                  <button type="button" data-zoom-toggle>{{ "home.zoom_in" | t: default: "Zoom in" }}</button>
                 </div>
               </div>
               <div class="demo-viewport relative bg-[#0f0f11]" style="aspect-ratio: 1180 / 820;">
@@ -1008,7 +1008,7 @@ security:
 
           {% if s.code %}
           <div class="rounded-xl overflow-hidden home-surface ring-1 ring-(--lp-tone)/[0.08]">
-            <p class="px-4 py-2 font-mono text-[11.5px] home-muted border-b border-(--lp-tone)/[0.07]">{{s.code_label}}</p>
+            <p class="px-4 py-2 font-mono text-[11.5px] home-muted border-b border-(--lp-tone)/[0.07]">{{ sk | append: "code_label" | t: default: s.code_label }}</p>
             <pre class="p-4 text-[12.5px] leading-[1.6] font-mono home-ink whitespace-pre-wrap"><code class="nohighlight">{{s.code}}</code></pre>
           </div>
           {% endif %}
@@ -1021,10 +1021,10 @@ security:
         <div class="p-7 md:p-8 space-y-4">
           <p class="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-wider home-muted">
             <span class="size-1.5 rounded-full bg-amber-400" aria-hidden="true"></span>
-            Routines
+            {{ "home.routines" | t: default: "Routines" }}
           </p>
-          <h3 class="text-[22px] font-medium leading-[1.28] tracking-[-0.015em] text-balance home-ink">Describe a check once, and monoscope runs it on a schedule.</h3>
-          <a href="/docs/ai/routines/" class="home-link">Explore routines <span aria-hidden="true">→</span></a>
+          <h3 class="text-[22px] font-medium leading-[1.28] tracking-[-0.015em] text-balance home-ink">{{ "home.routines_title" | t: default: "Describe a check once, and monoscope runs it on a schedule." }}</h3>
+          <a href="{{ "/docs/ai/routines/" | lang_url }}" class="home-link">{{ "home.routines_link" | t: default: "Explore routines" }} <span aria-hidden="true">→</span></a>
         </div>
         <div class="relative overflow-hidden py-6 md:py-7 space-y-2.5 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
           {% assign row1 = "bug|bg-rose-500/15 text-rose-800 dark:text-rose-300|Check new errors every 5 minutes;activity|bg-sky-500/15 text-sky-800 dark:text-sky-300|Diff latency after every deploy;plug|bg-amber-500/15 text-amber-800 dark:text-amber-300|Catch missing response fields;gauge|bg-emerald-500/15 text-emerald-800 dark:text-emerald-300|Watch p99 on checkout" | split: ";" %}
@@ -1040,7 +1040,7 @@ security:
                 {% for item in items %}{% assign p = item | split: "|" %}
                 <li class="inline-flex items-center gap-2.5 rounded-lg border border-(--lp-tone)/[0.08] home-bar px-3 py-1.5 text-[13px] font-medium home-ink whitespace-nowrap">
                   <span class="grid size-6 shrink-0 place-items-center rounded-md {{p[1]}}"><svg class="size-3.5" aria-hidden="true"><use href="/assets/deps/sprite.svg#{{p[0]}}"></use></svg></span>
-                  <span>{{p[2]}}</span>
+                  <span>{{ p[2] | slugify | prepend: "home.routine." | t: default: p[2] }}</span>
                 </li>
                 {% endfor %}
               </ul>
@@ -1059,12 +1059,12 @@ security:
       document.querySelectorAll('.demo-controls').forEach(controls => {
         const scene = controls.closest('.home-frame').querySelector('demo-scene');
         const pause = controls.querySelector('[data-pause]'), zoom = controls.querySelector('[data-zoom-toggle]');
-        const sync = () => { pause.textContent = scene.hasAttribute('paused') ? 'Play' : 'Pause'; };
+        const sync = () => { pause.textContent = scene.hasAttribute('paused') ? '{{ "home.play" | t: default: "Play" }}' : '{{ "home.pause" | t: default: "Pause" }}'; };
         new MutationObserver(sync).observe(scene, { attributes: true, attributeFilter: ['paused'] });
         sync();
         pause.onclick = () => scene.setPaused(!scene.hasAttribute('paused'));
         zoom.onclick = () => {
-          zoom.textContent = scene.toggleAttribute('data-zoom') ? 'Zoom out' : 'Zoom in';
+          zoom.textContent = scene.toggleAttribute('data-zoom') ? '{{ "home.zoom_out" | t: default: "Zoom out" }}' : '{{ "home.zoom_in" | t: default: "Zoom in" }}';
         };
       });
     });
@@ -1077,11 +1077,11 @@ security:
         <div class="space-y-4">
           <p class="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-wider home-muted">
             <span class="size-1.5 rounded-full bg-violet-400" aria-hidden="true"></span>
-            04 · Own your data
+            04 · {{ "home.own_eyebrow" | t: default: "Own your data" }}
           </p>
-          <h2 class="text-[28px] font-medium leading-[1.25] tracking-[-0.015em] home-ink">Your data. Your bucket.<br><span class="home-muted">Your queries.</span></h2>
-          <p class="max-w-[48ch] text-[15px] leading-[1.6] home-muted text-pretty">Keep your production data in your own S3 bucket, stored as Delta Lake and Parquet. Query it directly with DuckDB, join it with your business data, or build your own tools on top.</p>
-          <a href="/features/byob-s3/" class="home-link" data-tracking="home-data-lake">Explore the data lake <span aria-hidden="true">→</span></a>
+          <h2 class="text-[28px] font-medium leading-[1.25] tracking-[-0.015em] home-ink">{{ "home.own_title" | t: default: "Your data. Your bucket." }}<br><span class="home-muted">{{ "home.own_sub" | t: default: "Your queries." }}</span></h2>
+          <p class="max-w-[48ch] text-[15px] leading-[1.6] home-muted text-pretty">{{ "home.own_lead" | t: default: "Keep your production data in your own S3 bucket, stored as Delta Lake and Parquet. Query it directly with DuckDB, join it with your business data, or build your own tools on top." }}</p>
+          <a href="{{ "/features/byob-s3/" | lang_url }}" class="home-link" data-tracking="home-data-lake">{{ "home.own_link" | t: default: "Explore the data lake" }} <span aria-hidden="true">→</span></a>
         </div>
         <div class="home-query relative min-w-0 overflow-hidden rounded-xl border border-(--lp-tone)/[0.08] home-inset">
           <div class="flex items-center gap-2 pl-4 pr-12 py-3 border-b border-(--lp-tone)/[0.08] text-[13px] font-medium">
@@ -1089,7 +1089,7 @@ security:
             DuckDB <span class="home-muted font-mono text-[12px] truncate">/ supplier_requests.sql</span>
           </div>
           {% render "default/components/copy-command" %}
-          <pre tabindex="0" aria-label="DuckDB query for supplier requests" class="overflow-x-auto p-4 text-[12.5px] leading-[1.65] font-mono"><code class="nohighlight"><b>INSTALL</b> delta; <b>LOAD</b> delta;
+          <pre tabindex="0" aria-label="{{ "home.query_label" | t: default: "DuckDB query for supplier requests" }}" class="overflow-x-auto p-4 text-[12.5px] leading-[1.65] font-mono"><code class="nohighlight"><b>INSTALL</b> delta; <b>LOAD</b> delta;
 
 <b>SELECT</b> timestamp,
        attributes___http___request___method       <b>AS</b> method,
@@ -1104,12 +1104,12 @@ security:
             <summary class="flex items-center justify-between gap-2 border-t border-(--lp-tone)/[0.08] px-4 py-3 cursor-pointer text-[13px]">
               <span class="inline-flex items-center gap-2 font-medium text-blue-700 dark:text-blue-400">
                 <svg class="size-3" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1L11 6 2 11Z"/></svg>
-                <span class="run-label">Run example</span><span class="hide-label">Hide results</span>
+                <span class="run-label">{{ "home.run" | t: default: "Run example" }}</span><span class="hide-label">{{ "home.hide" | t: default: "Hide results" }}</span>
               </span>
-              <span class="text-[12px] home-muted">Sample data</span>
+              <span class="text-[12px] home-muted">{{ "home.sample" | t: default: "Sample data" }}</span>
             </summary>
             <div class="overflow-x-auto">
-              <table class="w-full font-mono text-left text-[12px] whitespace-nowrap" aria-label="Sample supplier requests">
+              <table class="w-full font-mono text-left text-[12px] whitespace-nowrap" aria-label="{{ "home.sample_label" | t: default: "Sample supplier requests" }}">
                 <thead class="home-muted"><tr><th>timestamp</th><th>method</th><th>url</th><th>status</th></tr></thead>
                 <tbody>
                   {% assign results = "07:51:58|POST|shipments|200,07:52:01|POST|shipments|200,07:52:05|GET|shipments/41|404" | split: "," %}
@@ -1126,8 +1126,8 @@ security:
       <div class="rounded-2xl border border-(--lp-tone)/[0.08] home-surface overflow-hidden grid lg:grid-cols-[0.85fr_1.65fr]">
         <div class="p-6 sm:p-8 flex flex-col justify-between gap-8 border-b lg:border-b-0 lg:border-r border-(--lp-tone)/[0.08]">
           <div class="space-y-3">
-            <h2 class="text-[28px] font-medium leading-[1.25] tracking-[-0.015em] home-ink">Secure by design.<br><span class="home-muted">Your data, your infrastructure.</span></h2>
-            <p class="text-[14.5px] home-muted text-pretty">Choose what leaves your app, where it’s stored, and who can access it.</p>
+            <h2 class="text-[28px] font-medium leading-[1.25] tracking-[-0.015em] home-ink">{{ "home.sec_title" | t: default: "Secure by design." }}<br><span class="home-muted">{{ "home.sec_sub" | t: default: "Your data, your infrastructure." }}</span></h2>
+            <p class="text-[14.5px] home-muted text-pretty">{{ "home.sec_lead" | t: default: "Choose what leaves your app, where it’s stored, and who can access it." }}</p>
           </div>
           <a href="https://trust.inc/monoscope" target="_blank" rel="noopener noreferrer" class="home-link self-start" data-tracking="home-trust-center">
             <svg class="size-5" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
@@ -1135,14 +1135,14 @@ security:
               <rect x="11" y="16" width="10" height="8" rx="2"/>
               <path d="M13 16v-3a3 3 0 0 1 6 0v3"/>
             </svg>
-            Visit the Trust Center <span aria-hidden="true">↗</span>
+            {{ "home.trust" | t: default: "Visit the Trust Center" }} <span aria-hidden="true">↗</span>
           </a>
         </div>
         <dl class="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-(--lp-tone)/[0.07]">
-          {% for f in this.frontmatter.security %}
+          {% for f in this.frontmatter.security %}{% assign fk = f.title | slugify | prepend: "home.security." %}
           <div class="p-6 home-surface space-y-1.5">
-            <dt class="text-[14.5px] font-medium home-ink">{{f.title}}</dt>
-            <dd class="text-[13.5px] leading-[1.55] home-muted">{{f.body}}</dd>
+            <dt class="text-[14.5px] font-medium home-ink">{{ fk | append: ".title" | t: default: f.title }}</dt>
+            <dd class="text-[13.5px] leading-[1.55] home-muted">{{ fk | append: ".body" | t: default: f.body }}</dd>
           </div>
           {% endfor %}
         </dl>
@@ -1154,15 +1154,15 @@ security:
     <div class="home-wrap">
       <div class="grid lg:grid-cols-[2fr_3fr] gap-8 lg:gap-16 items-center">
         <div class="min-w-0 space-y-6">
-          <h2 class="text-[28px] font-medium leading-[1.28] tracking-[-0.015em] home-ink text-balance">Give your coding agent production context.</h2>
+          <h2 class="text-[28px] font-medium leading-[1.28] tracking-[-0.015em] home-ink text-balance">{{ "home.agents_title" | t: default: "Give your coding agent production context." }}</h2>
           <div>
-            <div role="radiogroup" aria-label="How to connect" class="inline-flex gap-1 p-1 rounded-[0.625rem] home-inset ring-1 ring-inset ring-strokeWeak">
-              {% for a in this.frontmatter.agents %}<label class="cursor-pointer"><input type="radio" name="agtab" value="{{forloop.index}}" class="peer sr-only"{% if forloop.first %} checked{% endif %}><span class="flex min-h-9 items-center justify-center rounded-md px-3 text-[13px] font-medium home-muted hover:text-(--lp-ink) peer-checked:bg-white dark:peer-checked:bg-white/15 peer-checked:text-(--lp-ink) peer-checked:shadow-[0_1px_2px_rgb(0_0_0/0.12)] peer-checked:ring-1 peer-checked:ring-black/5 dark:peer-checked:ring-white/10 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-strokeBrand-strong">{{a.tab}}</span></label>{% endfor %}
+            <div role="radiogroup" aria-label="{{ "home.agents_label" | t: default: "How to connect" }}" class="inline-flex gap-1 p-1 rounded-[0.625rem] home-inset ring-1 ring-inset ring-strokeWeak">
+              {% for a in this.frontmatter.agents %}<label class="cursor-pointer"><input type="radio" name="agtab" value="{{forloop.index}}" class="peer sr-only"{% if forloop.first %} checked{% endif %}><span class="flex min-h-9 items-center justify-center rounded-md px-3 text-[13px] font-medium home-muted hover:text-(--lp-ink) peer-checked:bg-white dark:peer-checked:bg-white/15 peer-checked:text-(--lp-ink) peer-checked:shadow-[0_1px_2px_rgb(0_0_0/0.12)] peer-checked:ring-1 peer-checked:ring-black/5 dark:peer-checked:ring-white/10 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-strokeBrand-strong">{{ a.tab | slugify | prepend: "home.agents." | append: ".tab" | t: default: a.tab }}</span></label>{% endfor %}
             </div>
-            {% for a in this.frontmatter.agents %}
+            {% for a in this.frontmatter.agents %}{% assign ak = a.tab | slugify | prepend: "home.agents." %}
             <div data-panel="{{forloop.index}}" class="hidden pt-5 space-y-2.5">
-              <a href="{{a.link}}" class="text-[14px] font-semibold home-ink underline-offset-4 decoration-strokeWeak hover:underline">{{a.title}} <span aria-hidden="true" class="home-muted">→</span></a>
-              <p class="text-[14px] leading-relaxed home-muted text-pretty">{{a.body}}</p>
+              <a href="{{ a.link | lang_url }}" class="text-[14px] font-semibold home-ink underline-offset-4 decoration-strokeWeak hover:underline">{{ ak | append: ".title" | t: default: a.title }} <span aria-hidden="true" class="home-muted">→</span></a>
+              <p class="text-[14px] leading-relaxed home-muted text-pretty">{{ ak | append: ".body" | t: default: a.body }}</p>
               {% if a.cmd_codex %}<p class="text-[12px] font-medium home-muted">Claude Code</p>{% endif %}
               <div class="relative">
                 <pre class="rounded-lg home-inset home-ink p-3 pe-12 text-[12px] leading-relaxed font-mono whitespace-pre-wrap [overflow-wrap:anywhere]"><code class="nohighlight">{{a.cmd | strip}}</code></pre>
@@ -1177,18 +1177,18 @@ security:
             </div>
             {% endfor %}
           </div>
-          <a href="/features/software-factory/" class="home-link">monoscope for software factories <span aria-hidden="true">→</span></a>
+          <a href="{{ "/features/software-factory/" | lang_url }}" class="home-link">{{ "home.agents_factory" | t: default: "monoscope for software factories" }} <span aria-hidden="true">→</span></a>
         </div>
         <div class="min-w-0 [overflow-wrap:anywhere]">
-          <div class="rounded-xl overflow-hidden ring-1 ring-white/10 bg-[#141413] text-[#E8E6E3] shadow-lg" role="group" aria-label="Example Claude Code session">
+          <div class="rounded-xl overflow-hidden ring-1 ring-white/10 bg-[#141413] text-[#E8E6E3] shadow-lg" role="group" aria-label="{{ "home.session_label" | t: default: "Example Claude Code session" }}">
             <div class="relative flex items-center px-4 py-2.5 border-b border-white/10 bg-white/[0.03]"><span class="flex gap-1.5"><i class="block size-3 rounded-full bg-[#FF5F57]"></i><i class="block size-3 rounded-full bg-[#FEBC2E]"></i><i class="block size-3 rounded-full bg-[#28C840]"></i></span><span class="absolute inset-x-0 text-center font-mono text-[12px] text-white/65 pointer-events-none">orders-service — claude</span></div>
             <div class="p-5 font-mono text-[13px] sm:text-[14px] leading-relaxed space-y-3 [&_.d]:text-white/65 [&_.o]:text-[#D97757] [&_.g]:text-[#4EBA65] [&_.y]:text-[#E8C17A]">
               <div class="w-fit rounded-md border border-[#D97757] px-3 py-2 space-y-1"><p><span class="o">✻</span> Welcome to <b class="text-white">Claude Code</b>!</p><p class="d">/help for help, /status for your current setup</p><p class="d">cwd: ~/acme/orders-service</p></div>
-              <p class="d">&gt; investigate why orders have been stuck in processing since this morning</p>
+              <p class="d">&gt; {{ "home.session_prompt" | t: default: "investigate why orders have been stuck in processing since this morning" }}</p>
               <div><p><span class="g">⏺</span> <b class="text-white">Skill</b>(monoscope-skills:investigate)</p></div>
               <div><p><span class="g">⏺</span> <b class="text-white">Bash</b>(monoscope logs search 'body has "tracking_id"' --since 6h)</p><p class="d whitespace-pre-wrap ps-[5ch] -indent-[5ch]">  ⎿  41 traces · orders-service → api.acme-logistics.com · 41 errors in advance()</p></div>
-              <p class="ps-[2ch] -indent-[2ch] text-white">⏺ Acme’s <span class="y">POST /v1/shipments</span> still returns 200 but dropped <span class="y">tracking_id</span>, so 41 orders are stuck. Open a PR with a fallback?</p>
-              <p class="d">&gt; yes</p>
+              <p class="ps-[2ch] -indent-[2ch] text-white">⏺ {{ "home.session_reply" | t: default: 'Acme’s <span class="y">POST /v1/shipments</span> still returns 200 but dropped <span class="y">tracking_id</span>, so 41 orders are stuck. Open a PR with a fallback?' }}</p>
+              <p class="d">&gt; {{ "home.session_yes" | t: default: "yes" }}</p>
               <div><p><span class="g">⏺</span> <b class="text-white">Bash</b>(gh pr create --title "Fall back when tracking_id is absent")</p><p class="d whitespace-pre-wrap ps-[5ch] -indent-[5ch]">  ⎿  Opened PR #491 · acme/orders-service</p></div>
               <div class="space-y-1.5 pt-1"><div class="rounded-md border border-white/20 px-3 py-2"><span class="text-white/60">&gt;</span> <span class="inline-block w-2 h-4 align-[-2px] bg-white/70"></span></div><p class="d text-[12px] px-1">? for shortcuts</p></div>
             </div>
@@ -1197,7 +1197,7 @@ security:
       </div>
       <div class="mt-8 pt-6 border-t border-(--lp-tone)/[0.08] grid grid-cols-2 sm:grid-cols-3 lg:flex lg:justify-between gap-5">
         {% for n in config.raw.main_nav %}{% if n.agents %}{% for a in n.agents %}
-        <a href="{{a.url}}" class="home-link"><svg class="size-5 shrink-0" aria-hidden="true"><use href="/assets/deps/sprite.svg#{{a.sprite}}"></use></svg>{{a.title}}</a>
+        <a href="{{ a.url | lang_url }}" class="home-link"><svg class="size-5 shrink-0" aria-hidden="true"><use href="/assets/deps/sprite.svg#{{a.sprite}}"></use></svg>{{a.title}}</a>
         {% endfor %}{% endif %}{% endfor %}
       </div>
     </div>
@@ -1208,26 +1208,26 @@ security:
     <div class="home-wrap space-y-10">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="space-y-2 max-w-xl">
-          <h2 class="text-[28px] font-medium leading-[1.28] tracking-[-0.015em] home-ink">Start with the tools you already use.</h2>
-          <p class="text-[15px] home-muted">Connect your OpenTelemetry setup or let your coding agent instrument the project for you.</p>
+          <h2 class="text-[28px] font-medium leading-[1.28] tracking-[-0.015em] home-ink">{{ "home.start_title" | t: default: "Start with the tools you already use." }}</h2>
+          <p class="text-[15px] home-muted">{{ "home.start_lead" | t: default: "Connect your OpenTelemetry setup or let your coding agent instrument the project for you." }}</p>
         </div>
-        <a href="/docs/sdks/" class="home-link">View all 780+ integrations <span aria-hidden="true">→</span></a>
+        <a href="{{ "/docs/sdks/" | lang_url }}" class="home-link">{{ "home.start_link" | t: default: "View all 780+ integrations" }} <span aria-hidden="true">→</span></a>
       </div>
 
       <div class="grid md:grid-cols-2 gap-5">
-        {% for c in this.frontmatter.onboarding %}
+        {% for c in this.frontmatter.onboarding %}{% assign ok = c.title | slugify | prepend: "home.onboarding." | append: "." %}
         <div class="rounded-2xl border border-(--lp-tone)/[0.08] home-surface p-6 flex flex-col gap-5">
           <div class="space-y-1">
-            <p class="font-mono text-[11.5px] uppercase tracking-wider home-muted">{{c.kicker}}</p>
-            <h3 class="text-[17px] font-medium home-ink">{{c.title}}</h3>
-            <p class="text-[14px] home-muted pt-1">{{c.body}}</p>
+            <p class="font-mono text-[11.5px] uppercase tracking-wider home-muted">{{ ok | append: "kicker" | t: default: c.kicker }}</p>
+            <h3 class="text-[17px] font-medium home-ink">{{ ok | append: "title" | t: default: c.title }}</h3>
+            <p class="text-[14px] home-muted pt-1">{{ ok | append: "body" | t: default: c.body }}</p>
           </div>
           <div class="relative flex-1 flex flex-col rounded-xl overflow-hidden home-inset ring-1 ring-(--lp-tone)/[0.08]">
             <div class="flex items-center justify-between px-3.5 py-2 border-b border-(--lp-tone)/[0.07]"><span class="font-mono text-[11.5px] home-muted">{{c.win}}</span></div>
             <pre class="flex-1 p-4 text-[12px] leading-relaxed font-mono home-ink whitespace-pre-wrap break-all"><code class="nohighlight">{{c.cmd | strip}}</code></pre>
             {% render "default/components/copy-command", onboarding:true %}
           </div>
-          <a href="{{c.link}}" class="home-link">{{c.link_label}} <span aria-hidden="true">→</span></a>
+          <a href="{{ c.link | lang_url }}" class="home-link">{{ ok | append: "link_label" | t: default: c.link_label }} <span aria-hidden="true">→</span></a>
         </div>
         {% endfor %}
       </div>
@@ -1238,12 +1238,12 @@ security:
 
       <div class="rounded-2xl border border-(--lp-tone)/[0.08] home-surface p-6 flex flex-wrap items-center justify-between gap-6">
         <div class="space-y-1 max-w-xl">
-          <h3 class="text-[16px] font-medium home-ink">Already on Datadog or Sentry?</h3>
-          <p class="text-[14px] home-muted">Run monoscope next to it for a week, compare which errors and API changes each one catches, then move your services over.</p>
+          <h3 class="text-[16px] font-medium home-ink">{{ "home.migrate_title" | t: default: "Already on Datadog or Sentry?" }}</h3>
+          <p class="text-[14px] home-muted">{{ "home.migrate_body" | t: default: "Run monoscope next to it for a week, compare which errors and API changes each one catches, then move your services over." }}</p>
         </div>
         <div class="flex flex-wrap gap-2.5">
-          <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" rel="noopener noreferrer" class="home-btn-secondary" data-tracking="home-migration-call" data-reddit-event="ScheduleDemo">Talk to an engineer</a>
-          <a href="https://app.monoscope.tech/login?screen_hint=signup" class="home-btn-primary" data-tracking="home-start-migration" data-reddit-event="SignUp">Start for free</a>
+          <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" rel="noopener noreferrer" class="home-btn-secondary" data-tracking="home-migration-call" data-reddit-event="ScheduleDemo">{{ "cta.engineer" | t: default: "Talk to an engineer" }}</a>
+          <a href="https://app.monoscope.tech/login?screen_hint=signup" class="home-btn-primary" data-tracking="home-start-migration" data-reddit-event="SignUp">{{ "cta.start" | t: default: "Start for free" }}</a>
         </div>
       </div>
     </div>
@@ -1255,16 +1255,16 @@ security:
     <div class="home-wrap relative z-10 space-y-10">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div class="space-y-2 max-w-2xl">
-          <h2 class="text-[28px] font-medium leading-[1.28] tracking-[-0.015em] home-ink">Estimate what your workload costs.</h2>
-          <p class="text-[15px] home-muted">$29/month covers 20M events. A request with its bodies costs the same as a log line or a span. No host fees, no seat fees, no indexing fees.</p>
+          <h2 class="text-[28px] font-medium leading-[1.28] tracking-[-0.015em] home-ink">{{ "home.price_title" | t: default: "Estimate what your workload costs." }}</h2>
+          <p class="text-[15px] home-muted">{{ "home.price_lead" | t: default: "$29/month covers 20M events. A request with its bodies costs the same as a log line or a span. No host fees, no seat fees, no indexing fees." }}</p>
         </div>
-        <a href="/pricing/" class="home-link">See full pricing <span aria-hidden="true">→</span></a>
+        <a href="{{ "/pricing/" | lang_url }}" class="home-link">{{ "home.price_link" | t: default: "See full pricing" }} <span aria-hidden="true">→</span></a>
       </div>
       {% render "default/components/bill", tracking: "index-pricing-plan" %}
       <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[13.5px] home-muted">
-        <p><span class="home-ink font-medium">Free forever</span> · 10k events/day, no credit card</p>
-        <p>Optional: your own S3 bucket, $199/month</p>
-        <a href="https://github.com/monoscope-tech/monoscope" target="_blank" rel="noopener noreferrer" class="home-link">Self-host for free <span aria-hidden="true">↗</span></a>
+        <p><span class="home-ink font-medium">{{ "home.free" | t: default: "Free forever" }}</span> · {{ "home.free_detail" | t: default: "10k events/day, no credit card" }}</p>
+        <p>{{ "home.byob" | t: default: "Optional: your own S3 bucket, $199/month" }}</p>
+        <a href="https://github.com/monoscope-tech/monoscope" target="_blank" rel="noopener noreferrer" class="home-link">{{ "home.selfhost" | t: default: "Self-host for free" }} <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -1273,8 +1273,8 @@ security:
   <section id="results" class="home-divider py-16 sm:py-24">
     <div class="home-wrap space-y-10">
       <div class="flex flex-wrap items-end justify-between gap-4">
-        <h2 class="text-[28px] font-medium leading-[1.28] tracking-[-0.015em] home-ink">What changed for teams <span class="home-muted">on monoscope</span></h2>
-        <a href="https://www.trustpilot.com/review/apitoolkit.io" target="_blank" rel="noopener noreferrer" class="home-link">View all reviews <span aria-hidden="true">→</span></a>
+        <h2 class="text-[28px] font-medium leading-[1.28] tracking-[-0.015em] home-ink">{{ "home.results_title" | t: default: "What changed for teams" }} <span class="home-muted">{{ "home.results_sub" | t: default: "on monoscope" }}</span></h2>
+        <a href="https://www.trustpilot.com/review/apitoolkit.io" target="_blank" rel="noopener noreferrer" class="home-link">{{ "home.reviews_link" | t: default: "View all reviews" }} <span aria-hidden="true">→</span></a>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 divide-x divide-y lg:divide-y-0 divide-(--lp-tone)/[0.08] rounded-2xl border border-(--lp-tone)/[0.08] home-surface overflow-hidden">
@@ -1282,7 +1282,7 @@ security:
         <div class="p-5 flex flex-col justify-between gap-5">
           <div class="space-y-1">
             <p class="text-2xl font-medium tracking-tight tabular-nums home-ink">{{t.stat}}</p>
-            <p class="text-[13px] leading-snug home-muted">{{t.desc}}</p>
+            <p class="text-[13px] leading-snug home-muted">{{ t.logo | split: "." | first | prepend: "home.testimonials." | append: ".desc" | t: default: t.desc }}</p>
           </div>
           <img class="h-4 w-auto self-start brightness-0 dark:invert opacity-45" src="/assets/img/customers/{{t.logo}}" alt="" loading="lazy" decoding="async">
         </div>
@@ -1290,14 +1290,14 @@ security:
       </div>
 
       <div class="grid md:grid-cols-3 gap-5">
-        {% for t in this.frontmatter.testimonials %}{% unless t.stat %}
+        {% for t in this.frontmatter.testimonials %}{% unless t.stat %}{% assign qk = t.photo | split: "." | first | prepend: "home.testimonials." %}
         <figure class="rounded-2xl border border-(--lp-tone)/[0.08] home-surface p-6 flex flex-col justify-between gap-6">
-          <blockquote class="text-[14.5px] leading-[1.65] home-ink text-pretty">“{{t.quote}}”</blockquote>
+          <blockquote class="text-[14.5px] leading-[1.65] home-ink text-pretty">“{{ qk | append: ".quote" | t: default: t.quote }}”</blockquote>
           <figcaption class="flex items-center gap-3">
             <img class="size-9 rounded-lg grayscale object-cover ring-1 ring-(--lp-tone)/10" src="/assets/img/love/sm/{{t.photo | split: '.' | first}}.webp" width="120" height="120" loading="lazy" decoding="async" alt="{{t.name}}">
             <div>
               <p class="text-[13.5px] font-medium home-ink">{{t.name}}</p>
-              <p class="text-[12px] home-muted">{{t.title}}</p>
+              <p class="text-[12px] home-muted">{{ qk | append: ".title" | t: default: t.title }}</p>
             </div>
           </figcaption>
         </figure>
