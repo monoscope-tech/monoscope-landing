@@ -20,7 +20,7 @@ fit_mono:
   - Necesitas tu telemetría en tu propio bucket o en tus propios servidores, en un formato abierto
 fit_them:
   - Monitoreas una infraestructura grande (redes, bases de datos, seguridad en la nube) con un solo proveedor
-  - Dependes de integraciones específicas de Datadog que tu equipo ya construyó
+  - Dependes de integraciones específicas de Datadog en torno a las cuales tu equipo ya construyó sus flujos
 price_title: Cuánto cuesta el tracing al mes
 price_unit: Hosts / spans
 price_lead: "Cada host envía traces todo el mes. Comparamos monoscope Cloud solo con los cargos por host de APM, antes de cualquier excedente de uso. La retención y las funciones varían."

@@ -18,7 +18,7 @@ plans:
     price_note: incluye 20 M de eventos, después 1 US$ por millón
     bullets: ["Cada evento se conserva, sin muestreo", "Bodies de solicitud y respuesta incluidos", "20 M de datapoints de métricas, después 1 US$ por cada 10 M", "2.000 session replays, después 1 US$ por cada 1.000", "30 días de retención", "Sin cargos por host ni por usuario"]
     addon: { name: "Tu propio bucket de S3", price: "199 US$/mes", note: "Reemplaza la base de 29 US$. Cada evento se escribe en tu bucket como Delta Lake y Parquet abiertos. Retención ilimitada, consultable desde monoscope, DuckDB o Spark." }
-    cta: { label: Comenzar, href: "https://app.monoscope.tech/login?screen_hint=signup", tracking: pricing-plan-cloud, event: SignUp }
+    cta: { label: Empieza ahora, href: "https://app.monoscope.tech/login?screen_hint=signup", tracking: pricing-plan-cloud, event: SignUp }
   - eyebrow: Autoalojado
     name: Ejecútalo en tus servidores
     icon: server
@@ -33,7 +33,7 @@ plan_rows:
   - [Eventos, 10.000 al día, "20 M incluidos, después 1 US$ por millón", "20 M incluidos, después 1 US$ por millón", Ilimitados]
   - [Bodies de solicitud y respuesta, Included, Included, Included, Included]
   - [Datapoints de métricas, "Cuentan dentro de los 10.000 al día", "20 M incluidos, después 1 US$ por cada 10 M", "20 M incluidos, después 1 US$ por cada 10 M", Ilimitados]
-  - [Session replays, "Cuentan dentro de los 10.000 al día", "2.000 incluidas, después 1 US$ por cada 1.000", "2.000 incluidas, después 1 US$ por cada 1.000", Ilimitadas]
+  - [Session replays, "Cuentan dentro de los 10.000 al día", "2.000 incluidos, después 1 US$ por cada 1.000", "2.000 incluidos, después 1 US$ por cada 1.000", Ilimitados]
   - [Retención, 30 días, 30 días, Ilimitada, Tú decides]
   - [Dónde viven tus datos, monoscope Cloud, monoscope Cloud, Tu bucket de S3, Tus servidores]
   - [Miembros del equipo, Solo el dueño del proyecto, Ilimitados, Ilimitados, Ilimitados]
@@ -45,7 +45,7 @@ event_example:
   - ["pedido 8812 creado", línea de log, "log"]
 faqs:
   - q: ¿Qué cuenta como evento?
-    a: "Cada registro de log y cada span es un evento. Una solicitud HTTP entrante o saliente es un span, y sus headers, su body de solicitud y su body de respuesta vienen incluidos. Los datapoints de métricas y las session replays se miden aparte: 20 M de datapoints y 2.000 replays están incluidos, después 1 US$ por cada 10 M de datapoints y 1 US$ por cada 1.000 replays. En el plan Gratis cuentan dentro de los 10.000 eventos al día."
+    a: "Cada registro de log y cada span es un evento. Una solicitud HTTP entrante o saliente es un span, y sus headers, su body de solicitud y su body de respuesta vienen incluidos. Los datapoints de métricas y los session replays se miden aparte: 20 M de datapoints y 2.000 replays están incluidos, después 1 US$ por cada 10 M de datapoints y 1 US$ por cada 1.000 replays. En el plan Gratis cuentan dentro de los 10.000 eventos al día."
   - q: ¿Los bodies de solicitud y respuesta cuestan extra?
     a: No. Una solicitud con un body de respuesta de 40 kB es un evento, igual que una solicitud sin body. Nunca tienes que elegir qué payloads conservar para controlar la factura.
   - q: ¿Qué pasa cuando el plan Gratis supera los 10.000 eventos al día?
@@ -65,5 +65,5 @@ faqs:
   - q: ¿Tienen certificación SOC 2 o ISO 27001?
     a: Todavía no. Firmamos acuerdos de tratamiento de datos (DPA) para el RGPD, el código que maneja tus datos es open source y puedes guardar cada evento en tu propio bucket o en tus propios servidores.
   - q: ¿Hay descuento para startups?
-    a: Sí. Las startups de menos de dos años, con menos de cinco personas y menos de 100.000 US$ levantados, pueden obtener hasta 10.000 US$ de descuento en su primer año. <a href="https://tally.so/r/n9vVkY" target="_blank" rel="noopener noreferrer" class="text-textBrand underline underline-offset-2">Postúlate en 2 minutos</a>.
+    a: Sí. Las startups de menos de dos años, con menos de cinco personas y menos de 100.000 US$ levantados, pueden obtener hasta 10.000 US$ de descuento en su primer año. <a href="https://tally.so/r/n9vVkY" target="_blank" rel="noopener noreferrer" class="text-textBrand underline underline-offset-2">Solicítalo en 2 minutos</a>.
 ---

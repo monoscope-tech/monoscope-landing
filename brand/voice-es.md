@@ -24,12 +24,15 @@ Spanish copy follows `voice.md`; this file only adds what changes in Spanish. St
 | open source | open source | |
 | AI SRE | AI SRE | Product category; "la IA" in running text |
 | error tracking | seguimiento de errores | |
-| session replay | session replay | Product feature name |
+| session replay, replay | session replay, replay | Masculine: "los session replays", "2.000 incluidos" |
+| field redaction | enmascaramiento de campos | Never "redacción" (that means writing) |
+| PR proofs | demostraciones de PR | Ties to "Demuéstralo"; "pruebas" reads as tests |
+| production (as object) | lo que tienes en producción | "mejora producción" without an article is ungrammatical |
 | on-call | guardia | |
 | retention | retención | |
 
 ## Numbers and Money
 
-- Thousands with a period, decimals with a comma: 10.000 eventos, 4,5/5, 31,0×. Four-digit amounts stay ungrouped in running prices (1800 US$ is fine; the calculator follows the browser's `es` locale).
+- Thousands with a period, decimals with a comma: 10.000 eventos, 4,5/5, 31,0×. Group thousands in copy (1.800 US$). The calculator formats with the browser's `es` locale, which leaves four-digit amounts ungrouped (1800 US$); both are correct.
 - Prices stay in US dollars, written after the number: **29 US$**, **1 US$ por millón**, **199 US$/mes**.
 - "20M events" becomes "20 millones de eventos" in sentences and "20 M" in tables and labels; "1B" becomes "1.000 millones".
