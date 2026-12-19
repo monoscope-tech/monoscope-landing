@@ -25,7 +25,7 @@ bill:
   metric_series: "Séries de métricas"
   multiples: "Preços de tabela mensais · múltiplos da fatura do monoscope"
   note_datadog: "<a class=\"underline\" href=\"https://www.datadoghq.com/pricing/?product=apm\">Datadog APM standalone</a> custa US$ 36 por host por mês com cobrança anual, sem Infrastructure Monitoring."
-  note_events: "Cada span e cada exceção reportada separadamente conta como um evento do monoscope. Deixe os erros em zero se as exceções já vêm anexadas aos spans. Conte só os erros que o Sentry aceita depois de filtros e limites de taxa. Conte só os hosts que enviam traces o mês inteiro. A cobrança por host não inclui excedentes de uso nem add-ons. As edições gratuitas têm limites."
+  note_events: "Cada span e cada exceção reportada separadamente conta como um evento do monoscope. Deixe os erros em zero se as exceções já vierem anexadas aos spans. Conte só os erros que o Sentry aceita depois de filtros e limites de taxa. Conte só os hosts que enviam traces o mês inteiro. A cobrança por host não inclui excedentes de uso nem add-ons. As edições gratuitas têm limites."
   note_metrics: "Cada série de métricas envia um ponto por minuto durante 30 dias."
   note_mono: "monoscope Cloud: US$ 29 incluem 20 mi de eventos, 20 mi de datapoints de métricas e 2.000 sessões de replay; depois, US$ 1 por milhão de eventos, US$ 1 a cada 10 milhões de datapoints e US$ 1 a cada 1.000 sessões. Todo o resto está incluído."
   note_sentry: "<a class=\"underline\" href=\"https://sentry.io/pricing/\">Sentry Team</a> começa em US$ 29 por mês com cobrança mensal e inclui 50.000 erros, 5 mi de spans e 50 replays. Para o restante, aplicamos as <a class=\"underline\" href=\"https://docs.sentry.io/pricing/\">faixas pay-as-you-go</a>."
@@ -45,7 +45,7 @@ bullets:
     title: "Pergunte no Slack"
   catch-silent-failures:
     body: "Detecte campos ausentes e mudanças incompatíveis mesmo quando as APIs retornam 200 OK."
-    title: "Pegue falhas silenciosas"
+    title: "Detecte falhas silenciosas"
   continuously-improve-performance:
     body: "Encontre endpoints lentos e consultas caras, e receba sugestões de correção."
     title: "Melhore a performance continuamente"
@@ -65,7 +65,7 @@ bullets:
     body: "Compare capturas de tela, gravações e respostas de API entre as duas revisões."
     title: "Veja o antes e o depois"
   verify-the-fix:
-    body: "Reproduza a falha e veja se o seu pull request resolve."
+    body: "Reproduza a falha e veja se o seu pull request resolve o problema."
     title: "Verifique a correção"
 close:
   lead: "Comece grátis com 10.000 eventos por dia, ou hospede o servidor open source na sua própria infraestrutura."
@@ -165,8 +165,8 @@ home:
   agents_label: "Como conectar"
   agents_title: "Dê contexto de produção ao seu agente de código."
   byob: "Opcional: seu próprio bucket S3, US$ 199/mês"
-  cap_sub: "cada sinal da produção."
-  cap_title: "Um data lake para"
+  cap_sub: "todos os sinais da produção."
+  cap_title: "Um só data lake para"
   capabilities:
     alerts:
       alt: "O monoscope reporta no Slack uma mudança incompatível na API de um fornecedor, com links para o PR #491 e as 41 requisições afetadas."
@@ -211,13 +211,13 @@ home:
   ctx_body: "Body da resposta"
   ctx_diff: "Body da resposta · antes / depois das 07:52"
   ctx_example: "Investigação de exemplo"
-  ctx_kept: "Só 3 de 41 falhas foram mantidas."
+  ctx_kept: "Só 3 das 41 falhas foram mantidas."
   ctx_lead: "O monoscope guarda requisições e respostas de API ao lado dos seus logs e traces, para que você e sua IA investiguem com todo o contexto."
   ctx_lost: "Histórico anterior perdido"
   ctx_missing_payloads: "Payloads ausentes"
-  ctx_missing_since: "ausente desde 07:52"
+  ctx_missing_since: "ausente desde as 07:52"
   ctx_pr: "O monoscope abriu o PR #491"
-  ctx_pr_body: "Usa um fallback quando o <code class=\"font-mono text-[12.5px] home-ink\">tracking_id</code> está ausente, pronto para revisão."
+  ctx_pr_body: "Fallback quando o <code class=\"font-mono text-[12.5px] home-ink\">tracking_id</code> está ausente. Pronto para revisão."
   ctx_retention: "Retenção curta"
   ctx_sampled: "Requisições amostradas"
   ctx_scenario: "Um serviço de frete retorna 200 OK, mas deixa de fora o <code class=\"font-mono home-ink\">tracking_id</code>. 41 pedidos estão travados."
@@ -231,7 +231,7 @@ home:
   free_detail: "10.000 eventos/dia, sem cartão de crédito"
   free_note: "10.000 eventos/dia grátis · Sem cartão de crédito"
   hide: "Ocultar resultados"
-  lead: "Pegue problemas, verifique PRs e melhore continuamente o que está em produção com um AI SRE e um data lake de observabilidade."
+  lead: "Detecte problemas, verifique PRs e melhore continuamente o que está em produção com um AI SRE e um data lake de observabilidade."
   migrate_body: "Rode o monoscope ao lado dele por uma semana, compare quais erros e mudanças de API cada um detecta e depois migre seus serviços."
   migrate_title: "Já usa Datadog ou Sentry?"
   next_screen: "Próxima tela do produto"
@@ -270,11 +270,11 @@ home:
   results_title: "O que mudou para os times"
   reviews:
     joshua:
-      quote: "Tivemos um incidente grave, e o nosso suporte técnico conseguiu ver pelo monoscope qual parceiro de integração era o responsável e agir sem precisar da ajuda do time de engenharia."
+      quote: "Tivemos um incidente grave, e o nosso suporte técnico conseguiu ver pelo monoscope qual parceiro de integração terceirizado era o responsável e agir sem precisar da ajuda do time de engenharia."
       title: "CEO da Platnova"
     sebastian_zwach:
       quote: "Onboarding fácil, e eles adicionaram uma integração só para o nosso caso de uso. Obrigado de novo! Antes não tínhamos visibilidade da carga da nossa API, e isso ajuda muito."
-      title: "fundador da Neorent GmbH"
+      title: "Fundador da Neorent GmbH"
   reviews_link: "Ver todas as avaliações"
   routine:
     audit-third-party-api-shapes: "Auditar o formato de APIs de terceiros"
@@ -282,11 +282,11 @@ home:
     check-new-errors-every-5-minutes: "Verificar novos erros a cada 5 minutos"
     compare-deploy-error-rates: "Comparar taxas de erro entre deploys"
     diff-latency-after-every-deploy: "Comparar a latência após cada deploy"
-    flag-new-500s-in-incidents: "Sinalizar novos 500 em #incidents"
+    flag-new-500s-in-incidents: "Sinalizar novos erros 500 em #incidents"
     open-a-pr-for-slow-sql-queries: "Abrir um PR para consultas SQL lentas"
     send-09-00-on-call-briefing-to-slack: "Enviar o resumo de plantão das 09:00 para o Slack"
     track-stuck-orders-and-jobs: "Acompanhar pedidos e jobs travados"
-    triage-overnight-log-spikes: "Triar picos de logs da madrugada"
+    triage-overnight-log-spikes: "Fazer a triagem dos picos de log da madrugada"
     verify-fixes-against-live-traffic: "Verificar correções com tráfego real"
     watch-p99-on-checkout: "Vigiar o p99 do checkout"
   routines: "Rotinas"
@@ -305,13 +305,13 @@ home:
       lead: "Deixe seu AI SRE investigar a falha, rastrear até o seu código e abrir um pull request para você revisar."
       link_label: "Revisões com IA, rotinas e Slack"
       sub_heading: "Resolução automatizada"
-      title: "Transforme problemas em produção em pull requests."
+      title: "Transforme problemas de produção em pull requests."
     know:
       eyebrow: "Descubra o que aconteceu"
       lead: "Mantenha cada requisição e resposta, sem amostragem, ao lado dos seus logs, traces e métricas. Receba alertas de novos erros, endpoints lentos e mudanças incompatíveis em APIs."
       link_label: "Veja como funciona o rastreamento de erros"
       sub_heading: "Evidência sem amostragem"
-      title: "Pegue problemas antes dos seus clientes."
+      title: "Encontre os problemas antes dos seus clientes."
     prove:
       code_label: "Peça uma prova no GitHub"
       eyebrow: "Comprove"
@@ -324,7 +324,7 @@ home:
       body: "Os SDKs removem campos sensíveis antes que os dados saiam da sua aplicação."
       title: "Mascaramento de campos"
     gdpr-eu-hosting:
-      body: "Mantenha a telemetria na UE. DPA disponível sob pedido."
+      body: "Mantenha a telemetria na UE. DPA disponível mediante solicitação."
       title: "GDPR e hospedagem na UE"
     open-source:
       body: "Revise o código-fonte sob a licença AGPL-3.0."
@@ -378,7 +378,7 @@ home:
       title: "CTO da Grovepay"
     larrison_morrison:
       quote: "Tínhamos uma grande atualização planejada para o nosso app iOS/Android. Depois de adicionar o monoscope ao nosso app Laravel, conseguimos ver cada nova rota e requisição. Isso deu a mim e ao time de desenvolvimento total confiança de que as mudanças não estavam afetando os usuários: foi o rollout mais tranquilo e menos estressante que já fizemos."
-      title: "fundador da Community Fluency"
+      title: "Fundador da Community Fluency"
     partna:
       desc: "recuperação do sistema mais rápida"
     payfonte:
@@ -401,7 +401,7 @@ menu:
   product: "Produto"
   resources: "Recursos"
 meta:
-  description: "monoscope é observabilidade open source com um AI SRE integrado. Cada erro, log, trace e métrica vem com a requisição exata que o causou, e a IA investiga, abre a correção e responde no Slack."
+  description: "O monoscope é uma plataforma de observabilidade open source com um AI SRE integrado. Cada erro, log, trace e métrica vem com a requisição exata que o causou, e a IA investiga, abre a correção e responde no Slack."
 nav:
   ai-sre:
     description: "Respostas no Slack baseadas na requisição"
@@ -448,7 +448,7 @@ nav:
     description: "Conversas de agentes com tokens e custo"
     title: "Observabilidade de LLM"
   log-management:
-    description: "Cada log ligado à sua requisição"
+    description: "Cada log ligado à requisição que o gerou"
     title: "Gestão de logs"
   login: "Entrar"
   logs-traces:
@@ -462,7 +462,7 @@ nav:
     description: "Logs, traces e métricas via OTLP"
     title: "OpenTelemetry"
   platform-guides:
-    description: "Aprenda a navegar pela plataforma"
+    description: "Tudo o que você precisa para navegar pela plataforma"
     title: "Guias da plataforma"
   real-user-monitoring:
     description: "Web Vitals e erros ligados ao backend"
@@ -477,7 +477,7 @@ nav:
     description: "Reproduza sessões ao lado das requisições com falha"
     title: "Session replay"
   software-factory:
-    description: "Conecta-se aos seus agentes de código ou roda o próprio ciclo"
+    description: "Conecta-se aos seus agentes de código ou roda um ciclo próprio"
     title: "Software factory"
   star: "Star"
   uptime-monitoring:
@@ -490,7 +490,7 @@ nav:
     description: "Parquet aberto no seu bucket S3"
     title: "Seu próprio bucket"
 preview:
-  alert: "<strong>Mudança incompatível na API de um fornecedor.</strong> Desde 07:52, <code>POST /v1/shipments</code> omite <code>tracking_id</code>, mas continua retornando <code>200</code>. 41 envios estão travados, então abri uma correção."
+  alert: "<strong>Mudança incompatível na API de um fornecedor.</strong> Desde as 07:52, <code>POST /v1/shipments</code> omite <code>tracking_id</code>, mas continua retornando <code>200</code>. 41 envios estão travados, então abri uma correção."
   open_pr: "Abrir PR #491"
   view_requests: "Ver as 41 requisições"
 pricing:

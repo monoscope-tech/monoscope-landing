@@ -165,8 +165,8 @@ home:
   agents_label: "Cómo conectarlo"
   agents_title: "Dale contexto de producción a tu agente de código."
   byob: "Opcional: tu propio bucket de S3, 199 US$/mes"
-  cap_sub: "cada señal de producción."
-  cap_title: "Un data lake para"
+  cap_sub: "todas las señales de producción."
+  cap_title: "Un solo data lake para"
   capabilities:
     alerts:
       alt: "monoscope reporta en Slack un cambio incompatible en la API de un proveedor y enlaza el PR #491 y las 41 solicitudes afectadas."
@@ -217,7 +217,7 @@ home:
   ctx_missing_payloads: "Payloads faltantes"
   ctx_missing_since: "falta desde las 07:52"
   ctx_pr: "monoscope abrió el PR #491"
-  ctx_pr_body: "Usa un fallback cuando falta <code class=\"font-mono text-[12.5px] home-ink\">tracking_id</code>, listo para revisar."
+  ctx_pr_body: "Fallback cuando falta <code class=\"font-mono text-[12.5px] home-ink\">tracking_id</code>. Listo para revisar."
   ctx_retention: "Retención corta"
   ctx_sampled: "Solicitudes muestreadas"
   ctx_scenario: "Un servicio de envíos responde 200 OK pero omite <code class=\"font-mono home-ink\">tracking_id</code>. 41 pedidos están atascados."
@@ -274,7 +274,7 @@ home:
       title: "CEO de Platnova"
     sebastian_zwach:
       quote: "Onboarding fácil, y agregaron una integración solo para nuestro caso de uso. ¡Gracias otra vez! Antes no teníamos visibilidad de la carga de nuestra API y esto nos ayuda muchísimo."
-      title: "fundador de Neorent GmbH"
+      title: "Fundador de Neorent GmbH"
   reviews_link: "Ver todas las reseñas"
   routine:
     audit-third-party-api-shapes: "Audita la forma de las APIs de terceros"
@@ -378,7 +378,7 @@ home:
       title: "CTO de Grovepay"
     larrison_morrison:
       quote: "Teníamos planeada una actualización grande de nuestra app de iOS/Android. Después de agregar monoscope a nuestra app de Laravel, pudimos ver cada ruta y cada solicitud nueva. Nos dio, a mí y al equipo de desarrollo, la confianza total de que nuestros cambios no estaban afectando a los usuarios: el lanzamiento más tranquilo y menos estresante que hemos hecho."
-      title: "fundador de Community Fluency"
+      title: "Fundador de Community Fluency"
     partna:
       desc: "recuperación del sistema más rápida"
     payfonte:
@@ -401,7 +401,7 @@ menu:
   product: "Producto"
   resources: "Recursos"
 meta:
-  description: "monoscope es observabilidad open source con un AI SRE integrado. Cada error, log, trace y métrica llega con la solicitud exacta que lo causó, y la IA investiga, abre la corrección y responde en Slack."
+  description: "monoscope es una plataforma de observabilidad open source con un AI SRE integrado. Cada error, log, trace y métrica llega con la solicitud exacta que lo causó, y la IA investiga, abre la corrección y responde en Slack."
 nav:
   ai-sre:
     description: "Respuestas en Slack respaldadas por la solicitud"
@@ -462,7 +462,7 @@ nav:
     description: "Logs, traces y métricas por OTLP"
     title: "OpenTelemetry"
   platform-guides:
-    description: "Aprende a moverte por la plataforma"
+    description: "Todo lo que necesitas para moverte por la plataforma"
     title: "Guías de la plataforma"
   real-user-monitoring:
     description: "Web Vitals y errores vinculados al backend"
