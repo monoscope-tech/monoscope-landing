@@ -22,7 +22,7 @@ sections:
   - id: query
     eyebrow: "Uma linguagem de consulta"
     title: "Pergunte em linguagem natural, ou escreva a consulta"
-    lead: "Digite o que você procura e o monoscope escreve o KQL para você. Edite, ou escreva a sua. A mesma consulta roda no Explorer, nos widgets de dashboard, nos monitores, na CLI e no servidor MCP."
+    lead: "Digite o que você procura e o monoscope escreve o KQL para você. Edite-o ou escreva a sua própria consulta. A mesma consulta roda no Explorer, nos widgets de dashboard, nos monitores, na CLI e no servidor MCP."
     bullets:
       - title: "Linguagem natural na entrada, KQL na saída"
         body: "“erros do product-catalog desde o deploy” vira uma consulta que você pode ler e alterar."

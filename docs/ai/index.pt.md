@@ -24,7 +24,7 @@ title: IA
   <a href="/docs/ai/routines/">
     <span class="label">Revisões agendadas</span>
     <span class="name">Rotinas</span>
-    <span class="when">Revisões prontas, como regressões de erros, quedas de tráfego e passagens de plantão, ou o seu próprio prompt. Cada uma roda em um agendamento e publica o que encontra.</span>
+    <span class="when">Revisões prontas, como regressões de erros, quedas de tráfego e passagens de plantão, ou o seu próprio prompt. Cada uma roda de forma agendada e publica o que encontra.</span>
     <span class="footer">Adicione uma rotina <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
   </a>
 </div>

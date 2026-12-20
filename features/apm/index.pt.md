@@ -21,7 +21,7 @@ sections:
   - id: slow-request
     eyebrow: "A requisição lenta"
     title: "Da linha de p95 à requisição que a definiu"
-    lead: "Cada endpoint lista seus traces mais lentos. Abra um e você vê para onde foram 3,4 segundos, span por span, com o body da requisição e da resposta que a deixou lenta."
+    lead: "Cada endpoint lista seus traces mais lentos. Abra um e você vê para onde foram 3,4 segundos, span por span, com os bodies de requisição e resposta que a deixaram lenta."
     bullets:
       - title: "Cascata por requisição"
         body: "Cada span entre serviços, com consultas ao banco, retries e chamadas de saída em ordem."
@@ -43,7 +43,7 @@ sections:
         body: "A mesma consulta lenta em milhares de requisições é uma única issue com uma contagem."
   - id: ai
     eyebrow: "AI SRE"
-    title: "Regressões encontradas antes de o dashboard ser aberto"
+    title: "Regressões encontradas antes de você abrir o dashboard"
     lead: "As rotinas comparam cada hora com a sua linha de base e publicam no Slack quando algo ficou mais lento, com as consultas e os traces por trás da descoberta. Ficam em silêncio quando não há nada relevante."
     bullets:
       - title: "Slow endpoint watch"

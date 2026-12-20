@@ -21,7 +21,7 @@ sections:
   - id: containers
     eyebrow: "Contenedores y Kubernetes"
     title: "Contenedores medidos contra sus límites"
-    lead: "La página Containers muestra el CPU y la memoria de cada contenedor en ejecución como porcentaje de su límite, y su número de reinicios. La página Kubernetes lista clústeres, namespaces, nodos y otros recursos con su estado."
+    lead: "La página Containers muestra la CPU y la memoria de cada contenedor en ejecución como porcentaje de su límite, y su número de reinicios. La página Kubernetes lista clústeres, namespaces, nodos y otros recursos con su estado."
     bullets:
       - title: "Uso frente al límite"
         body: "El porcentaje usado del límite de CPU y memoria, así que un pod cerca de su límite de memoria se ve antes del OOM kill."
@@ -63,5 +63,5 @@ faqs:
   - q: "¿Hay un dashboard de Kafka?"
     a: "No, no hay plantilla de Kafka. La guía de Kafka envía métricas de brokers, topics y consumer groups, y logs de los brokers, que puedes graficar y usar en alertas con KQL."
   - q: "¿Puedo monitorear servidores en una red privada?"
-    a: "Sí. Ejecuta el OpenTelemetry Collector dentro de la red y envía a monoscope por OTLP. El scraping de Prometheus desde monoscope necesita un endpoint al que pueda llegar."
+    a: "Sí. Ejecuta el OpenTelemetry Collector dentro de la red y este envía los datos a monoscope por OTLP. El scraping de Prometheus desde monoscope necesita un endpoint al que pueda llegar."
 ---

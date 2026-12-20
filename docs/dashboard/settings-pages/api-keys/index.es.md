@@ -9,7 +9,7 @@ title: API Keys
 Una API key conecta tus servicios con un proyecto de monoscope. Tus SDK y el OpenTelemetry Collector la envían junto con la telemetría, y la [CLI](/docs/ai/cli/), el [servidor MCP](/docs/ai/mcp/) y la [API REST](/docs/api-reference/) la usan para autenticarse. Abre **Settings** → **API Keys**.
 
 ```=html
-{% render "docs/components/shot", name: "settings-api-keys", alt: "The API keys page with the title, creation date and masked value of each key" %}
+{% render "docs/components/shot", name: "settings-api-keys", alt: "La página API Keys con el título, la fecha de creación y el valor enmascarado de cada clave" %}
 ```
 
 Una persona con rol de editor o admin del proyecto puede crear, mostrar y gestionar API keys.

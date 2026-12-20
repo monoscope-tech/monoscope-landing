@@ -7,7 +7,7 @@ title: IA
 # La IA en monoscope
 
 ```=html
-<p class="text-lg text-textWeak mt-3 max-w-2xl">La IA de monoscope investiga incidentes dentro de la app y ejecuta revisiones programadas de tu proyecto. Los agentes de programación acceden a los mismos datos mediante la CLI, las skills y un servidor MCP alojado.</p>
+<p class="text-lg text-textWeak mt-3 max-w-2xl">La IA de monoscope investiga incidentes dentro de la app y ejecuta revisiones programadas de tu proyecto. Los agentes de código acceden a los mismos datos mediante la CLI, las skills y un servidor MCP alojado.</p>
 ```
 
 {#In-the-App}
@@ -36,7 +36,7 @@ title: IA
 Las [revisiones de impacto en producción](/docs/ai/impact-reviews/) conectan un pull request de GitHub con la telemetría de producción de sus servicios mapeados. Las [demostraciones](/docs/ai/proofs/) registran el comportamiento en la merge base y en el head, con comandos, interacciones en el navegador y huecos de cobertura explícitos.
 
 {#In-Your-Coding-Agent}
-## En tu agente de programación
+## En tu agente de código
 
 ```=html
 <div class="surface-chooser surface-chooser--equal not-prose">

@@ -1,6 +1,6 @@
 ---
 sourceHash: 1d9b4243858a55af3dccc2a7ebf7df10b918021b
-title: "Produit : un AI SRE sur une observabilité qui conserve la requête"
+title: "Produit : un AI SRE adossé à une observabilité qui conserve la requête"
 description: 'monoscope conserve chaque requête et chaque réponse d’API à côté de vos logs, traces et métriques, et son AI SRE lit cet historique pour enquêter et ouvrir le correctif.'
 eyebrow: Produit
 h1: L’AI SRE qui conserve ses propres preuves
@@ -35,7 +35,7 @@ sections:
   - id: session-replay
     eyebrow: Prouvez-le · Session replay
     title: 'L’écran du client, et la requête derrière'
-    lead: 'Rejouez la session au moment où elle a cassé, avec le toast d’erreur et la console, puis passez directement à la requête backend qu’elle a déclenchée.'
+    lead: 'Rejouez la session au moment où ça a cassé, avec le toast d’erreur et la console, puis passez directement à la requête backend qu’elle a déclenchée.'
     link_label: Session replay
   - id: byob-s3
     eyebrow: Prouvez-le · Votre propre bucket
@@ -53,5 +53,5 @@ faqs:
   - q: "Êtes-vous certifiés SOC 2 ?"
     a: 'Notre audit SOC 2 Type II est en cours. Suivez-le dans notre <a href="https://trust.inc/monoscope" target="_blank" rel="noopener noreferrer" class="text-textBrand underline underline-offset-2">Trust Center</a>. En attendant, nous signons des DPA, hébergeons dans l’UE, masquons les données dans le SDK avant qu’elles quittent votre application, et le code qui traite vos données est open source.'
   - q: "Dois-je d’abord remplacer mes outils actuels ?"
-    a: 'Non. Pointez un exportateur OpenTelemetry vers monoscope, faites-le tourner à côté de Datadog ou Sentry pendant une ou deux semaines, et comparez ce que chacun détecte.'
+    a: 'Non. Pointez un exporter OpenTelemetry vers monoscope, faites-le tourner à côté de Datadog ou Sentry pendant une ou deux semaines, et comparez ce que chacun détecte.'
 ---

@@ -249,7 +249,7 @@ $app->run();
 ```
 
 {#Error-Reporting}
-## Relatório de erros
+## Reporte de erros
 
 O monoscope rastreia e reporta erros não tratados, problemas de API e anomalias na sua aplicação. Isso liga o contexto do backend a cada requisição de cliente que falha.
 
@@ -287,7 +287,7 @@ $app->run();
 {#Monitoring-Outgoing-Requests}
 ## Monitoramento de requisições de saída
 
-Requisições de saída são as chamadas a APIs externas que a sua API faz. Por padrão, o monoscope monitora todas as requisições que a sua aplicação faz, e elas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [API Catalog](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
+Requisições de saída são as chamadas a APIs externas que a sua API faz. Por padrão, o monoscope monitora todas as requisições que a sua aplicação faz, e elas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
 
 Para monitorar as requisições HTTP de saída da sua aplicação, chame o método `observeGuzzle` da classe `APIToolkitSlim` com o `$request` e um array `$options`:
 

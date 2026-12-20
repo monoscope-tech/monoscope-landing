@@ -64,7 +64,7 @@ sections:
   - id: skills
     eyebrow: Skills
     title: Des playbooks pour les tâches que vous répétez
-    lead: 'Les skills monoscope donnent à Copilot un playbook pour chaque tâche. Elles pilotent la CLI monoscope dans votre shell, donc les mêmes étapes fonctionnent en CI et via SSH.'
+    lead: 'Les skills monoscope donnent à Copilot un playbook pour chaque tâche. Ils pilotent la CLI monoscope dans votre shell, donc les mêmes étapes fonctionnent en CI et via SSH.'
     link_label: Référence des skills
     code_label: terminal
     bullets:
@@ -75,7 +75,7 @@ sections:
       - title: Gérer
         body: "« Préviens-moi quand les erreurs du checkout dépassent 50. » Écrit les monitors et les dashboards sous forme de code que vous pouvez garder dans le dépôt."
       - title: Instrumenter
-        body: "« Ajoute du tracing à cette app. » Ajoute OpenTelemetry et pointe l’exportateur vers monoscope."
+        body: "« Ajoute du tracing à cette app. » Ajoute OpenTelemetry et pointe l’exporter vers monoscope."
 faqs:
   - q: "De quoi GitHub Copilot a-t-il besoin ?"
     a: 'D’un projet monoscope qui reçoit des données, et d’une clé d’API créée dans Settings → API Keys. La configuration tient en un fichier.'

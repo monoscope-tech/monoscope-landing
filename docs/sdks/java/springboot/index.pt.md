@@ -239,7 +239,7 @@ apitoolkit.redactResponseBody=$.users[*].email,$.users[*].credit_card
 ```
 
 {#Error-Reporting}
-## Relatório de erros
+## Reporte de erros
 
 Com o monoscope, você rastreia e reporta erros não tratados ou não capturados, problemas de API e anomalias em diferentes partes da sua aplicação. Isso ajuda a associar mais detalhes e contexto do seu backend a qualquer requisição de cliente que falhar.
 
@@ -281,7 +281,7 @@ public class DemoApplication {
 {#Monitoring-Outgoing-Requests}
 ## Monitoramento de requisições de saída
 
-Requisições de saída são as chamadas a APIs externas que a sua API faz. Por padrão, o monoscope monitora todas as requisições feitas a partir da sua aplicação, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [API Catalog](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
+Requisições de saída são as chamadas a APIs externas que a sua API faz. Por padrão, o monoscope monitora todas as requisições feitas a partir da sua aplicação, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
 
 Para monitorar requisições de saída feitas com o cliente HTTP do Apache, use a classe `ObserveRequest`. Crie uma instância e chame `createHttpClient()` com a `request` atual e um padrão de caminho de URL opcional (para URLs com parâmetros de caminho):
 

@@ -221,7 +221,7 @@ Um counter é uma métrica que só aumenta, como o número total de requisiçõe
 {#CORS-Cross-Origin-Resource-Sharing}
 ## CORS (Cross-Origin Resource Sharing)
 
-CORS é um mecanismo que permite que recursos (como fontes, imagens e scripts) de uma página web sejam pedidos a outro domínio, fora do domínio de origem do recurso. O CORS é usado para impedir que páginas web façam requisições cross-origin não autorizadas e garante que os recursos só sejam acessados por origens confiáveis.
+CORS é um mecanismo que permite que recursos (como fontes, imagens e scripts) de uma página web sejam requisitados de outro domínio, fora do domínio de origem do recurso. O CORS é usado para impedir que páginas web façam requisições cross-origin não autorizadas e garante que os recursos só sejam acessados por origens confiáveis.
 
 {#CRUD-Operations}
 ## Operações CRUD

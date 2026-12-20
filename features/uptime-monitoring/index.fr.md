@@ -51,7 +51,7 @@ sections:
     link_label: Publier une page de statut
     bullets:
       - title: Des monitors de requête aussi
-        body: 'Les monitors de requête surveillent n’importe quel résultat KQL, avec des seuils d’avertissement, d’alerte et de rétablissement et des notifications répétées toutes les 10 minutes à toutes les 24 heures.'
+        body: 'Les monitors de requête surveillent n’importe quel résultat KQL, avec des seuils d’avertissement, d’alerte et de rétablissement et des notifications répétées de toutes les 10 minutes à toutes les 24 heures.'
       - title: Pages publiques ou internes
         body: Une page de statut publique se trouve sur /status/your-slug. Une page interne n’est visible que des membres du projet.
       - title: Les composants que vous choisissez
@@ -59,7 +59,7 @@ sections:
 faqs:
   - q: "Qu’est-ce qui compte comme une indisponibilité ?"
     a: 'Une sonde échoue quand la requête n’aboutit pas, que le code de statut n’est pas celui attendu ou que le body ne contient pas le texte défini. Deux sondes en échec d’affilée ouvrent une issue d’indisponibilité.'
-  - q: "Puis-je vérifier un endpoint d’API qui demande un token ?"
+  - q: "Puis-je vérifier un endpoint d’API qui demande un jeton ?"
     a: 'Oui. Chaque check peut envoyer sa propre méthode, ses propres en-têtes et son propre body, donc un POST avec un en-tête Authorization fonctionne. L’URL doit être accessible depuis l’internet public.'
   - q: "Puis-je chercher du texte dans une réponse HEAD ?"
     a: 'Non. Une réponse HEAD n’a pas de body, donc utilisez GET quand le check a besoin de Response contains.'

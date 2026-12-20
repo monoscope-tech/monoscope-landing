@@ -56,7 +56,7 @@ sections:
         body: Les revues ne bloquent jamais un merge. Activez-les dépôt par dépôt et choisissez si les preuves s’affichent sur GitHub.
     github_review:
       title: Simplifier le handler de webhook Acme
-      finding: "La nouvelle garde sort tôt quand <code>tracking_id</code> est absent, ce qui manquait dans 3 % des réponses d’acme-logistics cette semaine."
+      finding: "La nouvelle garde sort immédiatement quand <code>tracking_id</code> est absent, ce qui était le cas de 3 % des réponses d’acme-logistics cette semaine."
       verdict: À vérifier
       next_check: Rejouez une de ces réponses sur cette branche.
   - id: slack
@@ -65,9 +65,9 @@ sections:
     lead: "« Des commandes sont bloquées depuis ce matin. Acme a changé quelque chose ? » monoscope répond dans le fil à partir de vos logs, traces, métriques, requêtes stockées et déploiements, avec un graphique et des liens vers les requêtes utilisées. Les questions suivantes gardent le contexte."
     bullets:
       - title: Part de l’alerte
-        body: 'Répondez dans le fil d’une alerte et il enquête sur cet incident, avec des preuves déjà ciblées.'
+        body: 'Répondez dans le fil d’une alerte et il enquête sur cet incident, avec des preuves déjà centrées sur cet incident.'
       - title: Montre son raisonnement
-        body: Une checklist de progression dans le fil affiche chaque requête au moment où elle s’exécute. Arrêtez-le quand vous voulez.
+        body: Une checklist de progression dans le fil affiche chaque requête au moment où elle s’exécute. Arrêtez l’enquête quand vous voulez.
       - title: Réservé aux membres de votre projet
         body: 'Les identités Slack sont liées aux comptes monoscope, et chaque question est vérifiée par rapport aux membres du projet.'
   - id: agents
@@ -82,7 +82,7 @@ sections:
       - title: Une CLI qui répond en JSON
         body: 'Un seul binaire. Quand la sortie passe par un pipe, elle bascule en JSON au format stable, pour que scripts et agents analysent toujours la même chose.'
       - title: Skills Claude Code
-        body: 'Enquêter sur un incident, trier l’astreinte, gérer les monitors et ajouter de l’instrumentation, dans Claude Code ou Codex.'
+        body: 'Enquêter sur un incident, trier les alertes d’astreinte, gérer les monitors et ajouter de l’instrumentation, dans Claude Code ou Codex.'
 faqs:
   - q: "L’IA modifie-t-elle la production toute seule ?"
     a: 'Non. Les correctifs arrivent sous forme de pull requests qui passent par votre relecture et votre CI. Les routines ne peuvent pas agir sauf si vous autorisez des actions pour cette routine, et ses revues de pull requests se limitent à des commentaires. Votre relecture et votre CI décident de ce qui part en production.'
@@ -91,9 +91,9 @@ faqs:
   - q: "Est-ce de l’AIOps, ou de l’analyse de cause racine par IA ?"
     a: "Il prend en charge la partie cause racine. Chaque nouvelle erreur reçoit une cause racine rédigée et une catégorie, et une enquête cite les requêtes, traces, logs et déploiements utilisés. Puis il ouvre une pull request avec le correctif. Il ne remplace pas votre processus d’incident ; il lui apporte des preuves."
   - q: "Ai-je besoin de votre SDK, ou OpenTelemetry suffit-il ?"
-    a: 'N’importe quel exportateur OpenTelemetry fonctionne pour les logs, les traces et les métriques. Les bodies de requête et de réponse viennent des SDK monoscope, qui masquent les champs que vous listez avant que quoi que ce soit ne quitte votre application.'
+    a: 'N’importe quel exporter OpenTelemetry fonctionne pour les logs, les traces et les métriques. Les bodies de requête et de réponse viennent des SDK monoscope, qui masquent les champs que vous listez avant que quoi que ce soit ne quitte votre application.'
   - q: "Peut-il lire notre code ?"
     a: 'Seulement les dépôts que vous liez. Il lit le code source au commit exact qui a été déployé, vos runbooks et vos déploiements GitHub, donc sa réponse correspond au code qui a tourné.'
   - q: "Dois-je d’abord quitter Datadog ?"
-    a: 'Non. Faites tourner monoscope à côté pendant une ou deux semaines et comparez ce que chacun détecte. Nous vous aidons à migrer exportateurs, dashboards et monitors quand vous êtes prêt.'
+    a: 'Non. Faites tourner monoscope à côté pendant une ou deux semaines et comparez ce que chacun détecte. Nous vous aidons à migrer exporters, dashboards et monitors quand vous êtes prêt.'
 ---

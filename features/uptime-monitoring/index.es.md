@@ -14,7 +14,7 @@ sections:
       - title: "Cada 1, 5, 15 o 60 minutos"
         body: "El intervalo se define por check. Pausar un check conserva su historial."
       - title: "Dos fallos, un issue"
-        body: "Un sondeo fallido es un parpadeo. Dos seguidos abren un issue de caída, y el siguiente sondeo exitoso lo resuelve."
+        body: "Un sondeo fallido es un fallo puntual. Dos seguidos abren un issue de caída, y el siguiente sondeo exitoso lo resuelve."
       - title: "Desde las ubicaciones que elijas"
         body: "Los checks se ejecutan por defecto desde la región del despliegue, o desde cualquier ubicación de sondeo que tenga un worker."
     link_label: "Agrega un check de uptime"
@@ -42,7 +42,7 @@ sections:
         body: "monitor.slug nombra el monitor y monitor.status indica ok o error. Cualquier SDK de OpenTelemetry puede enviarlos."
       - title: "La misma ruta de alertas"
         body: "Las ejecuciones que faltan notifican a los mismos equipos y canales que tus otros monitores."
-    code_label: "Node.js · repórtate al final de un job"
+    code_label: "Node.js · reporte al final de un job"
     link_label: "Configura un monitor de cron"
   - id: alerts
     eyebrow: "Alertas y páginas de estado"

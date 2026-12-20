@@ -75,7 +75,7 @@ sections:
       - title: Gérer
         body: "« Préviens-moi quand les erreurs du checkout dépassent 50. » Écrit les monitors et les dashboards sous forme de code que vous pouvez garder dans le dépôt."
       - title: Instrumenter
-        body: "« Ajoute du tracing à cette app. » Ajoute OpenTelemetry et pointe l’exportateur vers monoscope."
+        body: "« Ajoute du tracing à cette app. » Ajoute OpenTelemetry et pointe l’exporter vers monoscope."
 faqs:
   - q: "De quoi Claude Code a-t-il besoin ?"
     a: 'D’un projet monoscope qui reçoit des données, et d’une clé d’API créée dans Settings → API Keys. La configuration tient en une commande.'

@@ -11,7 +11,7 @@ sections:
   - id: receipt
     eyebrow: "El comprobante"
     title: "Meses después, sigues teniendo lo que enviaste"
-    lead: "Un proveedor respondió 200 OK y nunca envió el pedido. Un cliente tenía la solicitud y la respuesta, con fecha y hora, en su propio bucket, y lo llevó a juicio. Una retención de treinta días las habría borrado."
+    lead: "Un proveedor respondió 200 OK y nunca envió el pedido. Un cliente tenía la solicitud y la respuesta, con fecha y hora, en su propio bucket, y los presentó en un juicio. Una retención de treinta días las habría borrado."
     bullets:
       - title: "Retención ilimitada"
         body: "Los datos se quedan hasta que los borres. Define reglas de ciclo de vida en S3 si quieres un límite."

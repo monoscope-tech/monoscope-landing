@@ -7,7 +7,7 @@ h1: La boucle qualité de votre software factory
 pitch: "Branchez monoscope sur les agents de code que vous utilisez déjà, pour qu’ils lisent la production avant d’écrire du code. Ou laissez-le exécuter sa propre boucle : surveiller la production, trouver quoi corriger, ouvrir la pull request."
 sections:
   - id: agents
-    eyebrow: Votre factory
+    eyebrow: Votre software factory
     title: Branchez-vous sur les agents que vous utilisez déjà
     lead: "Claude Code, Cursor, Codex, Warp ou un agent que vous avez écrit vous-même : pointez-le vers le serveur MCP hébergé et il peut chercher dans les requêtes, logs, traces et issues derrière le code qu’il s’apprête à modifier. La même clé d’API que la CLI et l’API REST."
     link_label: Connecter votre agent

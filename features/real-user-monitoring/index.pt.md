@@ -14,7 +14,7 @@ sections:
       - title: "Vitals por página"
         body: "LCP, INP e CLS por página, com o número de amostras, para que um checkout lento não se esconda atrás de uma página inicial rápida."
       - title: "P75 ao longo do tempo"
-        body: "Acompanhe um vital mudar depois de um release e abra no Explorer a consulta por trás de qualquer gráfico."
+        body: "Veja como um vital muda depois de um release e abra no Explorer a consulta por trás de qualquer gráfico."
       - title: "Páginas principais"
         body: "Visualizações e tempo de carregamento no P75 de cada página, ordenados por tráfego."
     link_label: "Adicione o SDK de navegador"
@@ -45,7 +45,7 @@ sections:
     link_label: "Session replay"
   - id: audience
     eyebrow: "Público"
-    title: "Em quais navegadores, sistemas e dispositivos quebra"
+    title: "Os navegadores, sistemas e dispositivos em que algo quebra"
     lead: "Divida as sessões por navegador, sistema operacional e dispositivo, com a taxa de erros de cada um. Salve um filtro como Safari no iOS, sessões com erros, e reabra com um clique."
     bullets:
       - title: "Taxa de erros por sessão"

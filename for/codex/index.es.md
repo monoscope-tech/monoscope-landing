@@ -64,7 +64,7 @@ sections:
   - id: skills
     eyebrow: "Skills"
     title: "Playbooks para las tareas que repites"
-    lead: "Los skills de monoscope le dan a Codex un playbook para cada tarea. Usan la CLI de monoscope en tu shell, así que los mismos pasos funcionan en CI y por SSH."
+    lead: "Las skills de monoscope le dan a Codex un playbook para cada tarea. Usan la CLI de monoscope en tu shell, así que los mismos pasos funcionan en CI y por SSH."
     code_label: "terminal"
     bullets:
       - title: "Investigar"
@@ -88,5 +88,5 @@ faqs:
   - q: "¿Cuánto cuesta?"
     a: "El plan gratuito cubre 10.000 eventos al día. Cloud cuesta 29 US$ al mes con 20 millones de eventos incluidos y después 1 US$ por millón. Los bodies de solicitud y respuesta no cuentan aparte."
   - q: "¿Funciona con monoscope autoalojado?"
-    a: "Sí. La ruta MCP viene en el servidor open source en /api/v1/mcp, así que apunta la URL a tu propio host. Para la CLI y los skills, define MONOSCOPE_API_URL."
+    a: "Sí. La ruta MCP viene en el servidor open source en /api/v1/mcp, así que apunta la URL a tu propio host. Para la CLI y las skills, define MONOSCOPE_API_URL."
 ---

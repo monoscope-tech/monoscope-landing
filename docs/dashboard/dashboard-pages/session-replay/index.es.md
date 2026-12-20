@@ -36,7 +36,7 @@ attributes.user.email == "ada@example.com"
 ## Reproduce una sesión
 
 ```=html
-{% render "docs/components/shot", name: "session-replay", alt: "The session replay player with the recorded page, a timeline and the browser console" %}
+{% render "docs/components/shot", name: "session-replay", alt: "El reproductor de session replay con la página grabada, una línea de tiempo y la consola del navegador" %}
 ```
 
 Haz clic en una sesión para abrir el reproductor. También puedes abrir un replay desde un [issue](/docs/dashboard/dashboard-pages/issues/) que tenga una sesión, o desde un evento compartido.

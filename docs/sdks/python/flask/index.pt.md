@@ -258,7 +258,7 @@ if __name__ == "__main__":
 ```
 
 {#Error-Reporting}
-## Relatório de erros
+## Reporte de erros
 
 Com o monoscope, você rastreia e reporta erros não tratados ou não capturados, problemas de API e anomalias em diferentes partes da sua aplicação. Isso ajuda a associar mais detalhes e contexto do seu backend a qualquer requisição de cliente que falhar.
 
@@ -348,7 +348,7 @@ def attach_identity():
 {#Monitoring-HTTPX-requests}
 ## Monitoramento de requisições HTTPX
 
-Requisições de saída são as chamadas a APIs externas que a sua API faz. Por padrão, o monoscope monitora todas as requisições feitas a partir da sua aplicação, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [API Catalog](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
+Requisições de saída são as chamadas a APIs externas que a sua API faz. Por padrão, o monoscope monitora todas as requisições feitas a partir da sua aplicação, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
 
 Para monitorar as requisições HTTP de saída da sua aplicação, use a função `observe_request()` do módulo `monoscope_flask`, passando o argumento `request`, assim:
 

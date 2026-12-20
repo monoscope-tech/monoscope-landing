@@ -1,7 +1,7 @@
 ---
 sourceHash: 2999bd381615467ca06abd36e66ad75baea166f4
 title: "AI SRE para análise de causa raiz a partir da requisição real"
-description: "Um AI SRE que encontra a causa raiz a partir da requisição e da resposta completas, abre a correção como pull request, verifica PRs contra a produção e responde no Slack."
+description: "Um AI SRE que encontra a causa raiz a partir da requisição e da resposta completas, abre a correção como pull request, confere PRs com o tráfego de produção e responde no Slack."
 eyebrow: "AI SRE"
 h1: "Um AI SRE que lê a requisição real"
 pitch: "Ele investiga com a requisição e a resposta que falharam na frente dele, verifica a produção de forma agendada, responde no Slack e abre a correção. Sem uma segunda ferramenta por baixo decidindo o que ele pode ver."
@@ -35,7 +35,7 @@ sections:
   - id: fix
     eyebrow: "Do incidente ao pull request"
     title: "Da requisição com falha a uma correção que você pode revisar"
-    lead: "Quando uma issue é aberta, a IA lê a requisição que a disparou, avalia a severidade e escreve a causa raiz. Depois abre um pull request com a correção e linka a requisição que a comprova."
+    lead: "Quando uma issue é aberta, a IA lê a requisição que a disparou, avalia a severidade e escreve a causa raiz. Depois abre um pull request com a correção e vincula a requisição que a comprova."
     bullets:
       - title: "Severidade antes de você abrir"
         body: "Novos erros recebem uma causa raiz e uma categoria. Mudanças de API são classificadas como críticas ou seguras, com os campos incompatíveis contados."
@@ -45,13 +45,13 @@ sections:
         body: "As correções chegam como pull requests. Sua revisão e seu CI decidem o que vai para produção."
   - id: review
     eyebrow: "Antes do merge"
-    title: "Cada pull request, verificado contra a produção"
+    title: "Cada pull request, conferido com a produção"
     lead: "Conecte um repositório do GitHub e o monoscope comenta em cada pull request aberto o que o tráfego real diz sobre as linhas alteradas: quantas requisições passaram por elas, quantas falharam e o que verificar em seguida."
     github_review:
       title: "Simplifica o handler de webhook da Acme"
       verdict: "Vale verificar"
-      finding: "A nova guarda retorna cedo quando o <code>tracking_id</code> está ausente, e ele faltou em 3% das respostas da acme-logistics nesta semana."
-      next_check: "Reproduza uma dessas respostas contra esta branch."
+      finding: "A nova verificação retorna antes da hora quando falta o <code>tracking_id</code>, ausente em 3% das respostas da acme-logistics nesta semana."
+      next_check: "Reproduza uma dessas respostas nesta branch."
     bullets:
       - title: "Ligado às linhas alteradas"
         body: "As descobertas apontam para um arquivo e uma linha do diff, com contagens de eventos e erros da produção."
@@ -69,7 +69,7 @@ sections:
       - title: "Mostra o raciocínio"
         body: "Um checklist de progresso na thread mostra cada consulta enquanto ela roda. Pare a qualquer momento."
       - title: "Só para membros do seu projeto"
-        body: "As identidades do Slack são vinculadas a contas do monoscope, e cada pergunta é verificada contra a lista de membros do projeto."
+        body: "As identidades do Slack são vinculadas a contas do monoscope, e cada pergunta é conferida com a lista de membros do projeto."
   - id: agents
     eyebrow: "Seu agente de código"
     title: "Dê ao Claude Code e ao Cursor os mesmos dados de produção"

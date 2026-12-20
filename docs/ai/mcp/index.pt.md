@@ -192,7 +192,7 @@ Toda chamada de ferramenta retorna o envelope MCP padrão:
 - `content`: fallback em texto (o body JSON ou uma mensagem de erro). Sempre
   presente.
 - `isError`: `true` quando o handler subjacente retornou um status diferente de 2xx
-  (ou quando a ferramenta de fluxo reportou um problema). Nunca é levantado como
+  (ou quando a ferramenta de fluxo reportou um problema). Nunca é lançado como
   erro JSON-RPC, para que o agente possa reagir a ele.
 - `structuredContent`: o resultado JSON já parseado, quando a resposta era
   JSON. Use-o para um tratamento tipado.
@@ -201,7 +201,7 @@ Toda chamada de ferramenta retorna o envelope MCP padrão:
 ## Autenticação, escopo de projeto e segurança
 
 - **OAuth 2.1** com PKCE e registro dinâmico de clientes. A descoberta segue a especificação de autorização do MCP: uma requisição não autenticada recebe `401` com um header `WWW-Authenticate` apontando para `/.well-known/oauth-protected-resource`.
-- Cada conexão aprovada fica presa ao projeto que você escolheu e age com o seu papel atual nele. Se você for removido do projeto ou tiver o papel alterado, isso vale a partir da próxima chamada. Os tokens de acesso duram uma hora e são renovados automaticamente; uma conexão sem uso expira depois de 30 dias.
+- Cada conexão aprovada fica vinculada ao projeto que você escolheu e age com o seu papel atual nele. Se você for removido do projeto ou tiver o papel alterado, isso vale a partir da próxima chamada. Os tokens de acesso duram uma hora e são renovados automaticamente; uma conexão sem uso expira depois de 30 dias.
 - **API keys** continuam suportadas: `Authorization: Bearer <key>`, com escopo no projeto da chave. Use chaves por usuário; nunca compartilhe uma chave em texto puro em uma configuração do time.
 - A rota MCP **não** se expõe como ferramenta, então um agente não consegue chamar `/api/v1/mcp` recursivamente de dentro de uma chamada de ferramenta.
 - Server card: `https://api.monoscope.tech/api/v1/mcp/server-card`.

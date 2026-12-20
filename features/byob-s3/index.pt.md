@@ -67,6 +67,6 @@ faqs:
     a: "Eles ficam no seu bucket em Delta Lake e Parquet. Você pode continuar consultando com DuckDB ou qualquer leitor de Delta."
   - q: "Isso ajuda com residência de dados?"
     a: "Sim. Escolha a região do bucket e os dados ficam lá. Também assinamos um acordo de processamento de dados (DPA) da GDPR. Ainda não temos SOC 2 nem ISO 27001."
-  - q: "Posso hospedar por conta própria?"
+  - q: "Posso hospedar por conta própria em vez disso?"
     a: "Sim. O monoscope é open source sob AGPL 3.0, e a Community Edition é grátis para rodar nos seus próprios servidores."
 ---

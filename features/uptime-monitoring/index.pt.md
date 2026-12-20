@@ -14,7 +14,7 @@ sections:
       - title: "A cada 1, 5, 15 ou 60 minutos"
         body: "O intervalo é definido por check. Pausar um check mantém o histórico dele."
       - title: "Duas falhas, uma issue"
-        body: "Uma sondagem com falha é um soluço. Duas seguidas abrem uma issue de indisponibilidade, e a próxima sondagem bem-sucedida a resolve."
+        body: "Uma sondagem com falha é só uma oscilação. Duas seguidas abrem uma issue de indisponibilidade, e a próxima sondagem bem-sucedida a resolve."
       - title: "Das localizações que você escolher"
         body: "Por padrão, os checks rodam a partir da região do deployment, ou de qualquer localização de sondagem que tenha um worker."
     link_label: "Adicione um check de uptime"
@@ -34,7 +34,7 @@ sections:
   - id: cron
     eyebrow: "Monitores de cron"
     title: "O job noturno que não rodou"
-    lead: "Um monitor de cron espera um check-in do seu job numa agenda. O job envia um span ou um log chamado cron.checkin, e uma execução perdida ou uma execução que reporta erro abre uma issue."
+    lead: "Um monitor de cron espera um check-in do seu job em intervalos definidos. O job envia um span ou um log chamado cron.checkin, e uma execução perdida ou uma execução que reporta erro abre uma issue."
     bullets:
       - title: "Agendas de 5 minutos a uma semana"
         body: "Cada monitor tem um intervalo de execução e um período de tolerância de 5 minutos, 15 minutos ou uma hora."

@@ -430,5 +430,5 @@ WidgetsBinding.instance.addObserver(_LifecycleObserver());
 ## Próximos passos
 
 - Envie algumas requisições para a sua aplicação. Depois abra o **Explorer** no [monoscope](https://app.monoscope.tech) para ver as requisições, os logs e os traces.
-- [Conheça o dashboard](/docs/dashboard/): issues, monitores, dashboards e o API catalog.
+- [Conheça o dashboard](/docs/dashboard/): issues, monitores, dashboards e o catálogo de APIs.
 - [Investigue pelo terminal ou pelo seu agente](/docs/ai/) com a CLI, as skills e o servidor MCP.

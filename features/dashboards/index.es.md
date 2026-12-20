@@ -54,7 +54,7 @@ sections:
       - title: "Sincronizados a través de GitHub"
         body: "Conecta un repositorio y los cambios en dashboards y monitores llegan como pull requests."
       - title: "Tu agente puede editarlos"
-        body: "Claude Code y otros agentes gestionan monitores y dashboards con la CLI y los skills de monoscope."
+        body: "Claude Code y otros agentes gestionan monitores y dashboards con la CLI y las skills de monoscope."
     code_label: "CLI de monoscope"
     link_label: "Referencia de la CLI"
 faqs:

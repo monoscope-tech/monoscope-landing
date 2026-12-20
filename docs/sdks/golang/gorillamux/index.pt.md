@@ -36,7 +36,7 @@ A skill usa a CLI para adicionar o SDK e para confirmar que os eventos estão ch
 {#Installation}
 ## Instalação
 
-Instale o SDK do monoscope para gorilla mux:
+Instale o SDK do monoscope para Gorilla Mux:
 
 ```sh
 go get github.com/monoscope-tech/monoscope-go/gorilla
@@ -234,5 +234,5 @@ O mesmo wrapper serve para as funções de job do `robfig/cron`, para subscriber
 ## Próximos passos
 
 - Envie algumas requisições para a sua aplicação. Depois abra o **Explorer** no [monoscope](https://app.monoscope.tech) para ver as requisições, os logs e os traces.
-- [Conheça o dashboard](/docs/dashboard/): issues, monitores, dashboards e o API catalog.
+- [Conheça o dashboard](/docs/dashboard/): issues, monitores, dashboards e o catálogo de APIs.
 - [Investigue pelo terminal ou pelo seu agente](/docs/ai/) com a CLI, as skills e o servidor MCP.

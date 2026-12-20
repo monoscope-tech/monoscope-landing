@@ -200,4 +200,4 @@ Usa el mismo filtro de servicio, la misma consulta y el mismo ancho de intervalo
 
 Un cambio en la mezcla de tráfico puede cambiar la latencia sin que haya una regresión en el código. Agrupa por ruta o por tenant para investigar esa posibilidad. Una correlación temporal por sí sola no demuestra una causa.
 
-Guarda una consulta útil en la **Query library**, agrégala a un dashboard o pásasela a tu [agente de programación](/docs/ai/cli/).
+Guarda una consulta útil en la **Query library**, agrégala a un dashboard o pásasela a tu [agente de código](/docs/ai/cli/).

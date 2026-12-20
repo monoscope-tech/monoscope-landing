@@ -56,7 +56,7 @@ monoscope auth login
     </a>
     <a href="/docs/ai/" class="docs-grid__cell">
       <p><i class="fa-solid fa-robot"></i> <strong>IA</strong></p>
-      <span>La CLI, les skills d’agent et le serveur MCP hébergé. Une clé d’API, une forme de JSON, pour les shells, les agents et la CI.</span>
+      <span>La CLI, les skills d’agent et le serveur MCP hébergé. Une seule clé d’API, un seul format JSON, pour les shells, les agents et la CI.</span>
     </a>
     <a href="/docs/dashboard/" class="docs-grid__cell">
       <p><i class="fa-solid fa-chart-line"></i> <strong>Guide du produit</strong></p>

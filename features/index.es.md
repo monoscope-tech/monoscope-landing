@@ -25,7 +25,7 @@ sections:
   - id: ai-sre
     eyebrow: "Arréglalo · AI SRE"
     title: "Un AI SRE que lee la solicitud real"
-    lead: "Las rutinas revisan lo que tienes en producción de forma programada y publican lo que encuentran. Responde preguntas en Slack, comenta en los pull requests lo que dice el tráfico de producción y abre la corrección, todo a partir de la solicitud sin muestreo, no de un span muestreado."
+    lead: "Las rutinas revisan lo que tienes en producción de forma programada y publican lo que encuentran. La IA responde preguntas en Slack, comenta en los pull requests lo que dice el tráfico de producción y abre la corrección, todo a partir de la solicitud sin muestreo, no de un span muestreado."
     link_label: "AI SRE"
   - id: logs-and-traces
     eyebrow: "Demuéstralo · Logs y traces"

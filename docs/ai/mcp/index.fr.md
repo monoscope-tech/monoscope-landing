@@ -28,7 +28,7 @@ monoscope fournit un serveur [Model Context Protocol](https://modelcontextprotoc
 {#Quick-start}
 ## Démarrage rapide
 
-L’URL du serveur est `https://api.monoscope.tech/api/v1/mcp`. Les clients qui prennent en charge les serveurs MCP distants découvrent seuls le parcours de connexion : vous approuvez la connexion sur une page de consentement monoscope et choisissez le projet auquel elle a accès. La connexion agit avec votre rôle dans ce projet : l’assistant d’un lecteur peut lire, mais rien modifier.
+L’URL du serveur est `https://api.monoscope.tech/api/v1/mcp`. Les clients qui prennent en charge les serveurs MCP distants découvrent seuls le parcours de connexion : vous approuvez la connexion sur une page de consentement monoscope et choisissez le projet auquel elle a accès. La connexion agit avec votre rôle dans ce projet : l’assistant d’un lecteur peut lire, mais ne peut rien modifier.
 
 {#Claude-claudeai-Desktop-mobile}
 ### Claude (claude.ai, Desktop, mobile)

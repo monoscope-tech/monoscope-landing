@@ -4,7 +4,7 @@ title: "Monitoreo de usuarios reales con la solicitud de backend detrás de cada
 description: "Monitoreo de usuarios reales: Core Web Vitals por página, errores del navegador, rage clicks y dead clicks, y session replay, vinculados a la solicitud de backend y a su trace."
 eyebrow: Monitoreo de usuarios reales
 h1: "Monitoreo de usuarios reales que llega hasta el backend"
-pitch: "Mira qué tan rápido carga cada página para los usuarios reales, qué navegadores encuentran errores y dónde hacen rage clicks. Cada página enlaza a las solicitudes de API detrás de ella, así que el AI SRE lee lo que recibió el servidor."
+pitch: "Mira cuánto tarda en cargar cada página para los usuarios reales, qué navegadores encuentran errores y dónde hacen rage clicks. Cada página enlaza a las solicitudes de API detrás de ella, así que el AI SRE lee lo que recibió el servidor."
 sections:
   - id: vitals
     eyebrow: "Rendimiento de las páginas"

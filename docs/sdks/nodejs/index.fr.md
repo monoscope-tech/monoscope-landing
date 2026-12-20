@@ -1,6 +1,6 @@
 ---
 sourceHash: 876b16b70e400ae989c26abc5eb7b426eaecdb60
-title: SDK Nodejs
+title: SDK Node.js
 pages:
   - title: AdonisJS
     slug: /docs/sdks/nodejs/adonisjs
@@ -20,7 +20,7 @@ pages:
 ---
 
 {#Nodejs-SDKs}
-# SDK Nodejs
+# SDK Node.js
 
 ```=html
 <div id="sdk-images" class="mt-12 grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-8 text-center items-center align-center">

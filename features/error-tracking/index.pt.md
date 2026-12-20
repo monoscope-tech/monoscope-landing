@@ -3,7 +3,7 @@ sourceHash: d2f9a077973fb182c7ac6cb2067902a9a7429bb1
 title: "Rastreamento e monitoramento de erros com a requisição por trás de cada erro"
 description: "Rastreamento de erros que guarda a requisição e a resposta exatas por trás de cada erro, crash e resposta de API alterada. Alertas no Slack, no PagerDuty ou por e-mail. Open source."
 eyebrow: "Rastreamento de erros"
-h1: "Rastreamento de erros com a requisição que os causou"
+h1: "Rastreamento de erros com a requisição que causou o erro"
 pitch: "Exceções, crashes e respostas de API alteradas viram issues agrupadas, cada uma com os headers, o body e a resposta exatamente como estavam. Você fica sabendo no Slack antes que um cliente escreva."
 preview_alt: "Quatro respostas HTTP 500 agrupadas numa só issue."
 sections:
@@ -40,7 +40,7 @@ sections:
       - title: "Roteado por time"
         body: "Cada time tem seus próprios canais do Slack, serviços do PagerDuty e lista de e-mail. Silencie um canal sem perder os outros."
       - title: "Monitores sobre qualquer consulta"
-        body: "Crie alertas sobre uma consulta de logs ou um widget de dashboard, com limites de aviso e de alerta, uma janela de sustentação e um nível de recuperação."
+        body: "Crie alertas sobre uma consulta de logs ou um widget de dashboard, com limites de aviso e de alerta, uma duração mínima e um nível de recuperação."
       - title: "Reconheça, adie, arquive"
         body: "Uma issue reconhecida fica em silêncio. Notificações repetidas seguem o intervalo que você definir e param depois do número que você escolher."
     link_label: "O que a IA faz com uma issue"

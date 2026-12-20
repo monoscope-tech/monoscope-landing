@@ -60,7 +60,7 @@ Ajoutez-la ensuite à votre fichier `php.ini` :
 extension=opentelemetry.so
 ```
 
-Installez ensuite le SDK, l’exporteur OTLP et l’instrumentation Symfony :
+Installez ensuite le SDK, l’exporter OTLP et l’instrumentation Symfony :
 
 ```sh
 composer require \

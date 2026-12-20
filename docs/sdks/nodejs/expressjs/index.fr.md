@@ -58,7 +58,7 @@ npm install --save @monoscopetech/express @opentelemetry/api @opentelemetry/auto
 {#OpenTelemetry-Configuration}
 ## Configuration d’OpenTelemetry
 
-Ce module se configure en grande partie par variables d’environnement. De nombreux aspects du comportement de l’auto-instrumentation, comme les détecteurs de ressources, les exporteurs, les en-têtes de propagation du contexte de trace
+Ce module se configure en grande partie par variables d’environnement. De nombreux aspects du comportement de l’auto-instrumentation, comme les détecteurs de ressources, les exporters, les en-têtes de propagation du contexte de trace
 et bien d’autres, s’adaptent à vos besoins.
 Ajoutez les variables d’environnement suivantes à votre fichier `.env` :
 

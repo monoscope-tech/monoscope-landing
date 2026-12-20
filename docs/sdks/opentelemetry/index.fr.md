@@ -49,7 +49,7 @@ Le skill utilise la CLI pour ajouter le SDK et vérifier que les événements ar
 {#Configuration-Environment-Variables}
 ## Configuration (variables d’environnement)
 
-Installez et initialisez d’abord un SDK OpenTelemetry et un exporteur OTLP. Ces variables d’environnement configurent les exporteurs qui les prennent en charge. Définissez-les dans votre shell, votre fichier `.env`, votre configuration Docker ou sur votre plateforme de déploiement :
+Installez et initialisez d’abord un SDK OpenTelemetry et un exporter OTLP. Ces variables d’environnement configurent les exporters qui les prennent en charge. Définissez-les dans votre shell, votre fichier `.env`, votre configuration Docker ou sur votre plateforme de déploiement :
 
 ```sh
 # Specifies the endpoint URL for the OpenTelemetry collector.
@@ -70,7 +70,7 @@ OTEL_EXPORTER_OTLP_PROTOCOL="grpc"
 </div>
 ```
 
-En HTTP/protobuf, utilisez `https://otel.monoscopehq.com` et `OTEL_EXPORTER_OTLP_PROTOCOL="http/protobuf"`. Les variables d’endpoint HTTP propres à un signal nécessitent le chemin complet `/v1/traces`, `/v1/logs` ou `/v1/metrics`. Consultez la [configuration de l’exporteur](https://opentelemetry.io/docs/languages/sdk-configuration/otlp-exporter/).
+En HTTP/protobuf, utilisez `https://otel.monoscopehq.com` et `OTEL_EXPORTER_OTLP_PROTOCOL="http/protobuf"`. Les variables d’endpoint HTTP propres à un signal nécessitent le chemin complet `/v1/traces`, `/v1/logs` ou `/v1/metrics`. Consultez la [configuration de l’exporter](https://opentelemetry.io/docs/languages/sdk-configuration/otlp-exporter/).
 
 {#Language-Examples}
 ## Exemples par langage
@@ -162,7 +162,7 @@ end</code></pre>
     <h3>Tout langage</h3>
     <p>La démarche générale :</p>
     <ol>
-      <li>Installez le SDK OpenTelemetry et l’exporteur OTLP de votre langage</li>
+      <li>Installez le SDK OpenTelemetry et l’exporter OTLP de votre langage</li>
       <li>Définissez les quatre variables d’environnement listées ci-dessus</li>
       <li>Initialisez le SDK : la plupart des SDK lisent automatiquement les variables d’environnement <code>OTEL_*</code></li>
       <li>Lancez votre application</li>
@@ -427,7 +427,7 @@ Une fois votre application configurée :
 2. Envoyez quelques requêtes à votre service
 3. Ouvrez le [dashboard monoscope](https://app.monoscope.tech) et consultez **Explorer** : vos traces devraient apparaître en quelques secondes
 
-Vous pouvez aussi utiliser **telemetrygen** pour vérifier votre configuration de façon indépendante. Consultez la [section Test rapide](/docs/onboarding/#check-that-events-arrive) du guide de prise en main.
+Vous pouvez aussi utiliser **telemetrygen** pour vérifier votre configuration de façon indépendante. Consultez la [section Test rapide](/docs/onboarding/#check-that-events-arrive) du guide Premiers pas.
 
 ```=html
 <div class="callout">
@@ -439,7 +439,7 @@ Vous pouvez aussi utiliser **telemetrygen** pour vérifier votre configuration d
 {#Troubleshooting-and-Capture}
 ## Dépannage et capture
 
-Un exporteur de traces n’exporte pas à lui seul les logs ni les métriques de l’application. Configurez chaque signal séparément. Si des données manquent, consultez le [dépannage de l’intégration](/docs/sdks/troubleshooting/). Pour les payloads optionnels et l’identité, consultez [capture des données et identité](/docs/sdks/data-capture/).
+Un exporter de traces n’exporte pas à lui seul les logs ni les métriques de l’application. Configurez chaque signal séparément. Si des données manquent, consultez le [dépannage de l’intégration](/docs/sdks/troubleshooting/). Pour les payloads optionnels et l’identité, consultez [capture des données et identité](/docs/sdks/data-capture/).
 
 {#Next-Steps}
 ## Étapes suivantes

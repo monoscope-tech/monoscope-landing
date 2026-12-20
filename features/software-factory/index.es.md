@@ -9,7 +9,7 @@ sections:
   - id: agents
     eyebrow: "Tu factory"
     title: "Se conecta a los agentes que ya usas"
-    lead: "Claude Code, Cursor, Codex, Warp o un agente que escribiste tú: apúntalo al servidor MCP alojado y podrá buscar en las solicitudes, los logs, los traces y los issues detrás del código que está a punto de cambiar. La misma API key que la CLI y la API REST."
+    lead: "Claude Code, Cursor, Codex, Warp o un agente que escribiste tú: apúntalo al servidor MCP alojado y podrá buscar en las solicitudes, los logs, los traces y los issues detrás del código que está a punto de cambiar. La misma API key que usan la CLI y la API REST."
     code_label: "mcpServers · Claude Code, Cursor y cualquier cliente que lea este formato"
     bullets:
       - title: "Servidor MCP alojado"

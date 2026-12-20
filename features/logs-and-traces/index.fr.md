@@ -21,7 +21,7 @@ sections:
         body: 'Le SDK retire dans votre application les en-têtes et les champs de body que vous listez, comme $.password.'
   - id: query
     eyebrow: Un seul langage de requête
-    title: 'Demandez en français, ou écrivez la requête'
+    title: 'Demandez en langage courant, ou écrivez la requête'
     lead: 'Tapez ce que vous cherchez et monoscope écrit le KQL pour vous. Modifiez-le, ou écrivez le vôtre. La même requête s’exécute dans l’Explorer, les widgets de dashboard, les monitors, la CLI et le serveur MCP.'
     link_label: Référence du langage de requête
     code_label: KQL · erreurs serveur par service sur la dernière heure
@@ -29,9 +29,9 @@ sections:
       - title: 'Langage courant en entrée, KQL en sortie'
         body: "« erreurs de product-catalog depuis le déploiement » devient une requête que vous pouvez lire et modifier."
       - title: Des facettes sur chaque champ
-        body: "Service, code de statut, route, hôte : cliquez sur une valeur pour filtrer, et voyez les comptes avant de le faire."
+        body: "Service, code de statut, route, hôte : cliquez sur une valeur pour filtrer, les comptes s’affichent avant même de cliquer."
       - title: "Des patterns, pas 40 000 lignes"
-        body: 'Les lignes de log similaires sont regroupées en patterns, donc la nouvelle ressort.'
+        body: 'Les lignes de log similaires sont regroupées en patterns, pour que le nouveau pattern ressorte.'
       - title: Requêtes enregistrées et récentes
         body: "Enregistrez les requêtes que votre équipe lance à chaque incident ; vos requêtes récentes sont gardées pour vous."
   - id: trace
@@ -52,10 +52,10 @@ sections:
     lead: 'Activez le live tail et les nouveaux logs et spans arrivent en continu, filtrés par la requête que vous êtes déjà en train d’exécuter.'
     link_label: Envoyer votre télémétrie
     bullets:
-      - title: Filtré pendant le flux
+      - title: Filtré en temps réel
         body: 'Suivez un service, une route ou un client, pas tout le flux.'
       - title: Construit sur OpenTelemetry
-        body: 'N’importe quel SDK ou collector OpenTelemetry fonctionne, avec plus de 780 intégrations. Quitter Datadog revient à changer d’exportateur.'
+        body: 'N’importe quel SDK ou collector OpenTelemetry fonctionne, avec plus de 780 intégrations. Quitter Datadog revient à changer d’exporter.'
       - title: 'Conservé, pas échantillonné'
         body: Les offres payantes gardent chaque événement. Les bodies de requête ne comptent pas dans votre facture.
 faqs:

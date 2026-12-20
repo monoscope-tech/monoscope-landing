@@ -27,7 +27,7 @@ A lista mostra a consulta de cada monitor, os times que ele notifica, o agendame
    ```
 
 2. Selecione **Create monitor** abaixo da barra de consulta.
-3. Em **Monitor Schedule**, defina com que frequência **Execute the query** roda e a janela de tempo em **Include rows from**.
+3. Em **Monitor Schedule**, defina em **Execute the query** com que frequência a consulta roda e, em **Include rows from**, a janela de tempo.
 4. Em **Alert when**, selecione **A chart threshold is crossed** ou **the query has any results**.
 5. Em **Thresholds**, defina o **Alert threshold** e, se quiser um aviso antecipado, o **Warning threshold**. Defina **Trigger condition** como **Above threshold** ou **Below threshold**. Um monitor para queda de tráfego usa **Below threshold**.
 6. Em **Notification Settings**, selecione os **Teams** que serão notificados.

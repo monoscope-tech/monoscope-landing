@@ -235,4 +235,4 @@ monoscope issues list --status open --service legacy-billing \
 
 - [Pipelines agênticos](/docs/ai/cli/agentic/): envelopes JSON e a cadeia descobrir → buscar → triagem.
 - [Skills para o Claude Code](/docs/ai/cli/skills/): wrappers em linguagem natural para estes comandos.
-- [Instalação e autenticação](/docs/ai/cli/install/): variáveis de ambiente, autocompletar, configuração self-hosted.
+- [Instalação e autenticação](/docs/ai/cli/install/): variáveis de ambiente, autocompletar, configuração para servidor próprio.

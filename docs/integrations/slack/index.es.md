@@ -38,19 +38,19 @@ Para probarla sin tus propios datos, un admin del proyecto puede conectar Slack 
 ```=html
 <div class="space-y-8">
   <figure>
-    <img src="/assets/img/integrations/slack/alerts.png" alt="A Slack channel with monoscope alerts: a new TypeError with its stack trace and error chart, a p95 latency monitor alert, and a resolved message" width="1600" height="1000" loading="lazy" decoding="async" class="rounded-lg border border-strokeWeak">
+    <img src="/assets/img/integrations/slack/alerts.png" alt="Un canal de Slack con alertas de monoscope: un TypeError nuevo con su stack trace y su gráfico de errores, una alerta de monitor de latencia p95 y un mensaje de resolución" width="1600" height="1000" loading="lazy" decoding="async" class="rounded-lg border border-strokeWeak">
     <figcaption>Alertas en un canal</figcaption>
   </figure>
   <figure>
-    <img src="/assets/img/integrations/slack/mention-thread.png" alt="A question to @Monoscope in a channel, answered in its thread with the failing endpoint, the error, the likely cause and links to the issue and trace" width="1600" height="1000" loading="lazy" decoding="async" class="rounded-lg border border-strokeWeak">
+    <img src="/assets/img/integrations/slack/mention-thread.png" alt="Una pregunta a @Monoscope en un canal, respondida en su hilo con el endpoint que falla, el error, la causa probable y enlaces al issue y al trace" width="1600" height="1000" loading="lazy" decoding="async" class="rounded-lg border border-strokeWeak">
     <figcaption>Una respuesta en un hilo</figcaption>
   </figure>
   <figure>
-    <img src="/assets/img/integrations/slack/assistant-pane.png" alt="The Monoscope assistant pane with suggested prompts and an answer that lists the slowest endpoints" width="1600" height="1000" loading="lazy" decoding="async" class="rounded-lg border border-strokeWeak">
+    <img src="/assets/img/integrations/slack/assistant-pane.png" alt="El panel del asistente de Monoscope con prompts sugeridos y una respuesta que lista los endpoints más lentos" width="1600" height="1000" loading="lazy" decoding="async" class="rounded-lg border border-strokeWeak">
     <figcaption>El panel de asistente</figcaption>
   </figure>
   <figure>
-    <img src="/assets/img/integrations/slack/slash-commands.png" alt="The /monoscope-here confirmation in a channel, then a /monoscope question answered with an error chart" width="1600" height="1000" loading="lazy" decoding="async" class="rounded-lg border border-strokeWeak">
+    <img src="/assets/img/integrations/slack/slash-commands.png" alt="La confirmación de /monoscope-here en un canal y, después, una pregunta con /monoscope respondida con un gráfico de errores" width="1600" height="1000" loading="lazy" decoding="async" class="rounded-lg border border-strokeWeak">
     <figcaption>Comandos de barra</figcaption>
   </figure>
 </div>

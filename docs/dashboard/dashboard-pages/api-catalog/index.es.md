@@ -10,7 +10,7 @@ ogTitle: Catálogo de APIs - Cada endpoint que sirves y que llamas
 El catálogo de APIs lista cada host de API que tus servicios sirven o llaman, y cada endpoint de cada host. monoscope lo construye a partir de tu tráfico, así que los nuevos endpoints aparecen sin ninguna configuración. Abre **API Catalog** en la barra lateral.
 
 ```=html
-{% render "docs/components/shot", name: "api-catalog", alt: "The API catalog with each host, its events in the last 24 hours and an activity chart" %}
+{% render "docs/components/shot", name: "api-catalog", alt: "El catálogo de APIs con cada host, sus eventos de las últimas 24 horas y un gráfico de actividad" %}
 ```
 
 {#Incoming-and-Outgoing}

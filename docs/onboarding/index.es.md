@@ -12,10 +12,10 @@ Envía tus primeros logs, traces y solicitudes a monoscope en unos cinco minutos
 ```=html
 <aside class="not-prose my-8 rounded-xl border border-strokeBrand-weak bg-fillBrand-weak/40 p-6 md:p-8" aria-labelledby="two-ways-heading">
   <p class="text-xs uppercase tracking-[0.18em] font-medium text-fillBrand-strong mb-1">Dos formas de empezar</p>
-  <h2 id="two-ways-heading" class="text-xl md:text-2xl font-semibold tracking-tight text-textStrong m-0">Deja que lo haga tu agente de programación, o define cuatro variables a mano</h2>
+  <h2 id="two-ways-heading" class="text-xl md:text-2xl font-semibold tracking-tight text-textStrong m-0">Deja que lo haga tu agente de código, o define cuatro variables a mano</h2>
   <div class="grid md:grid-cols-2 gap-4 mt-6">
     <a href="#connect-your-application" class="block rounded-lg border border-strokeWeak bg-bgBase p-5 hover:border-strokeBrand-weak">
-      <p class="m-0 text-textStrong font-medium"><i class="fa-solid fa-bolt mr-1.5 text-fillBrand-strong"></i>Con tu agente de programación</p>
+      <p class="m-0 text-textStrong font-medium"><i class="fa-solid fa-bolt mr-1.5 text-fillBrand-strong"></i>Con tu agente de código</p>
       <p class="m-0 mt-1.5 text-sm text-textWeak">Claude Code, Cursor, Codex o Cline agrega OpenTelemetry a tu proyecto y comprueba que cada ruta envía datos. Unos dos minutos.</p>
     </a>
     <a href="#connect-your-application" class="block rounded-lg border border-strokeWeak bg-bgBase p-5 hover:border-strokeBrand-weak">
@@ -30,7 +30,7 @@ Envía tus primeros logs, traces y solicitudes a monoscope en unos cinco minutos
 ## Antes de empezar
 
 - Una aplicación, servicio o servidor que puedas modificar y reiniciar.
-- Para la vía con agente de programación: Claude Code, Cursor, Codex, Cline u otro agente que admita skills.
+- Para la vía con agente de código: Claude Code, Cursor, Codex, Cline u otro agente que admita skills.
 - Para la CLI: macOS o Linux.
 
 {#create-an-account}
@@ -58,7 +58,7 @@ La configuración tiene cinco pasos cortos. Puedes cambiar cualquier respuesta m
 Cada proyecto recibe una API key al crearlo. La configuración muestra esta clave en el paso 4. Para verla más tarde, o para crear más claves, abre **Settings > API Keys**.
 
 ```=html
-{% render "docs/components/shot", name: "settings-api-keys", alt: "The API Keys page in monoscope settings, with a list of keys and the date each key was made" %}
+{% render "docs/components/shot", name: "settings-api-keys", alt: "La página API Keys en la configuración de monoscope, con una lista de claves y la fecha de creación de cada una" %}
 ```
 
 ```=html
@@ -75,7 +75,7 @@ Elige una de las dos vías.
 
 ```=html
 <section class="tab-group" data-tab-group="connect">
-  <button class="tab-button" data-tab="connect-agent">Con tu agente de programación</button>
+  <button class="tab-button" data-tab="connect-agent">Con tu agente de código</button>
   <button class="tab-button" data-tab="connect-hand">A mano</button>
   <div id="connect-agent" class="tab-content">
 ```
@@ -150,7 +150,7 @@ monoscope send-event -m "Hello from monoscope"
 Abre **Explorer** en monoscope y busca `"Hello from monoscope"`. El evento aparece en unos segundos. Después envía algunas solicitudes a tu aplicación. Sus logs, traces y solicitudes aparecen en el mismo lugar.
 
 ```=html
-{% render "docs/components/shot", name: "log-explorer", alt: "Explorer in monoscope, with a chart of events over time above a list of logs and spans" %}
+{% render "docs/components/shot", name: "log-explorer", alt: "El Explorer de monoscope, con un gráfico de eventos en el tiempo sobre una lista de logs y spans" %}
 ```
 
 Para probar el pipeline con más datos, envía traces sintéticos:
@@ -194,7 +194,7 @@ Si llega el evento de la CLI pero no los de la aplicación, revisa la configurac
   </a>
   <a href="/docs/ai/" class="docs-card rounded-lg">
     <p><i class="fa-solid fa-terminal"></i><span class="text-2xl">CLI, skills y MCP</span></p>
-    <span>Investiga producción desde tu terminal, tu agente de programación o cualquier cliente MCP.</span>
+    <span>Investiga lo que pasa en producción desde tu terminal, tu agente de código o cualquier cliente MCP.</span>
   </a>
   <a href="/docs/sdks/" class="docs-card rounded-lg">
     <p><i class="fa-solid fa-code"></i><span class="text-2xl">Guías de SDK</span></p>

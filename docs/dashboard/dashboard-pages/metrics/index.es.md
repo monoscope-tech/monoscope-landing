@@ -13,7 +13,7 @@ Las pestañas **Metrics** y **Service Map** están en el [Explorer](/docs/dashbo
 ## Métricas
 
 ```=html
-{% render "docs/components/shot", name: "metrics", alt: "The metrics explorer with a chart for each metric, grouped by metric name" %}
+{% render "docs/components/shot", name: "metrics", alt: "El explorador de métricas con un gráfico por métrica, agrupado por nombre de métrica" %}
 ```
 
 Las métricas vienen de los SDK de OpenTelemetry y del OpenTelemetry Collector, o de tus endpoints de Prometheus. Para hacer scraping de un endpoint de Prometheus, consulta [Prometheus](/docs/dashboard/settings-pages/prometheus/).

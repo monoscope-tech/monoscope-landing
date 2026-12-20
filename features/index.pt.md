@@ -1,6 +1,6 @@
 ---
 sourceHash: 1d9b4243858a55af3dccc2a7ebf7df10b918021b
-title: "Produto: um AI SRE sobre uma observabilidade que guarda a requisição"
+title: "Produto: um AI SRE sobre uma plataforma de observabilidade que guarda a requisição"
 description: "O monoscope guarda cada requisição e resposta de API ao lado dos seus logs, traces e métricas, e o AI SRE lê esse registro para investigar e abrir a correção."
 eyebrow: "Produto"
 h1: "O AI SRE que guarda as próprias evidências"
@@ -25,7 +25,7 @@ sections:
   - id: ai-sre
     eyebrow: "Corrija · AI SRE"
     title: "Um AI SRE que lê a requisição real"
-    lead: "Rotinas verificam a produção de forma agendada e publicam o que encontram. A IA responde perguntas no Slack, comenta nos pull requests o que o tráfego de produção diz e abre a correção, tudo a partir da requisição sem amostragem, não de um span amostrado."
+    lead: "Rotinas verificam a produção de forma agendada e publicam o que encontram. A IA responde a perguntas no Slack, comenta nos pull requests o que o tráfego de produção diz e abre a correção, tudo a partir da requisição sem amostragem, não de um span amostrado."
     link_label: "AI SRE"
   - id: logs-and-traces
     eyebrow: "Comprove · Logs e traces"

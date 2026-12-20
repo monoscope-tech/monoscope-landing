@@ -132,7 +132,7 @@ Você pode passar para a função do middleware um objeto com os seguintes campo
 :::
 
 {#Reporting-Errors}
-## Relatório de erros
+## Reporte de erros
 
 O monoscope detecta muitos problemas de API automaticamente. Reportar erros acrescenta contexto do backend a uma requisição com falha, como fazem o Sentry e o Bugsnag.
 

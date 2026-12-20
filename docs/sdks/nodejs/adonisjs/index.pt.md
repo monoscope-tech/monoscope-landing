@@ -141,7 +141,7 @@ Passe estes campos opcionais para `defineConfig` em `config/apitoolkit.ts`:
 :::
 
 {#Error-Reporting}
-## Relatório de erros
+## Reporte de erros
 
 Reportar erros acrescenta contexto do backend a uma requisição com falha.
 

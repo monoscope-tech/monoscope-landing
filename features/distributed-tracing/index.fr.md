@@ -54,7 +54,7 @@ faqs:
   - q: "Comment les traces sont-elles facturées ?"
     a: "Chaque span est un événement. Gratuit jusqu’à 10 000 événements par jour ; Cloud coûte 29 $US par mois pour 20 millions d’événements, puis 1 $US par million. Les bodies ne s’ajoutent pas au compte."
   - q: "Dois-je remplacer ma configuration de tracing ?"
-    a: 'Non. Si vous exportez déjà en OpenTelemetry, ajoutez monoscope comme exportateur dans votre collector et faites-le tourner à côté de votre outil actuel.'
+    a: 'Non. Si vous exportez déjà en OpenTelemetry, ajoutez monoscope comme exporter dans votre collector et faites-le tourner à côté de votre outil actuel.'
   - q: "Puis-je retrouver une trace par son ID ?"
     a: 'Oui. Filtrez l’Explorer sur context.trace_id, ou ouvrez la trace depuis n’importe quelle ligne de log ou issue.'
   - q: "Puis-je partager une trace avec quelqu’un hors de l’équipe ?"

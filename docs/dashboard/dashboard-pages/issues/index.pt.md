@@ -7,7 +7,7 @@ ogTitle: Issues - Erros, mudanças de API e alertas em uma única caixa de entra
 {#Issues}
 # Issues
 
-Uma issue é algo no seu projeto que precisa que uma pessoa olhe: um erro novo, uma mudança em uma API, um monitor que disparou ou um novo padrão de log. O monoscope agrupa os eventos correspondentes em uma única issue, então 10.000 cópias do mesmo erro viram uma issue com uma contagem, e não 10.000 alertas. Abra **Issues** na barra lateral.
+Uma issue é algo no seu projeto que precisa da atenção de uma pessoa: um erro novo, uma mudança em uma API, um monitor que disparou ou um novo padrão de log. O monoscope agrupa os eventos correspondentes em uma única issue, então 10.000 cópias do mesmo erro viram uma issue com uma contagem, e não 10.000 alertas. Abra **Issues** na barra lateral.
 
 ```=html
 {% render "docs/components/shot", name: "issues", alt: "A lista de issues com erros, padrões de log e mudanças de API, cada uma com um serviço, uma contagem e quando foi vista pela última vez" %}
@@ -35,7 +35,7 @@ Issues de frontend, como rage clicks, vêm do [SDK de navegador](/docs/sdks/Java
 
 As issues novas chegam em **Inbox**. Mova cada uma para a aba adequada:
 
-- **Acknowledge** move a issue para **Acknowledged**. Use quando alguém estiver trabalhando nela. Você pode reconhecer por um tempo determinado.
+- **Acknowledge** move a issue para **Acknowledged**. Use quando alguém estiver trabalhando nela. Você pode marcar como reconhecida por um tempo determinado.
 - **Archive** move a issue para **Archived**. Você pode arquivar por um tempo determinado, ou **Until it escalates**, para que a issue volte se piorar.
 - **Resolve** fecha a issue. Se o erro voltar, o monoscope avisa você de novo.
 - **Mark as spam** move o ruído para **Spam**.

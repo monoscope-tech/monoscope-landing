@@ -10,7 +10,7 @@ ogTitle: Dashboards - Gráficos, plantillas y dashboards como código
 Un dashboard es una página de gráficos, tablas y estadísticas que ejecutan consultas sobre tus logs, spans y métricas. Cada proyecto empieza con dashboards integrados, y puedes agregar los tuyos. Abre **Dashboards** en la barra lateral.
 
 ```=html
-{% render "docs/components/shot", name: "dashboard-overview", alt: "The Overview dashboard with traffic, P95 latency, error rate and a services health table" %}
+{% render "docs/components/shot", name: "dashboard-overview", alt: "El dashboard Overview con tráfico, latencia P95, tasa de errores y una tabla del estado de los servicios" %}
 ```
 
 {#Built-in-Dashboards}
@@ -21,7 +21,7 @@ Un dashboard es una página de gráficos, tablas y estadísticas que ejecutan co
 - **Real User Monitoring** muestra vistas de página, errores del navegador, web vitals y sesiones del [SDK de navegador](/docs/sdks/Javascript/browser/).
 
 ```=html
-{% render "docs/components/shot", name: "dashboard-service", alt: "A service dashboard with traffic, latency and status code charts" %}
+{% render "docs/components/shot", name: "dashboard-service", alt: "Un dashboard de servicio con gráficos de tráfico, latencia y códigos de estado" %}
 ```
 
 Usa los filtros de la parte superior de un dashboard, como **Service**, para acotar todos los widgets a la vez. Haz clic en **Save view** para guardar un conjunto de filtros.
@@ -79,4 +79,4 @@ widgets:
 
 Un dashboard también puede tener `tabs` y `variables`. Una variable agrega un filtro en la parte superior del dashboard, y las consultas de los widgets pueden usar su valor.
 
-Para guardar los dashboards en Git, abre **Repositories**, selecciona un repositorio y configura **Configuration sync**. Asigna cada dashboard personalizado al repositorio que contiene su archivo. Cada repositorio mantiene su propia rama, carpeta y estado de sincronización. Después, monoscope gestiona los dashboards en una carpeta del repositorio mediante pull requests. Los agentes de programación también pueden crear y modificar dashboards con la [CLI](/docs/ai/cli/) o el [servidor MCP](/docs/ai/mcp/) (`apply_dashboard`).
+Para guardar los dashboards en Git, abre **Repositories**, selecciona un repositorio y configura **Configuration sync**. Asigna cada dashboard personalizado al repositorio que contiene su archivo. Cada repositorio mantiene su propia rama, carpeta y estado de sincronización. Después, monoscope gestiona los dashboards en una carpeta del repositorio mediante pull requests. Los agentes de código también pueden crear y modificar dashboards con la [CLI](/docs/ai/cli/) o el [servidor MCP](/docs/ai/mcp/) (`apply_dashboard`).

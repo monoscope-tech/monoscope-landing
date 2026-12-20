@@ -8,9 +8,9 @@ ogTitle: Integración de Go Gin con OpenTelemetry
 # Integración de Go Gin con OpenTelemetry
 
 {#Set-Up-With-Your-Coding-Agent}
-## Configúralo con tu agente de programación
+## Configúralo con tu agente de código
 
-Tu agente de programación puede añadir la instrumentación por ti. Instala las skills de monoscope y el CLI de monoscope:
+Tu agente de código puede agregar la instrumentación por ti. Instala las skills de monoscope y la CLI de monoscope:
 
 ```sh
 # Claude Code
@@ -31,7 +31,7 @@ Después pide a tu agente que instrumente el proyecto. En Claude Code, ejecuta:
 /monoscope-skills:instrument Add OpenTelemetry for monoscope to this project
 ```
 
-La skill usa el CLI para añadir el SDK y comprobar que los eventos llegan. Para hacer la configuración a mano, sigue los pasos de abajo. Si prefieres la ayuda de una persona, [escríbenos](mailto:hello@monoscope.tech).
+La skill usa la CLI para agregar el SDK y comprobar que los eventos llegan. Para hacer la configuración a mano, sigue los pasos de abajo. Si prefieres ayuda de una persona, [escríbenos](mailto:hello@monoscope.tech).
 
 {#Installation}
 ## Instalación
@@ -442,5 +442,5 @@ El mismo wrapper sirve para las funciones de tareas de `robfig/cron`, los suscri
 ## Próximos pasos
 
 - Envía algunas solicitudes a tu aplicación. Después abre **Explorer** en [monoscope](https://app.monoscope.tech) para ver las solicitudes, los logs y los traces.
-- [Oriéntate en el dashboard](/docs/dashboard/): issues, monitores, dashboards y el API catalog.
-- [Investiga desde tu terminal o tu agente](/docs/ai/) con el CLI, las skills y el servidor MCP.
+- [Oriéntate en el dashboard](/docs/dashboard/): issues, monitores, dashboards y el catálogo de APIs.
+- [Investiga desde tu terminal o tu agente](/docs/ai/) con la CLI, las skills y el servidor MCP.

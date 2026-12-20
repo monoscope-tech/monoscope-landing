@@ -20,7 +20,7 @@ sections:
         body: "Le temps passé dans chaque opération en aval : la requête SQL, l’appel au cache, l’API du fournisseur."
   - id: slow-request
     eyebrow: La requête lente
-    title: De la courbe p95 à la requête qui l’a fixée
+    title: De la courbe p95 à la requête qui en est responsable
     lead: 'Chaque endpoint liste ses traces les plus lentes. Ouvrez-en une et vous voyez où sont passées 3,4 secondes, span par span, avec le body de requête et de réponse qui l’a ralentie.'
     link_label: Tracing distribué
     bullets:

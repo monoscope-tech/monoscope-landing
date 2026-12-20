@@ -9,7 +9,7 @@ title: "Traces"
 Une trace montre une requête pendant qu’elle traverse vos services. Chaque étape est un span. La vue de trace affiche chaque span avec son service, sa durée et ses erreurs, pour que vous voyiez où le temps est passé et quel appel a échoué.
 
 ```=html
-{% render "docs/components/shot", name: "trace", alt: "Un waterfall de trace avec des spans de plusieurs services et le temps pris par chacun" %}
+{% render "docs/components/shot", name: "trace", alt: "Une cascade de trace avec des spans de plusieurs services et le temps pris par chacun" %}
 ```
 
 {#Open-a-Trace}

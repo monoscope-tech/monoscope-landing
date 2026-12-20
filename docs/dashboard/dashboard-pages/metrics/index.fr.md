@@ -13,7 +13,7 @@ Les onglets **Metrics** et **Service Map** se trouvent dans l’[Explorer](/docs
 ## Métriques
 
 ```=html
-{% render "docs/components/shot", name: "metrics", alt: "L’explorateur de métriques avec un graphique par métrique, regroupés par nom de métrique" %}
+{% render "docs/components/shot", name: "metrics", alt: "L’explorateur de métriques avec un graphique par métrique, les graphiques étant regroupés par nom de métrique" %}
 ```
 
 Les métriques proviennent des SDK OpenTelemetry et de l’OpenTelemetry Collector, ou de vos endpoints Prometheus. Pour collecter un endpoint Prometheus, voir [Prometheus](/docs/dashboard/settings-pages/prometheus/).

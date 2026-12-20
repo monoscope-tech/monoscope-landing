@@ -186,7 +186,7 @@ traceloop.initialize({
 {#Mastra-and-other-OpenTelemetry-native-frameworks}
 ### Mastra et les autres frameworks natifs OpenTelemetry
 
-Pour Mastra, l’OpenAI Agents SDK pour JavaScript et les autres frameworks qui exportent de l’OpenTelemetry, il suffit de diriger leur exporteur OTLP vers monoscope avec les variables ci-dessus.
+Pour Mastra, l’OpenAI Agents SDK pour JavaScript et les autres frameworks qui exportent de l’OpenTelemetry, il suffit de diriger leur exporter OTLP vers monoscope avec les variables ci-dessus.
 
 {#Go-Rust-Java-NET-and-other-languages}
 ## Go, Rust, Java, .NET et autres langages

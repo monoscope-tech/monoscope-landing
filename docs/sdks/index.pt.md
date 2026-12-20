@@ -46,7 +46,7 @@ pages:
 {#SDK-Guides}
 # Guias de SDK
 
-Cada guia mostra como enviar logs, traces e métricas da sua stack para o monoscope com OpenTelemetry. Os SDKs do monoscope para Node.js, Python, Go, PHP, Java e .NET adicionam bodies opcionais de requisição e resposta, reporte de erros e suporte a clientes HTTP de saída. O [guia do Phoenix](/docs/sdks/elixir/phoenix/) diferencia o cliente legado de requisições de uma integração com OpenTelemetry.
+Cada guia mostra como enviar logs, traces e métricas da sua stack para o monoscope com OpenTelemetry. Os SDKs do monoscope para Node.js, Python, Go, PHP, Java e .NET adicionam a captura opcional dos bodies de requisição e resposta, o reporte de erros e o monitoramento dos clientes HTTP de saída suportados. O [guia do Phoenix](/docs/sdks/elixir/phoenix/) diferencia o cliente legado de requisições de uma integração com OpenTelemetry.
 
 Para uma linguagem sem SDK do monoscope, use o [OpenTelemetry](/docs/sdks/opentelemetry/) diretamente. Para deixar seu agente de código fazer a configuração, leia [Primeiros passos](/docs/onboarding/#connect-your-application).
 

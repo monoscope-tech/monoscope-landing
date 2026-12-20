@@ -35,7 +35,7 @@ sections:
   - id: rum
     eyebrow: Real user monitoring
     title: 'Pour quels navigateurs, pages et utilisateurs ça casse'
-    lead: 'Un dashboard RUM affiche les pages vues, les erreurs navigateur et les Core Web Vitals au P75. Ventilez l’audience par navigateur, système d’exploitation et appareil pour voir où se situe le taux d’erreur.'
+    lead: 'Un dashboard RUM affiche les pages vues, les erreurs navigateur et les Core Web Vitals au P75. Ventilez l’audience par navigateur, système d’exploitation et appareil pour voir où les erreurs se concentrent.'
     link_label: Configurer le RUM
     bullets:
       - title: Core Web Vitals par page
@@ -60,9 +60,9 @@ faqs:
   - q: "Le session replay ralentit-il mon site ?"
     a: Le SDK enregistre les changements du DOM avec rrweb et les envoie par lots. Baissez replaySampleRate si vous n’avez besoin que d’une partie des sessions.
   - q: "Puis-je garder les replays dans mon propre bucket ?"
-    a: 'Oui. Avec l’offre à votre propre bucket, les replays sont écrits dans votre bucket S3 en JSON rrweb, à côté de vos logs et de vos traces.'
+    a: 'Oui. Avec l’offre qui utilise votre propre bucket, les replays sont écrits dans votre bucket S3 en JSON rrweb, à côté de vos logs et de vos traces.'
   - q: "Ai-je besoin du SDK navigateur pour le dashboard RUM ?"
     a: 'Oui. Le SDK navigateur envoie les pages vues, les Web Vitals, les erreurs et les replays. Votre backend peut utiliser n’importe quel SDK OpenTelemetry.'
   - q: "En quoi est-ce différent de setUser et setTenant côté serveur ?"
-    a: 'Ces fonctions rattachent un utilisateur et un tenant aux spans des requêtes backend. Le session replay enregistre le navigateur. Utilisez les deux, et un replay et les requêtes qu’il a émises portent le même utilisateur.'
+    a: 'Ces fonctions rattachent un utilisateur et un tenant aux spans des requêtes backend. Le session replay enregistre le navigateur. Utilisez les deux : un replay et les requêtes qu’il a émises portent alors le même utilisateur.'
 ---

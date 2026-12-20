@@ -46,7 +46,7 @@ sections:
         body: "O feedback que seus usuários enviam de dentro do seu produto chega como uma issue, ao lado das requisições ao redor."
   - id: review
     eyebrow: "Antes do merge"
-    title: "Cada pull request, verificado contra a produção"
+    title: "Cada pull request, conferido com a produção"
     lead: "Seja quem for o autor, uma pessoa, seu agente ou o monoscope, cada pull request aberto recebe um comentário com o que o tráfego real diz sobre as linhas alteradas: quantas requisições passaram por elas, quantas falharam e o que verificar antes do merge."
     github_review:
       title: "Faz retry do tratamento de webhooks do Stripe em caso de 5xx"

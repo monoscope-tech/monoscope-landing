@@ -21,7 +21,7 @@ sections:
     link_label: "Monitorea las llamadas salientes"
   - id: changes
     eyebrow: "Cambios incompatibles"
-    title: "Sabe cuándo una API cambia de forma, antes que tus clientes"
+    title: "Entérate de cuándo una API cambia de forma, antes que tus clientes"
     lead: "Un proveedor deja de enviar tracking_id. Su API sigue respondiendo 200 OK, nada lanza una excepción y los traces siguen en verde. monoscope compara cada respuesta con la forma que aprendió y señala el campo faltante con las solicitudes que lo demuestran."
     bullets:
       - title: "Campos agregados, eliminados o con otro tipo"
@@ -36,7 +36,7 @@ sections:
   - id: proof
     eyebrow: "El comprobante"
     title: "Cuando alguien lo discuta, muéstrale la solicitud"
-    lead: "Un cliente llevó a un proveedor a juicio. El proveedor había confirmado cada solicitud con un 200 y nunca hizo el trabajo. Las solicitudes guardadas, con lo que se envió y lo que volvió al milisegundo, fueron el caso."
+    lead: "Un cliente llevó a un proveedor a juicio. El proveedor había confirmado cada solicitud con un 200 y nunca hizo el trabajo. Las solicitudes guardadas, con lo que se envió y lo que volvió al milisegundo, fueron la base del caso."
     bullets:
       - title: "Soporte identifica al socio"
         body: "\"Nuestro equipo de soporte técnico pudo ver a través de APItoolkit qué socio de integración externo era responsable.\" Joshua Chinemezum, CEO de Platnova."

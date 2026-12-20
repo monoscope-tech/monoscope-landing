@@ -34,7 +34,7 @@ sections:
     link_label: "Veja o rastreamento de erros"
   - id: rum
     eyebrow: "Monitoramento de usuários reais"
-    title: "Em quais navegadores, páginas e usuários quebra"
+    title: "Para quais navegadores, páginas e usuários algo quebra"
     lead: "Um dashboard de RUM mostra page views, erros de navegador e Core Web Vitals no P75. Divida o público por navegador, sistema operacional e dispositivo para ver onde está a taxa de erros."
     bullets:
       - title: "Core Web Vitals por página"

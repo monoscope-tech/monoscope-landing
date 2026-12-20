@@ -50,7 +50,7 @@ sections:
     github_review:
       title: Simplifica el handler de webhooks de Acme
       verdict: Vale la pena revisarlo
-      finding: "La nueva guarda retorna antes cuando falta <code>tracking_id</code>, algo que le faltó al 3% de las respuestas de acme-logistics esta semana."
+      finding: "La nueva validación retorna antes de tiempo cuando falta <code>tracking_id</code>, un campo que faltaba en el 3% de las respuestas de acme-logistics esta semana."
       next_check: Reproduce una de esas respuestas contra esta rama.
     bullets:
       - title: "Ligado a las líneas que cambiaron"
@@ -65,7 +65,7 @@ sections:
     lead: "\"Los pedidos están atascados desde esta mañana. ¿Acme cambió algo?\" monoscope responde en el hilo a partir de tus logs, traces, métricas, solicitudes guardadas y deploys, con un gráfico y enlaces a las solicitudes que usó. Las preguntas de seguimiento conservan el contexto."
     bullets:
       - title: "Empieza desde la alerta"
-        body: "Responde en el hilo de una alerta e investiga ese incidente, con la evidencia ya acotada a él."
+        body: "Responde en el hilo de una alerta y la IA investiga ese incidente, con la evidencia ya acotada a él."
       - title: "Muestra su razonamiento"
         body: "Una lista de progreso en el hilo muestra cada consulta mientras se ejecuta. Detenla en cualquier momento."
       - title: "Solo para los miembros de tu proyecto"
@@ -84,13 +84,13 @@ sections:
         body: "Investiga un incidente, clasifica alertas de guardia, gestiona monitores y agrega instrumentación, en Claude Code o Codex."
     link_label: "Conecta tu agente"
 faqs:
-  - q: "¿La IA cambia producción por su cuenta?"
+  - q: "¿La IA hace cambios en producción por su cuenta?"
     a: "No. Las correcciones llegan como pull requests que pasan por tu revisión y tu CI. Las rutinas no pueden actuar a menos que permitas acciones para esa rutina, y sus revisiones de pull requests son solo comentarios. Tu revisión y tu CI deciden qué se publica."
   - q: "¿Qué lee que otros AI SRE no leen?"
     a: "Los bodies de solicitud y respuesta de tus llamadas a APIs y de las llamadas que haces a proveedores, guardados en Cloud sin muestreo, junto a logs, traces y métricas. Las capas de IA que funcionan sobre Datadog o Sentry solo ven lo que esas herramientas guardaron."
   - q: "¿Esto es AIOps o análisis de causa raíz con IA?"
     a: "Hace la parte de la causa raíz. Cada error nuevo recibe una causa raíz escrita y una categoría, y cada investigación cita las solicitudes, traces, logs y deploys que usó. Después abre un pull request con la corrección. No reemplaza tu proceso de incidentes; le da evidencia."
-  - q: "¿Necesito su SDK o basta con OpenTelemetry?"
+  - q: "¿Necesito el SDK de monoscope o basta con OpenTelemetry?"
     a: "Cualquier exporter de OpenTelemetry sirve para logs, traces y métricas. Los bodies de solicitud y respuesta vienen de los SDK de monoscope, que enmascaran los campos que listas antes de que algo salga de tu aplicación."
   - q: "¿Puede leer nuestro código?"
     a: "Solo los repositorios que vincules. Lee el código fuente en el commit exacto que se desplegó, tus runbooks y tus deployments de GitHub, así que su respuesta coincide con el código que se ejecutó."

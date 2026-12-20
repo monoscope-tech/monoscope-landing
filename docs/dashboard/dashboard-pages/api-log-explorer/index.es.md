@@ -10,7 +10,7 @@ ogTitle: Explorer - Busca logs, spans y solicitudes
 En el Explorer buscas cada log, span y solicitud que envían tus servicios. Con el SDK del framework y la captura de bodies activada, una solicitud HTTP puede incluir sus headers y los bodies de la solicitud y la respuesta. Abre la solicitud para inspeccionar los datos capturados. Abre **Explorer** en la barra lateral.
 
 ```=html
-{% render "docs/components/shot", name: "log-explorer", alt: "The Explorer with a query bar, an event-count chart, a latency chart and a list of logs and spans" %}
+{% render "docs/components/shot", name: "log-explorer", alt: "El Explorer con una barra de consulta, un gráfico de conteo de eventos, un gráfico de latencia y una lista de logs y spans" %}
 ```
 
 El Explorer tiene cuatro pestañas en la parte superior:
@@ -75,7 +75,7 @@ En los resultados, haz clic derecho en el valor de un campo para abrir más acci
 Haz clic en una fila para abrir el evento. Para una solicitud HTTP, las pestañas muestran la solicitud y la respuesta completas:
 
 ```=html
-{% render "docs/components/shot", name: "log-explorer-request", alt: "An open request in the Explorer with tabs for attributes, headers, request body and response body" %}
+{% render "docs/components/shot", name: "log-explorer-request", alt: "Una solicitud abierta en el Explorer con pestañas de atributos, headers, body de la solicitud y body de la respuesta" %}
 ```
 
 - **Attributes**, **Headers** y **Params**: los atributos de OpenTelemetry, los headers HTTP y los parámetros de la query.

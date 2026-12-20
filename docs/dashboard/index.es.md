@@ -85,7 +85,7 @@ settings:
 {#Product-Guide}
 # Guía del producto
 
-Estas guías describen cada página de la app de monoscope: qué muestra y cómo usarla. Para enviar datos a monoscope primero, consulta [Primeros pasos](/docs/onboarding/). Para trabajar con monoscope desde una terminal o un agente de programación, consulta [IA](/docs/ai/).
+Estas guías describen cada página de la app de monoscope: qué muestra y cómo usarla. Para enviar datos a monoscope primero, consulta [Primeros pasos](/docs/onboarding/). Para trabajar con monoscope desde una terminal o un agente de código, consulta [IA](/docs/ai/).
 
 {#Pages}
 ## Páginas

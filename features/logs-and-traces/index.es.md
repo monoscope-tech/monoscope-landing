@@ -31,7 +31,7 @@ sections:
       - title: "Patrones, no 40.000 líneas"
         body: "Las líneas de log parecidas se agrupan en patrones, así que la nueva destaca."
       - title: "Consultas guardadas y recientes"
-        body: "Guarda las consultas que tu equipo ejecuta en cada incidente; las recientes se guardan por ti."
+        body: "Guarda las consultas que tu equipo ejecuta en cada incidente; las recientes se guardan automáticamente."
     code_label: "KQL · errores de servidor por servicio en la última hora"
     link_label: "Referencia del lenguaje de consulta"
   - id: trace

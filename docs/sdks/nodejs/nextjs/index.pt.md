@@ -145,7 +145,7 @@ Passe um objeto com estes campos opcionais como segundo argumento do wrapper:
 :::
 
 {#Reporting-Errors}
-## Relatório de erros
+## Reporte de erros
 
 O monoscope detecta muitos problemas de API automaticamente. Reportar erros acrescenta contexto do backend a uma requisição com falha, como fazem o Sentry e o Bugsnag. Para reportar um erro, chame `reportError`.
 

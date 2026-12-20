@@ -125,7 +125,7 @@ fazer a correspondência. Veja os [exemplos de SKILL.md](https://github.com/mono
 para conhecer o formato.
 
 {#Pointing-at-a-self-hosted-server}
-## Apontando para um servidor self-hosted
+## Apontando para um servidor próprio
 
 Defina `MONOSCOPE_API_URL`:
 

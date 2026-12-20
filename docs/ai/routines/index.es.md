@@ -10,7 +10,7 @@ ogTitle: Rutinas - Revisiones programadas de tu proyecto con IA
 Una rutina es una revisión con IA que se ejecuta de forma programada. Revisa tu proyecto en busca de un tipo de problema, como errores que volvieron o servicios que dejaron de enviar datos, y publica lo que encuentra. Por defecto, las rutinas son de solo lectura. Abre la vista **Agents** en la barra lateral y haz clic en **Routines**.
 
 ```=html
-{% render "docs/components/shot", name: "routines", alt: "The routines page with installed routines, recent runs and the catalog of built-in routines" %}
+{% render "docs/components/shot", name: "routines", alt: "La página de rutinas con las rutinas instaladas, las ejecuciones recientes y el catálogo de rutinas integradas" %}
 ```
 
 {#Reports-and-Review-Workflows}

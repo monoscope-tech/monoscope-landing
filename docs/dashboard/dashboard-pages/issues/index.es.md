@@ -10,7 +10,7 @@ ogTitle: Issues - Errores, cambios de API y alertas en una sola bandeja
 Un issue es algo de tu proyecto que necesita que una persona lo revise: un error nuevo, un cambio en una API, un monitor que se disparó o un nuevo patrón de logs. monoscope agrupa los eventos coincidentes en un solo issue, así que 10.000 copias del mismo error forman un issue con un conteo, no 10.000 alertas. Abre **Issues** en la barra lateral.
 
 ```=html
-{% render "docs/components/shot", name: "issues", alt: "The issues list with errors, log patterns and API changes, each with a service, a count and when it was last seen" %}
+{% render "docs/components/shot", name: "issues", alt: "La lista de issues con errores, patrones de logs y cambios de API, cada uno con su servicio, un conteo y cuándo se vio por última vez" %}
 ```
 
 {#Issue-Types}
@@ -26,7 +26,7 @@ Usa los chips encima de la lista para mostrar un tipo a la vez.
 | **API changes** | Un endpoint nuevo, o campos agregados, eliminados o modificados en una solicitud o una respuesta. |
 | **Feedback** | Comentarios que tus usuarios enviaron desde tu app. |
 
-La pestaña **Synthetic** contiene los errores vistos solo desde navegadores automatizados, como tests end-to-end y bots. Se quedan fuera de las demás pestañas hasta que un usuario real se encuentra con el error.
+La pestaña **Synthetic** contiene los errores vistos solo desde navegadores automatizados, como tests end-to-end y bots. Se quedan fuera de las demás pestañas hasta que un usuario real se encuentre con el error.
 
 Los issues de frontend, como los rage clicks, vienen del [SDK de navegador](/docs/sdks/Javascript/browser/).
 
@@ -48,7 +48,7 @@ Selecciona varios issues para actuar sobre todos a la vez. Para combinar dos iss
 Haz clic en un issue para abrirlo. La página muestra el evento seleccionado y su contexto:
 
 ```=html
-{% render "docs/components/shot", name: "issue-detail", alt: "An open issue with the error message, its trace, tags and the AI analysis panel" %}
+{% render "docs/components/shot", name: "issue-detail", alt: "Un issue abierto con el mensaje de error, su trace, etiquetas y el panel de análisis de IA" %}
 ```
 
 - **Highlights** y **Contexts**: el nivel, la versión, el usuario, el runtime y los IDs de trace.

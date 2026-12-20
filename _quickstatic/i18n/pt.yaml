@@ -79,7 +79,7 @@ compare:
   cost_caption: "Custo mensal no monoscope e no {name}"
   eyebrow: "monoscope vs {name}"
   fit_title: "Qual combina com o seu time"
-  labels: "Bodies de requisição e resposta, de entrada e de saída|Mudanças incompatíveis em APIs de terceiros|A IA vê a requisição completa|A IA investiga a causa raiz|Preço|Open source e self-hosting|Dados no seu próprio bucket|Cobertura"
+  labels: "Bodies de requisição e resposta, de entrada e de saída|Mudanças incompatíveis em APIs de terceiros|A IA vê a requisição completa|A IA investiga a causa raiz|Preço|Open source e hospedagem própria|Dados no seu próprio bucket|Cobertura"
   migration_call: "Agende uma call de migração"
   mono: "yes~Cada chamada, sem amostragem nos planos pagos|yes~Detectadas nas respostas armazenadas|yes~Sim|yes~Integrado, responde no Slack|list~US$ 29/mês para 20 mi de eventos;depois US$ 1 por milhão;Bodies e métricas incluídos;Sem cobrança por host nem por indexação|yes~AGPL-3.0, grátis para hospedar você mesmo|part~Session replays no seu S3 hoje, plano de US$ 199/mês|yes~Logs, traces, métricas, erros e session replay"
   move_over: "Migre"

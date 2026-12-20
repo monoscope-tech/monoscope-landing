@@ -309,7 +309,7 @@ app.MapGet("/error-tracking", async context =>
 {#Monitoring-Outgoing-Requests}
 ## Monitorando requisições de saída
 
-Requisições de saída são chamadas a APIs externas feitas pela sua API. Por padrão, o monoscope monitora todas as requisições que os usuários fazem a partir da sua aplicação, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [API Catalog](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
+Requisições de saída são chamadas a APIs externas feitas pela sua API. Por padrão, o monoscope monitora todas as requisições que os usuários fazem a partir da sua aplicação, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
 
 Para monitorar requisições HTTP de saída, use o handler `APIToolkitObservingHandler()`. Veja um exemplo da configuração de requisições de saída com este SDK em um endpoint de exemplo `/monitor-requests`, que faz uma requisição GET assíncrona com `HttpClient` para a URL de um endpoint público de exemplo.
 
@@ -415,7 +415,7 @@ Em hosts de console de execução única (`Host.CreateApplicationBuilder` seguid
 ## Próximos passos
 
 - Envie algumas requisições para a sua aplicação. Depois abra o **Explorer** no [monoscope](https://app.monoscope.tech) para ver as requisições, os logs e os traces.
-- [Conheça o dashboard](/docs/dashboard/): issues, monitores, dashboards e o API catalog.
+- [Conheça o dashboard](/docs/dashboard/): issues, monitores, dashboards e o catálogo de APIs.
 - [Investigue pelo terminal ou pelo seu agente](/docs/ai/) com a CLI, as skills e o servidor MCP.
 
 ```=html

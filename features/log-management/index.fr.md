@@ -4,7 +4,7 @@ title: Gestion des logs avec la requête derrière chaque ligne
 description: "Gestion des logs sur OpenTelemetry : cherchez dans les logs en langage courant ou en KQL, voyez la requête et la trace derrière chaque ligne, et recevez une issue quand un nouveau pattern apparaît."
 eyebrow: Gestion des logs
 h1: La gestion des logs avec la requête derrière chaque ligne
-pitch: "Collectez les logs de chaque service, cherchez-y et créez des alertes dessus, pour 1 $US par million d’événements. Chaque ligne renvoie à la requête et à la trace qui l’ont écrite, donc l’AI SRE lit le payload."
+pitch: "Collectez et interrogez les logs de chaque service, et créez des alertes dessus, pour 1 $US par million d’événements. Chaque ligne renvoie à la requête et à la trace qui l’ont écrite, donc l’AI SRE lit le payload."
 sections:
   - id: context
     eyebrow: Contexte
@@ -21,12 +21,12 @@ sections:
   - id: search
     eyebrow: Analyse des logs
     title: 'Demandez en langage courant, ou écrivez la requête'
-    lead: "Tapez « requêtes qui ont pris plus d’une seconde » et monoscope écrit duration > 1s. Lisez-la, modifiez-la, enregistrez-la. Les facettes sur le service, le niveau et le code de statut affichent les comptes avant que vous cliquiez."
+    lead: "Tapez « requêtes qui ont pris plus d’une seconde » et monoscope écrit duration > 1s. Relisez la requête, modifiez-la, enregistrez-la. Les facettes sur le service, le niveau et le code de statut affichent les comptes avant que vous cliquiez."
     link_label: Référence du langage de requête
     code_label: 'KQL · logs d’erreur par service, dernière heure'
     bullets:
       - title: "Des patterns, pas 40 000 lignes"
-        body: 'Les lignes similaires sont regroupées en patterns avec un compteur, donc celle qui est nouvelle ressort.'
+        body: 'Les lignes similaires sont regroupées en patterns avec un compteur, pour que le nouveau pattern ressorte.'
       - title: Live tail
         body: 'Affichez les nouveaux logs en continu dès leur arrivée, filtrés par la requête que vous êtes déjà en train d’exécuter.'
       - title: Une seule requête partout

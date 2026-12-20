@@ -59,7 +59,7 @@ faqs:
   - q: "Preciso do SDK do monoscope?"
     a: "Não. Qualquer SDK ou collector de OpenTelemetry envia logs, traces e métricas. Nossos SDKs acrescentam os bodies de requisição e resposta, com mascaramento."
   - q: "Quais protocolos vocês aceitam?"
-    a: "OTLP via gRPC e via HTTP, ambos em https://otel.monoscopehq.com (porta 443). Envie sua API key como atributo de resource ou header x-api-key."
+    a: "OTLP via gRPC e via HTTP, ambos em https://otel.monoscopehq.com (porta 443). Envie sua API key no atributo de resource x-api-key ou no header de mesmo nome."
   - q: "Posso enviar para o monoscope e para o meu fornecedor atual ao mesmo tempo?"
     a: "Sim. Adicione o monoscope como um segundo exporter no seu collector e compare os dois por uma ou duas semanas antes de trocar."
   - q: "Como é a cobrança?"

@@ -8,10 +8,10 @@ pitch: 'Pointez n’importe quel SDK ou collector OpenTelemetry vers monoscope e
 sections:
   - id: collector
     eyebrow: Collector OpenTelemetry
-    title: 'Un exportateur à changer, aucun nouvel agent'
-    lead: 'monoscope reçoit l’OTLP en gRPC et en HTTP sur https://otel.monoscopehq.com. Gardez le collector, les receivers et les processors que vous utilisez aujourd’hui, ajoutez un exportateur et votre clé d’API, et les données commencent à arriver.'
+    title: 'Un exporter à changer, aucun nouvel agent'
+    lead: 'monoscope reçoit l’OTLP en gRPC et en HTTP sur https://otel.monoscopehq.com. Gardez le collector, les receivers et les processors que vous utilisez aujourd’hui, ajoutez un exporter et votre clé d’API, et les données commencent à arriver.'
     link_label: Guide de configuration OpenTelemetry
-    code_label: otel-collector.yaml · ajouter monoscope comme exportateur
+    code_label: otel-collector.yaml · ajouter monoscope comme exporter
     bullets:
       - title: N’importe quel langage
         body: "Rust, Ruby, Scala, C++, Swift : n’importe quel SDK OpenTelemetry exporte directement vers monoscope avec quatre variables d’environnement."
@@ -61,7 +61,7 @@ faqs:
   - q: "Quels protocoles acceptez-vous ?"
     a: 'L’OTLP en gRPC et en HTTP, tous deux sur https://otel.monoscopehq.com (port 443). Envoyez votre clé d’API comme attribut de ressource ou en-tête x-api-key.'
   - q: "Puis-je envoyer vers monoscope et mon fournisseur actuel en même temps ?"
-    a: Oui. Ajoutez monoscope comme second exportateur dans votre collector et comparez les deux pendant une ou deux semaines avant de basculer.
+    a: Oui. Ajoutez monoscope comme second exporter dans votre collector et comparez les deux pendant une ou deux semaines avant de basculer.
   - q: "Comment est-ce facturé ?"
     a: "À l’événement, pas à l’hôte. Gratuit jusqu’à 10 000 événements par jour ; Cloud coûte 29 $US par mois pour 20 millions d’événements, puis 1 $US par million. Métriques : 20 M de points inclus, puis 1 $US par 10 M."
   - q: "Puis-je l’auto-héberger ?"

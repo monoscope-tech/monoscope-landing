@@ -10,7 +10,7 @@ ogTitle: AI SRE - Investiga incidentes con la IA de monoscope
 La IA de monoscope investiga tu proyecto por ti. Hazle una pregunta en lenguaje natural. Ejecuta consultas sobre tus logs, traces y métricas, lee tus issues, monitores y dashboards, y responde con la evidencia: las consultas que ejecutó, los gráficos y los eventos que respaldan cada afirmación.
 
 ```=html
-{% render "docs/components/shot", name: "ai-chat", alt: "An AI investigation thread with findings for each service, a chart of errors by service, and the tool calls the AI made" %}
+{% render "docs/components/shot", name: "ai-chat", alt: "Un hilo de investigación de la IA con hallazgos por servicio, un gráfico de errores por servicio y las llamadas a herramientas que hizo la IA" %}
 ```
 
 {#Start-an-Investigation}
@@ -63,6 +63,6 @@ Con un repositorio conectado:
 - **Sincronización de configuración**: los dashboards se pueden guardar como archivos YAML en el repositorio. Consulta [Dashboards como código](/docs/dashboard/dashboard-pages/dashboard/#Dashboards-as-Code).
 
 {#Use-the-AI-from-Your-Coding-Agent}
-## Usa la IA desde tu agente de programación
+## Usa la IA desde tu agente de código
 
-Para darle a Claude Code, Cursor u otro agente de programación el mismo acceso a tu telemetría, usa la [CLI y las skills](/docs/ai/cli/) o el [servidor MCP](/docs/ai/mcp/).
+Para darle a Claude Code, Cursor u otro agente de código el mismo acceso a tu telemetría, usa la [CLI y las skills](/docs/ai/cli/) o el [servidor MCP](/docs/ai/mcp/).

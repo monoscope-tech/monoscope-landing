@@ -153,7 +153,7 @@ Chaves válidas: `api_url`, `project`, `api_key`.
 |---|---|
 | `MONOSCOPE_API_KEY` | API key. Tem precedência sobre o token armazenado. |
 | `MONOSCOPE_PROJECT` | UUID do projeto padrão. Pode ser sobrescrito em cada execução com `--project/-p`. |
-| `MONOSCOPE_API_URL` | URL base da API (padrão: `https://api.monoscope.tech`). Aponte para `http://localhost:8080` para usar um servidor self-hosted de desenvolvimento. |
+| `MONOSCOPE_API_URL` | URL base da API (padrão: `https://api.monoscope.tech`). Aponte para `http://localhost:8080` para usar um servidor de desenvolvimento hospedado por você. |
 | `MONOSCOPE_FORCE_COLOR` | Defina como `1` para manter a tabela colorida quando o stdout vai para um pipe (caso contrário, a detecção de pipe muda para JSON). |
 | `MONOSCOPE_DEBUG` | Defina como `1` (ou passe `--debug`) para imprimir no stderr a URL e os parâmetros de cada requisição enviada. Com `--debug`, o servidor também inclui o texto bruto de exceções de SQL / Hasql em `error.details`. |
 

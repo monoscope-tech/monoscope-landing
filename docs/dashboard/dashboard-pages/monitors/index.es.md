@@ -10,7 +10,7 @@ ogTitle: Monitores - Alertas sobre consultas, uptime checks y monitores de cron
 Un monitor ejecuta una consulta de forma programada y alerta a tu equipo cuando el resultado cruza un umbral. monoscope también tiene uptime checks para URLs y monitores de cron para tareas programadas. Abre **Monitors** en la barra lateral.
 
 ```=html
-{% render "docs/components/shot", name: "monitors", alt: "The monitors list with each monitor's query, schedule, last run and thresholds" %}
+{% render "docs/components/shot", name: "monitors", alt: "La lista de monitores con la consulta, la programación, la última ejecución y los umbrales de cada monitor" %}
 ```
 
 Usa las pestañas **Alerts**, **Uptime**, **Cron** y **Status pages** para elegir el flujo de monitoreo.

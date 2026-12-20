@@ -9,7 +9,7 @@ ogTitle: Guide du SDK Slim
 
 Le middleware Slim de monoscope surveille les requêtes HTTP de votre application Slim. Il s’appuie sur OpenTelemetry pour créer un span pour chaque requête, avec les bodies de la requête et de la réponse, les en-têtes et le code de statut. Il peut aussi surveiller les requêtes sortantes et signaler les erreurs.
 
-Pour commencer, installez le SDK et les paquets PHP d’OpenTelemetry, puis configurez l’exporteur.
+Pour commencer, installez le SDK et les paquets PHP d’OpenTelemetry, puis configurez l’exporter.
 
 ```=html
 <hr>

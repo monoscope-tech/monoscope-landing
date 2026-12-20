@@ -10,7 +10,7 @@ ogTitle: Canales de alerta - Correo electrónico, Slack, Discord, WhatsApp y Pag
 La página **Integrations** define a dónde envía monoscope las alertas del proyecto: correo electrónico, Slack, Discord, WhatsApp y PagerDuty. Abre **Settings** → **Integrations**.
 
 ```=html
-{% render "docs/components/shot", name: "settings-integrations", alt: "The integrations page with email, Slack, Discord, WhatsApp and PagerDuty channels" %}
+{% render "docs/components/shot", name: "settings-integrations", alt: "La página de integraciones con los canales de email, Slack, Discord, WhatsApp y PagerDuty" %}
 ```
 
 Los canales de esta página pertenecen al equipo **@everyone**, que incluye a todos los miembros del proyecto. Para enviar algunas alertas a un grupo más pequeño, crea un [equipo](/docs/dashboard/settings-pages/manage-members/#Teams) con sus propios canales.

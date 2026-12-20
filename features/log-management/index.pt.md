@@ -4,7 +4,7 @@ title: "Gestão de logs com a requisição por trás de cada linha"
 description: "Gestão de logs sobre OpenTelemetry: busque logs em linguagem natural ou KQL, veja a requisição e o trace por trás de cada linha e receba uma issue quando surgir um padrão novo."
 eyebrow: "Gestão de logs"
 h1: "Gestão de logs com a requisição por trás de cada linha"
-pitch: "Colete, busque e crie alertas sobre logs de todos os serviços, a US$ 1 por milhão de eventos. Cada linha leva à requisição e ao trace que a gerou, então o AI SRE lê o payload."
+pitch: "Colete, busque e crie alertas sobre logs de todos os serviços, a US$ 1 por milhão de eventos. Cada linha leva à requisição e ao trace que a geraram, então o AI SRE lê o payload."
 sections:
   - id: context
     eyebrow: "Contexto"

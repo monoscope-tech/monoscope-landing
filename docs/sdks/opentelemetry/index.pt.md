@@ -145,7 +145,7 @@ async fn main() {
 gem 'opentelemetry-exporter-otlp'
 gem 'opentelemetry-instrumentation-all'</code></pre>
     <p>A gem <code>opentelemetry-exporter-otlp</code> envia OTLP apenas por HTTP. Defina <code>OTEL_EXPORTER_OTLP_ENDPOINT="https://otel.monoscopehq.com"</code> e <code>OTEL_EXPORTER_OTLP_PROTOCOL="http/protobuf"</code> em vez dos valores de gRPC acima.</p>
-    <p>Inicialize o OpenTelemetry na inicialização da aplicação, por exemplo em um initializer do Rails:</p>
+    <p>Inicialize o OpenTelemetry quando a aplicação subir, por exemplo em um initializer do Rails:</p>
     <pre><code class="language-ruby">require 'opentelemetry/sdk'
 require 'opentelemetry/exporter/otlp'
 require 'opentelemetry/instrumentation/all'
@@ -408,7 +408,7 @@ Depois, aponte o `OTEL_EXPORTER_OTLP_ENDPOINT` da sua aplicação para `http://l
 | Traces, spans, métricas, logs | Sim | Sim |
 | Captura de bodies de requisição/resposta | Sim | Não |
 | Mascaramento automático de campos | Sim | Não |
-| Middleware de relatório de erros | Sim | Manual |
+| Middleware de reporte de erros | Sim | Manual |
 | Detecção de endpoints | Sim | Sim |
 :::
 

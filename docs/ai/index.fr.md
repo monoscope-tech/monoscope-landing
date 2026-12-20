@@ -33,7 +33,7 @@ title: "IA"
 {#In-Your-Pull-Requests}
 ## Dans vos pull requests
 
-Les [revues d’impact en production](/docs/ai/impact-reviews/) relient une pull request GitHub à la télémétrie de production des services qui lui sont associés. Les [preuves](/docs/ai/proofs/) enregistrent le comportement sur la base de merge et sur la head, avec les commandes, les interactions dans le navigateur et les lacunes de couverture explicites.
+Les [revues d’impact en production](/docs/ai/impact-reviews/) relient une pull request GitHub à la télémétrie de production des services qui lui sont associés. Les [preuves](/docs/ai/proofs/) enregistrent le comportement sur la merge base et sur le dernier commit de la branche (head), avec les commandes, les interactions dans le navigateur et les lacunes de couverture explicites.
 
 {#In-Your-Coding-Agent}
 ## Dans votre agent de code

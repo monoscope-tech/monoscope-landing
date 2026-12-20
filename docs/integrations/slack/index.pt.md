@@ -46,7 +46,7 @@ Para testar sem os seus próprios dados, um admin de projeto pode conectar o Sla
     <figcaption>Uma resposta em uma thread</figcaption>
   </figure>
   <figure>
-    <img src="/assets/img/integrations/slack/assistant-pane.png" alt="O painel de assistente do Monoscope com prompts sugeridos e uma resposta que lista os endpoints mais lentos" width="1600" height="1000" loading="lazy" decoding="async" class="rounded-lg border border-strokeWeak">
+    <img src="/assets/img/integrations/slack/assistant-pane.png" alt="O painel de assistente do monoscope com prompts sugeridos e uma resposta que lista os endpoints mais lentos" width="1600" height="1000" loading="lazy" decoding="async" class="rounded-lg border border-strokeWeak">
     <figcaption>O painel de assistente</figcaption>
   </figure>
   <figure>
@@ -87,7 +87,7 @@ Com o seu consentimento, o monoscope pode buscar as mensagens do Slack que você
 |---|---|
 | `app_mentions:read` | Ver mensagens que mencionam o `@Monoscope`, para poder respondê-las. |
 | `assistant:write` | Funcionar no painel de assistente do Slack e mostrar o status enquanto investiga. |
-| `channels:history`, `groups:history` | Ler a thread em que você pergunta, para que uma pergunta seguinte tenha contexto. |
+| `channels:history`, `groups:history` | Ler a thread em que você pergunta, para que as perguntas de acompanhamento tenham contexto. |
 | `im:history`, `mpim:history` | Ler mensagens diretas e de grupo enviadas ao monoscope. |
 | `channels:read`, `groups:read`, `im:read`, `mpim:read` | Listar os canais para você escolher para onde vão os alertas e verificar de onde veio uma mensagem. |
 | `chat:write` | Publicar alertas, resumos de incidentes e respostas. |
@@ -124,10 +124,10 @@ O monoscope não usa os seus dados nem os dados do Slack para treinar modelos de
 {#Uninstall}
 ## Desinstale
 
-Faça uma destas opções:
+Escolha uma destas opções:
 
 - No Slack, abra **Settings & administration** → **Manage apps**, selecione **Monoscope**, abra **Configuration** e clique em **Remove App**.
-- No monoscope, abra **Settings** → **Integrations** e clique em **Disconnect** ao lado do Slack. Isso apaga a conexão com o workspace armazenada.
+- No monoscope, abra **Settings** → **Integrations** e clique em **Disconnect** ao lado do Slack. Isso apaga a conexão armazenada com o workspace.
 
 Para apagar outros dados armazenados, escreva para [hello@monoscope.tech](mailto:hello@monoscope.tech).
 

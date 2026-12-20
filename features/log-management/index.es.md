@@ -40,7 +40,7 @@ sections:
         body: "Los patrones nuevos y los cambios de tasa se detectan a partir de tu tráfico, por servicio."
       - title: "Monitores sobre cualquier consulta de logs"
         body: "Agrega umbrales a cualquier consulta y envía las alertas a Slack, Discord, PagerDuty, WhatsApp o por correo."
-      - title: "El ruido, encontrado por ti"
+      - title: "El ruido, ya localizado"
         body: "La rutina Noisy log sources ordena los servicios y mensajes que generan más volumen evitable, con los cambios de nivel de log que conviene hacer."
     link_label: "Cómo funcionan los issues"
   - id: collect
@@ -58,7 +58,7 @@ sections:
 faqs:
   - q: "¿Qué cuenta como evento?"
     a: "Una línea de log, un span o una solicitud de API es un evento, sea cual sea su tamaño. Los bodies de solicitud y respuesta no cuentan aparte."
-  - q: "¿Necesito su SDK para enviar logs?"
+  - q: "¿Necesito el SDK de monoscope para enviar logs?"
     a: "No. Cualquier SDK o collector de OpenTelemetry sirve. Nuestros SDK agregan los bodies de solicitud y respuesta y enmascaran los campos que listes antes de que algo salga de tu aplicación."
   - q: "¿Puede reemplazar nuestro stack ELK o Splunk?"
     a: "Para logs de aplicación e infraestructura, sí: búsqueda, patrones, dashboards, monitores y live tail. Primero ejecuta ambos lado a lado durante una o dos semanas, y te ayudamos a mover tus búsquedas guardadas y tus alertas."

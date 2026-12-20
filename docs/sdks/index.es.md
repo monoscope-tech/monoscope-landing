@@ -48,7 +48,7 @@ pages:
 
 Cada guía muestra cómo enviar logs, traces y métricas desde tu stack a monoscope con OpenTelemetry. Los SDK de monoscope para Node.js, Python, Go, PHP, Java y .NET añaden, de forma opcional, los bodies de solicitud y respuesta, el reporte de errores y los clientes HTTP salientes compatibles. La [guía de Phoenix](/docs/sdks/elixir/phoenix/) explica la diferencia entre el cliente heredado de solicitudes y una integración con OpenTelemetry.
 
-Para un lenguaje sin SDK de monoscope, usa [OpenTelemetry](/docs/sdks/opentelemetry/) directamente. Para que tu agente de programación haga la configuración, lee [Primeros pasos](/docs/onboarding/#connect-your-application).
+Para un lenguaje sin SDK de monoscope, usa [OpenTelemetry](/docs/sdks/opentelemetry/) directamente. Para que tu agente de código haga la configuración, lee [Primeros pasos](/docs/onboarding/#connect-your-application).
 
 {#Configure-and-Verify-Your-Integration}
 ## Configura y verifica tu integración

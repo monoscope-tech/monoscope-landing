@@ -4,7 +4,7 @@ title: Votre propre bucket S3 comme base de données
 description: "Chaque requête, payload, log, trace, métrique et replay écrit dans votre bucket S3 en Delta Lake et Parquet ouverts. Rétention illimitée, à partir de 199 $US/mois."
 eyebrow: Votre propre bucket
 h1: Votre bucket S3 devient la base de données
-pitch: 'monoscope écrit chaque requête, réponse, log, trace, métrique et session replay dans votre bucket en Delta Lake et Parquet, et les interroge depuis là. Gardez-les aussi longtemps que vous le souhaitez.'
+pitch: 'monoscope écrit chaque requête, réponse, log, trace, métrique et session replay dans votre bucket en Delta Lake et Parquet, et les interroge directement dans le bucket. Gardez-les aussi longtemps que vous le souhaitez.'
 preview_alt: Des requêtes de checkout stockées et la réponse derrière un paiement en échec.
 cta: Commencer maintenant
 sections:
@@ -22,14 +22,14 @@ sections:
         body: "Les requêtes avec leurs bodies, les logs, les spans et les métriques en tables Delta ; les session replays en JSON rrweb."
   - id: duckdb
     eyebrow: Format ouvert
-    title: Interrogez-les avec les outils que vous avez déjà
+    title: Interrogez vos données avec les outils que vous avez déjà
     lead: 'Les logs, les spans et les requêtes d’API sont dans une table Delta otel_logs_and_spans, les métriques dans otel_metrics, partitionnées par projet et par date. DuckDB, Spark, Polars, Trino ou delta-rs les lisent sans étape d’export.'
     link_label: Plus d’exemples DuckDB
     code_label: duckdb · tous les appels à un fournisseur sur une journée
     bullets:
       - title: Delta Lake et Parquet
         body: 'Des formats ouverts, lisibles depuis n’importe quelle stack data. Rien à migrer si vous partez.'
-      - title: Votre IA peut les lire
+      - title: Votre IA peut les lire aussi
         body: 'Branchez vos propres agents, notebooks ou entrepôt de données sur le bucket, ou utilisez le serveur MCP et la CLI monoscope.'
       - title: N’importe quel stockage compatible S3
         body: 'AWS S3, Cloudflare R2, MinIO, DigitalOcean Spaces, Backblaze B2 ou OVH.'
@@ -57,7 +57,7 @@ sections:
       - title: Partez quand vous voulez
         body: Retirez le bucket dans les paramètres et monoscope arrête d’y écrire. Tout ce qui s’y trouve déjà y reste.
       - title: "199 $US par mois"
-        body: "Cloud avec votre propre bucket commence à 199 $US par mois. Le stockage vous est facturé directement par votre fournisseur cloud."
+        body: "L’offre Cloud avec votre propre bucket commence à 199 $US par mois. Le stockage vous est facturé directement par votre fournisseur cloud."
 faqs:
   - q: "Est-ce un export ou une sauvegarde ?"
     a: Ni l’un ni l’autre. Votre bucket est l’endroit où monoscope stocke les données du projet et d’où il les lit. Les nouveaux événements arrivent dans les tables Delta en quelques minutes.
