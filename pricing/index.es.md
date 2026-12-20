@@ -1,4 +1,5 @@
 ---
+sourceHash: 5850ba3038ccdd9ffd777373ee9d242b31033a72
 title: Precios
 description: Gratis hasta 10.000 eventos al día. monoscope Cloud cuesta 29 US$ al mes por 20 millones de eventos y después 1 US$ por millón, con los bodies de solicitud y respuesta incluidos. Autoaloja la edición open source gratis.
 plans:

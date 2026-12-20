@@ -1,4 +1,5 @@
 ---
+sourceHash: 1e1892fc48974acc2bfdf2f6b5e56a8c81ba22cc
 title: monoscope vs Datadog
 description: "monoscope conserve chaque requête et chaque réponse sans échantillonnage, donne à son AI SRE le payload complet et facture à l’événement, pas à l’hôte. Un comparatif sourcé avec Datadog."
 headline: Un AI SRE qui lit la requête, sans facture à l’hôte

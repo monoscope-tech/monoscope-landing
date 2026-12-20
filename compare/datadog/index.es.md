@@ -1,4 +1,5 @@
 ---
+sourceHash: 1e1892fc48974acc2bfdf2f6b5e56a8c81ba22cc
 title: monoscope vs Datadog
 description: monoscope conserva cada solicitud y respuesta sin muestreo, le da a su AI SRE el payload completo y cobra por evento, no por host. Una comparativa con fuentes frente a Datadog.
 headline: Un AI SRE que lee la solicitud, sin una factura por host
