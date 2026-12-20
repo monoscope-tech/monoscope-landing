@@ -24,13 +24,13 @@
     {% when "warp" %}<p class="flex items-center gap-2 text-[12px] font-sans font-medium uppercase tracking-wider text-white/40"><svg class="size-3.5 text-[#01A4FF]" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#warp"></use></svg>Agent mode</p>
     {% when "cursor" %}<p class="text-[12px] font-medium uppercase tracking-wider text-white/40">Agent</p>
     {% else %}<p class="text-[12px] font-medium uppercase tracking-wider text-white/40">Chat</p>{% endcase %}
-    {% for r in s %}
+    {% for r in s %}{% assign rk = forloop.index | prepend: "agent_session." %}{% if r.user %}{% assign ru = rk | append: ".user" | t: default: r.user %}{% endif %}{% if r.say %}{% assign rs = rk | append: ".say" | t: default: r.say %}{% endif %}
     {% if r.user %}{% case skin %}
-      {% when "claude" %}<p class="d">&gt; {{r.user}}</p>
-      {% when "codex" %}<p class="bg-white/[0.07] -mx-2 px-2 py-1 rounded"><span class="d">›</span> {{r.user}}</p>
-      {% when "opencode" %}<p class="border-s-2 border-[#FAB283] bg-white/[0.04] ps-3 py-2">{{r.user}}</p>
-      {% when "warp" %}<p class="rounded-md bg-white/[0.05] ring-1 ring-white/10 px-3 py-2"><span class="text-[#01A4FF]">✱</span> {{r.user}}</p>
-      {% else %}<p class="rounded-lg bg-white/[0.06] ring-1 ring-white/10 px-3 py-2 text-white">{{r.user}}</p>{% endcase %}
+      {% when "claude" %}<p class="d">&gt; {{ru}}</p>
+      {% when "codex" %}<p class="bg-white/[0.07] -mx-2 px-2 py-1 rounded"><span class="d">›</span> {{ru}}</p>
+      {% when "opencode" %}<p class="border-s-2 border-[#FAB283] bg-white/[0.04] ps-3 py-2">{{ru}}</p>
+      {% when "warp" %}<p class="rounded-md bg-white/[0.05] ring-1 ring-white/10 px-3 py-2"><span class="text-[#01A4FF]">✱</span> {{ru}}</p>
+      {% else %}<p class="rounded-lg bg-white/[0.06] ring-1 ring-white/10 px-3 py-2 text-white">{{ru}}</p>{% endcase %}
     {% elsif r.tool %}<div>{% case skin %}
       {% when "claude" %}<p><span class="g">⏺</span> <b class="text-white">monoscope - {{r.tool}}</b> (MCP)<span class="d">({{r.args}})</span></p>{% for o in r.out %}<p class="d whitespace-pre-wrap [overflow-wrap:anywhere] ps-[5ch] -indent-[5ch]">{% if forloop.first %}  ⎿  {% else %}     {% endif %}{{o}}</p>{% endfor %}
       {% when "codex" %}<p><span class="g">•</span> Called <b class="text-white">monoscope.{{r.tool}}</b><span class="d">({{r.args}})</span></p>{% for o in r.out %}<p class="d whitespace-pre-wrap [overflow-wrap:anywhere] ps-[4ch] -indent-[4ch]">{% if forloop.first %}  └ {% else %}    {% endif %}{{o}}</p>{% endfor %}
@@ -46,9 +46,9 @@
       {% when "cursor" %}<p class="text-[13px] d">Read <span class="font-mono text-[12px] text-white/70">{{r.read | split: "/" | last}}</span> L1-64</p>
       {% else %}<p class="text-[13px] d">Read <span class="font-mono text-[12px] text-white/70">{{r.read | split: "/" | last}}</span>, lines 1 to 64</p>{% endcase %}
     {% elsif r.say %}{% case skin %}
-      {% when "claude" %}<p class="ps-[2ch] -indent-[2ch] text-white">⏺ {{r.say}}</p>
-      {% when "codex" %}<p class="ps-[2ch] -indent-[2ch] text-white">• {{r.say}}</p>
-      {% else %}<p class="text-white/90">{{r.say}}</p>{% endcase %}
+      {% when "claude" %}<p class="ps-[2ch] -indent-[2ch] text-white">⏺ {{rs}}</p>
+      {% when "codex" %}<p class="ps-[2ch] -indent-[2ch] text-white">• {{rs}}</p>
+      {% else %}<p class="text-white/90">{{rs}}</p>{% endcase %}
     {% endif %}{% endfor %}
     {% case skin %}
     {% when "claude" %}<div class="space-y-1.5 pt-1"><div class="rounded-md border border-white/20 px-3 py-2"><span class="text-white/60">&gt;</span> <span class="inline-block w-2 h-4 align-[-2px] bg-white/70"></span></div><p class="d text-[12px] px-1">? for shortcuts</p></div>

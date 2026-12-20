@@ -35,7 +35,7 @@
                         <svg class="size-4 text-iconBrand" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#{{subItem.sprite}}"></use></svg>
                       </div>
                       <div class="min-w-0 flex flex-col {% if navItem.agents %}gap-0.5{% else %}gap-1{% endif %}">
-                        <span class="text-base font-semibold leading-5 text-textStrong">{{ subItem.title | slugify | prepend: "nav." | append: ".title" | t: default: subItem.title }}</span>
+                        <span class="text-base font-semibold leading-5 text-textStrong">{{ subItem.title | slugify | prepend: "nav." | append: ".title" | t: default: subItem.title }}{% unless this.lang == config.default_language %}{% assign localized = subItem.url | lang_url %}{% if localized == subItem.url %} <abbr class="ms-1 rounded px-1 py-px align-[1px] text-[10px] font-medium tracking-wide no-underline text-textWeak ring-1 ring-strokeWeak" title="{{ "nav.english_only" | t: default: "In English" }}" lang="en">EN</abbr>{% endif %}{% endunless %}</span>
                         <span class="text-sm text-textWeak leading-5 text-pretty">{{ subItem.title | slugify | prepend: "nav." | append: ".description" | t: default: subItem.description }}</span>
                       </div>
                     </a>

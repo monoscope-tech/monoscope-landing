@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ this.locale }}">
   <head>
     <title>
       {% if this.frontmatter.ogTitle %}
@@ -7,10 +7,12 @@
       {% else %}
         {{ this.frontmatter.title }}
       {% endif %}
-      | Monoscope Docs
+      | {{ "docs.site_title" | t: default: "Monoscope Docs" }}
     </title>
-    <meta name="description" content="Monoscope product and SDKs documentation">
-    <link rel="canonical" href="https://monoscopehq.com{{this.permalink}}">
+    <meta name="description" content="{% if this.frontmatter.description %}{{ this.frontmatter.description }}{% else %}{{ "docs.description" | t: default: "Monoscope product and SDKs documentation" }}{% endif %}">
+    <link rel="canonical" href="https://monoscopehq.com{{this.permalink}}">{% if this.translations.size > 1 %}{% for tr in this.translations %}
+    <link rel="alternate" hreflang="{{ tr.locale }}" href="https://monoscopehq.com{{ tr.permalink }}">{% endfor %}
+    <link rel="alternate" hreflang="x-default" href="https://monoscopehq.com{{ this.translations.first.permalink }}">{% endif %}
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,9 +20,9 @@
     <!-- This documentation site was built with QuickStatic, https://github.com/tonyalaribe/quickstatic -->
     <meta
       property="og:title"
-      content="{% if this.frontmatter.ogTitle %}{{this.frontmatter.ogTitle}}{% else %}{{this.frontmatter.title}}{% endif %} | Monoscope Docs"
+      content="{% if this.frontmatter.ogTitle %}{{this.frontmatter.ogTitle}}{% else %}{{this.frontmatter.title}}{% endif %} | {{ "docs.site_title" | t: default: "Monoscope Docs" }}"
     >
-    <meta property="og:description" content="Monoscope product and SDKs documentation">
+    <meta property="og:description" content="{% if this.frontmatter.description %}{{ this.frontmatter.description }}{% else %}{{ "docs.description" | t: default: "Monoscope product and SDKs documentation" }}{% endif %}">
     {% assign og_parts = this.permalink | split: '/' %}{% assign og_slug = '' %}{% for p in og_parts %}{% if p != '' %}{% if og_slug != '' %}{% assign og_slug = og_slug | append: '/' %}{% endif %}{% assign og_slug = og_slug | append: p %}{% endif %}{% endfor %}
     <meta
       property="og:image"
@@ -809,10 +811,10 @@
       <section class="w-full flex flex-col items-center border-b border-b-strokeWeak">
         <div class="max-w-8xl w-full py-4 px-4 text-left flex justify-between items-center">
           <div class="flex items-center gap-2">
-            <label for="mobile-menu-drawer" class="sm:hidden cursor-pointer p-2.5 -ml-2 hover:bg-fillWeak rounded-lg transition-colors" aria-label="Open menu">
+            <label for="mobile-menu-drawer" class="sm:hidden cursor-pointer p-2.5 -ml-2 hover:bg-fillWeak rounded-lg transition-colors" aria-label="{{ "nav.open_menu" | t: default: "Open menu" }}">
               <svg class="h-5 w-5 fill-current opacity-80" viewBox="0 0 448 512"><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg>
             </label>
-            <a href="/" hx-boost="false" class="px-1 py-1" aria-label="Back to homepage">
+            <a href="/" hx-boost="false" class="px-1 py-1" aria-label="{{ "nav.home" | t: default: "Back to homepage" }}">
               <img class="h-6 dark:hidden" src="/assets/brand/logo_full_color.svg" alt="Monoscope full color logo">
               <img
                 class="h-6 hidden dark:inline-block"
@@ -822,29 +824,35 @@
             </a>
           </div>
           <div class="flex gap-2 lg:gap-3 items-center">
-            <a href="/" hx-boost="false" class="hidden xl:inline-block text-sm text-textBrand-strong whitespace-nowrap flex-shrink-0">↢&nbsp;Back to Website</a>
-            <a class="cursor-pointer sm:hidden p-2 hover:bg-fillWeak rounded-lg transition-colors" onClick="search_modal.showModal()" aria-label="search" title="Search">
+            <a href="/" hx-boost="false" class="hidden xl:inline-block text-sm text-textBrand-strong whitespace-nowrap flex-shrink-0">↢&nbsp;{{ "docs.back" | t: default: "Back to Website" }}</a>
+            <a class="cursor-pointer sm:hidden p-2 hover:bg-fillWeak rounded-lg transition-colors" onClick="search_modal.showModal()" aria-label="{{ "docs.search" | t: default: "Search" }}" title="{{ "docs.search" | t: default: "Search" }}">
               <svg class="h-5 w-5 fill-current opacity-80" viewBox="0 0 512 512"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
             </a>
             <a href="https://github.com/monoscope-tech/monoscope" target="_blank" rel="noopener noreferrer" class="hidden lg:flex items-center gap-2 px-3 py-1.5 border border-strokeWeak bg-bgBase hover:bg-fillWeak rounded-lg transition-colors duration-150 text-xs group/gh">
               <svg class="h-3.5 w-3.5 fill-current text-textStrong" viewBox="0 0 16 16" aria-hidden="true">
                 <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
               </svg>
-              <span class="text-textWeak group-hover/gh:text-textStrong transition-colors">Star</span>
+              <span class="text-textWeak group-hover/gh:text-textStrong transition-colors">{{ "nav.star" | t: default: "Star" }}</span>
               <span class="px-1.5 py-0.5 bg-fillWeak rounded-full text-xs font-medium text-textStrong" id="github-stars-docs">-</span>
             </a>
-            <a href="https://app.monoscope.tech/login?screen_hint=signup&amp;utm_source=docs" hx-boost="false" class="btn btn-sm bg-fillBrand-strong hover:bg-fillBrand-weak text-textInverse-strong border-0" data-tracking="docs-sign-up" data-reddit-event="SignUp">Sign Up</a>
+            <a href="https://app.monoscope.tech/login?screen_hint=signup&amp;utm_source=docs" hx-boost="false" class="btn btn-sm bg-fillBrand-strong hover:bg-fillBrand-weak text-textInverse-strong border-0" data-tracking="docs-sign-up" data-reddit-event="SignUp">{{ "docs.sign_up" | t: default: "Sign Up" }}</a>
 
+            {% if this.translations.size > 1 %}<details class="relative group/lang">
+              <summary class="flex items-center gap-1 min-h-8 px-2 rounded-lg cursor-pointer list-none text-xs uppercase text-textWeak hover:text-textStrong hover:bg-fillWeak [&::-webkit-details-marker]:hidden"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>{{ this.lang }}<span class="sr-only">{{ "nav.language" | t: default: "Change language" }}</span></summary>
+              <ul class="absolute end-0 top-full mt-2 min-w-36 p-1.5 rounded-xl bg-bgBase border border-strokeWeak shadow-lg z-50">
+                {% for tr in this.translations %}<li><a href="{{ tr.permalink }}" hreflang="{{ tr.locale }}" lang="{{ tr.locale }}" hx-boost="false" class="flex min-h-9 items-center px-3 rounded-lg text-sm hover:bg-fillWeak {% if tr.lang == this.lang %}font-semibold text-textStrong" aria-current="page{% else %}text-textWeak{% endif %}">{{ tr.name }}</a></li>{% endfor %}
+              </ul>
+            </details>{% endif %}
             <a
               class="input input-sm bg-fillWeak dark:bg-fillAlternate input-bordered hidden sm:flex items-center gap-2 flex-shrink min-w-0 max-w-[200px]"
               onClick="search_modal.showModal()"
-              aria-label="search"
-              title="Search"
+              aria-label="{{ "docs.search" | t: default: "Search" }}"
+              title="{{ "docs.search" | t: default: "Search" }}"
             >
               <svg class="icon h-4 w-4 text-current fill-current stroke-current opacity-70">
                 <use xlink:href="/assets/deps/fontawesome/solid.svg#magnifying-glass"></use>
               </svg>
-              <span class="grow px-3">Search</span>
+              <span class="grow px-3">{{ "docs.search" | t: default: "Search" }}</span>
               <kbd class="kbd kbd-sm">⌘K</kbd>
             </a>
             <dialog id="search_modal" class="modal modal-top justify-center max-w-[100vw]" hx-boost="false">
@@ -897,21 +905,21 @@
         <div id="root-menu-tabs" class="max-w-8xl w-full gap-4 text-md hidden sm:inline-flex sm:ml-8 a:no-underline">
           {% capture root_menu_items %}
         {% assign show_nav_icons = false %}
-        {% assign is_home = this.frontmatter.title | equals: "Home" %}
+        {% assign is_home = this.translation_key | equals: "/docs/" %}
         <a class="flex gap-3 sm:border-b-2 {{ is_home | ternary: 'sm:border-b-strokeBrand-strong text-textStrong', 'border-b-transparent text-textWeak' }} py-2 px-1 items-center hover:text-textStrong transition-colors"
-          href="/docs/" preload="preload:init" title="Documentation Home" aria-label="Documentation Home">
+          href="/docs/" preload="preload:init" title="{{ "docs.home_title" | t: default: "Documentation Home" }}" aria-label="{{ "docs.home_title" | t: default: "Documentation Home" }}">
           {% if show_nav_icons %}
           <svg class="icon h-5 w-5 text-current fill-current stroke-current {{ is_home | ternary: 'text-iconBrand', '' }}">
             <use xlink:href="/assets/deps/fontawesome/regular.svg#house"></use>
           </svg>
           {% endif %}
-          <span>Home</span>
+          <span>{{ "docs.home" | t: default: "Home" }}</span>
         </a>
         {% assign pages = file_list | where_glob: 'file_path', "./docs/*/index.md" | sort: 'frontmatter.menuWeight' %}
         {% for page in pages %}
         {% if page.frontmatter.hideFromNav %}{% continue %}{% endif %}
         {% assign parent_doc_prefix = page.file_path | remove: "index.md" | remove_first: "." %}
-        {% assign is_active = this.permalink | starts_with: parent_doc_prefix %}
+        {% assign is_active = this.translation_key | starts_with: parent_doc_prefix %}{% assign lp = page | in_lang %}
         <a class="flex gap-3 sm:border-b-2 {{ is_active | ternary: 'sm:border-b-strokeBrand-strong text-textStrong', 'border-b-transparent text-textWeak' }} py-2 px-1 items-center hover:text-textStrong transition-colors"
           href="{{ page.permalink }}">
           {% if show_nav_icons %}
@@ -919,7 +927,7 @@
             <use xlink:href="/assets/deps/fontawesome/regular.svg#{% if page.frontmatter.faLogo %}{{ page.frontmatter.faLogo }}{%else%}star{%endif%}"></use>
           </svg>
           {% endif %}
-          <span>{{ page.frontmatter.title | default: 'Untitled' }}</span>
+          <span>{{ lp.title | default: 'Untitled' }}</span>
         </a>
         {% endfor %}
         {% endcapture %}
@@ -933,28 +941,28 @@
           Placed here to be situated infront of the conditional below, since the conditional clause does't affect mobile
         -->
         {% capture main_menu_items %}
-      {% assign parts = this.permalink | split: '/' %}
+      {% assign parts = this.translation_key | split: '/' %}
       {% assign parent_doc_section = parts[2] %}
       {% capture glob_pattern %}./docs/{{ parent_doc_section }}/*/index.md{% endcapture %}
       {% assign pages = file_list | where_glob: 'file_path', glob_pattern | sort: 'frontmatter.menuWeight' %}
       {% for page in pages %}
-      {% assign is_in_section = this.permalink | starts_with: page.permalink %}
-      {% assign is_parent_of_section = page.permalink | starts_with: this.permalink %}
+      {% assign is_in_section = this.translation_key | starts_with: page.permalink %}
+      {% assign is_parent_of_section = page.permalink | starts_with: this.translation_key %}{% assign lp = page | in_lang %}
       {% capture glob_pattern1 %}.{{ page.permalink }}*/index.md{% endcapture %}
         {% assign subpages = file_list | where_glob: 'file_path', glob_pattern1 | sort: 'frontmatter.menuWeight' %}
         {% if subpages.size > 0 %}
       <details class="sidebar-section pl-1" {% if is_in_section or is_parent_of_section %}open{% endif %} data-section="{{ page.permalink }}">
         <summary class="flex items-center justify-between font-semibold text-sm uppercase tracking-wider pb-2 text-textStrong hover:text-textBrand-strong transition-colors">
-          <a href="{{ page.permalink }}" class="flex-1">{{ page.frontmatter.title }}</a>
+          <a href="{{ page.permalink }}" class="flex-1">{{ lp.title }}</a>
           <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
         </summary>
         <ul class="space-y-1 mt-1">
           {% for subpage in subpages %}
           <li>
-            {% assign is_active_page = subpage.permalink | equals: this.permalink %}
+            {% assign is_active_page = subpage.permalink | equals: this.translation_key %}{% assign lsp = subpage | in_lang %}
             <a href="{{ subpage.permalink }}"
                class="flex items-center py-1 px-3 rounded-md hover:bg-fillWeak hover:text-textBrand-strong transition-colors duration-150 {{ is_active_page | ternary: 'text-textBrand-strong font-medium bg-fillBrand-weak', 'text-textWeak' }}">
-               <span class="flex-1">{{ subpage.frontmatter.title }}</span>
+               <span class="flex-1">{{ lsp.title }}</span>
                {% if subpage.frontmatter.httpMethod %}
                <span class="api-sidebar-method api-sidebar-{{ subpage.frontmatter.httpMethod | downcase }}">{{ subpage.frontmatter.httpMethod }}</span>
                {% endif %}
@@ -965,10 +973,10 @@
             <ul class="ml-3 mt-1 space-y-1 border-l border-strokeWeak">
               {% for subsubpage in subsubpages %}
               <li>
-                {% assign is_active_subpage = subsubpage.permalink | equals: this.permalink %}
+                {% assign is_active_subpage = subsubpage.permalink | equals: this.translation_key %}{% assign lssp = subsubpage | in_lang %}
                 <a href="{{ subsubpage.permalink }}"
                   class="block py-1 pl-4 pr-3 text-sm hover:text-textBrand-strong transition-colors duration-150 border-l-2 border-transparent hover:border-strokeBrand-strong -ml-px {{ is_active_subpage | ternary: 'text-textBrand-strong font-medium border-strokeBrand-strong', 'text-textWeak' }}">{{
-                  subsubpage.frontmatter.title }}</a>
+                  lssp.title }}</a>
               </li>
               {% endfor %}
             </ul>
@@ -979,8 +987,8 @@
       </details>
         {% else %}
       <div class="sidebar-section pl-1">
-        {% assign is_active_leaf = page.permalink | equals: this.permalink %}
-        <a href="{{ page.permalink }}" class="flex items-center font-semibold text-sm uppercase tracking-wider pb-2 transition-colors {{ is_active_leaf | ternary: 'text-textBrand-strong', 'text-textStrong hover:text-textBrand-strong' }}">{{ page.frontmatter.title }}</a>
+        {% assign is_active_leaf = page.permalink | equals: this.translation_key %}
+        <a href="{{ page.permalink }}" class="flex items-center font-semibold text-sm uppercase tracking-wider pb-2 transition-colors {{ is_active_leaf | ternary: 'text-textBrand-strong', 'text-textStrong hover:text-textBrand-strong' }}">{{ lp.title }}</a>
       </div>
         {% endif %}
       {% endfor %}
@@ -1011,7 +1019,7 @@
                 {% unless this.frontmatter.hideToc %}
                 {% if this.toc.size > 0 %}
                 <section class="py-5 border-t border-strokeWeak">
-                  <h3 class="font-medium text-xs text-textWeak mb-3 uppercase tracking-wider">On this page</h3>
+                  <h3 class="font-medium text-xs text-textWeak mb-3 uppercase tracking-wider">{{ "docs.on_this_page" | t: default: "On this page" }}</h3>
                   <ul class="space-y-1 text-sm">
                     {% for toc in this.toc %}
                       {% assign mobile_indent = "" %}
@@ -1055,24 +1063,24 @@
               "
               id="mainArticle"
             >
-              {% unless this.frontmatter.title == "Home" %}
+              {% unless this.translation_key == "/docs/" %}
               <div class="flex items-center justify-between not-prose mb-8">
-              <nav class="breadcrumbs" aria-label="Breadcrumb">
-                <a href="/docs/">Docs</a>
-                {% assign crumb_parts = this.permalink | split: '/' %}
+              <nav class="breadcrumbs" aria-label="{{ "docs.breadcrumb" | t: default: "Breadcrumb" }}">
+                <a href="/docs/">{{ "docs.crumb" | t: default: "Docs" }}</a>
+                {% assign crumb_parts = this.translation_key | split: '/' %}
                 {% assign crumb_path = "/docs/" %}
                 {% for part in crumb_parts %}
                   {% if part == "" or part == "docs" %}{% continue %}{% endif %}
                   {% assign crumb_path = crumb_path | append: part | append: "/" %}
                   <span class="separator">/</span>
-                  {% assign is_current_crumb = crumb_path | equals: this.permalink %}
+                  {% assign is_current_crumb = crumb_path | equals: this.translation_key %}
                   {% if is_current_crumb %}
                     <span class="current">{{ this.frontmatter.title }}</span>
                   {% else %}
                     {% capture crumb_glob %}.{{ crumb_path }}index.md{% endcapture %}
                     {% assign crumb_pages = file_list | where_glob: 'file_path', crumb_glob %}
                     {% if crumb_pages.size > 0 %}
-                      <a href="{{ crumb_path }}">{{ crumb_pages[0].frontmatter.title }}</a>
+                      {% assign lcp = crumb_pages[0] | in_lang %}<a href="{{ crumb_path }}">{{ lcp.title }}</a>
                     {% else %}
                       <a href="{{ crumb_path }}">{{ part | replace: "-", " " | capitalize }}</a>
                     {% endif %}
@@ -1081,13 +1089,13 @@
               </nav>
               <div class="ai-menu-wrap ml-auto">
                 <div class="ai-split-btn">
-                  <button id="ai-copy-page" type="button" title="Copy page as Markdown"
+                  <button id="ai-copy-page" type="button" title="{{ "docs.copy_md" | t: default: "Copy page as Markdown" }}"
                     class="ai-split-primary cursor-pointer flex items-center gap-1.5 px-2.5 py-1.5 rounded-l-lg text-xs font-medium text-textWeak hover:text-textStrong hover:bg-fillWeak border border-strokeWeak transition-colors">
                     <svg class="ai-split-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
                     <svg class="ai-split-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-                    <span class="ai-split-label">Copy Page</span>
+                    <span class="ai-split-label">{{ "docs.copy_page" | t: default: "Copy Page" }}</span>
                   </button>
-                  <button id="ai-menu-trigger" type="button" title="AI & copy options" aria-label="More copy options"
+                  <button id="ai-menu-trigger" type="button" title="{{ "docs.ai_options" | t: default: "AI & copy options" }}" aria-label="{{ "docs.more_copy" | t: default: "More copy options" }}"
                     class="ai-split-caret cursor-pointer flex items-center px-1.5 py-1.5 rounded-r-lg text-textWeak hover:text-textStrong hover:bg-fillWeak border border-l-0 border-strokeWeak transition-colors">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
                   </button>
@@ -1095,25 +1103,25 @@
                 <div id="ai-menu" class="ai-menu">
                   <button class="ai-menu-item" data-action="copy-page">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-                    <span class="ai-menu-label">Copy page as Markdown</span>
+                    <span class="ai-menu-label">{{ "docs.copy_md" | t: default: "Copy page as Markdown" }}</span>
                     <svg class="ai-menu-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
                   </button>
                   <button class="ai-menu-item" data-action="view-markdown">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8m8 4H8m2-8H8"/></svg>
-                    <span class="ai-menu-label">View as Markdown</span>
+                    <span class="ai-menu-label">{{ "docs.view_md" | t: default: "View as Markdown" }}</span>
                   </button>
                   <div class="ai-menu-sep"></div>
                   <a class="ai-menu-item" data-action="open-chatgpt" target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.28 11.55c.46-1.47.22-3.08-.65-4.34a4.93 4.93 0 00-5.31-2.07A4.93 4.93 0 0012.64 2a4.93 4.93 0 00-4.69 3.39 4.93 4.93 0 00-3.3 2.39 4.94 4.94 0 00.61 5.78 4.94 4.94 0 00.65 4.34 4.93 4.93 0 005.31 2.07A4.93 4.93 0 0014.9 22.04a4.93 4.93 0 004.69-3.39 4.93 4.93 0 003.3-2.39 4.93 4.93 0 00-.61-4.71zM14.9 20.88a3.7 3.7 0 01-2.37-.87l.12-.07 3.93-2.27a.64.64 0 00.32-.56v-5.54l1.66.96a.06.06 0 01.03.05v4.59a3.72 3.72 0 01-3.69 3.71zm-7.94-3.4a3.7 3.7 0 01-.44-2.49l.12.07 3.93 2.27a.64.64 0 00.64 0l4.8-2.77v1.92a.06.06 0 01-.02.05l-3.97 2.3a3.72 3.72 0 01-5.06-1.35zM5.68 8.8a3.7 3.7 0 011.93-1.63v4.67a.64.64 0 00.32.56l4.8 2.77-1.66.96a.06.06 0 01-.06 0L7.04 13.83A3.72 3.72 0 015.68 8.8zm13.63 3.17l-4.8-2.77 1.66-.96a.06.06 0 01.06 0l3.97 2.3a3.72 3.72 0 01-.57 6.7v-4.71a.64.64 0 00-.32-.56zm1.65-2.51l-.12-.07-3.93-2.27a.64.64 0 00-.64 0l-4.8 2.77V8.0a.06.06 0 01.02-.05l3.97-2.3a3.72 3.72 0 015.5 3.85zM10.14 13.6l-1.66-.96a.06.06 0 01-.03-.05V8.0a3.72 3.72 0 016.06-2.88l-.12.07-3.93 2.27a.64.64 0 00-.32.56v5.54zm.9-1.95L13 10.5l1.96 1.13v2.27L13 15.03l-1.96-1.13v-2.27z"/></svg>
-                    <span class="ai-menu-label">Open in ChatGPT</span>
+                    <span class="ai-menu-label">{{ "docs.open_in" | t: default: "Open in {name}", name: "ChatGPT" }}</span>
                   </a>
                   <a class="ai-menu-item" data-action="open-claude" target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.1 11.2l-4.9 8.5c-.2.3-.5.3-.7 0L5.6 11.2c-.2-.3 0-.7.3-.7h9.8c.4 0 .6.4.4.7z"/><path d="M17.5 9.8c.2-.3 0-.7-.3-.7H6.8c-.4 0-.6.4-.4.7l2.5 4.3c.2.3.5.3.7 0l2.4-4.2c.2-.3.5-.3.7 0l2.4 4.2c.2.3.5.3.7 0l2.5-4.3z" opacity=".5"/></svg>
-                    <span class="ai-menu-label">Open in Claude</span>
+                    <span class="ai-menu-label">{{ "docs.open_in" | t: default: "Open in {name}", name: "Claude" }}</span>
                   </a>
                   <a class="ai-menu-item" data-action="open-perplexity" target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                    <span class="ai-menu-label">Open in Perplexity</span>
+                    <span class="ai-menu-label">{{ "docs.open_in" | t: default: "Open in {name}", name: "Perplexity" }}</span>
                   </a>
                 </div>
               </div>
@@ -1121,11 +1129,11 @@
               {% endunless %}
               {{ this.content }}
             </article>
-            {% unless this.frontmatter.title == "Home" %}
+            {% unless this.translation_key == "/docs/" %}
             <nav id="prev-next-nav" class="prev-next-nav not-prose max-w-4xl mx-auto mt-12 mb-8"></nav>
             {% endunless %}
             <footer class="text-center py-8 space-y-3">
-              <p class="font-medium text-sm text-textWeak">Need help? Reach out to us:</p>
+              <p class="font-medium text-sm text-textWeak">{{ "docs.help" | t: default: "Need help? Reach out to us:" }}</p>
               <p class="text-textWeak">
                 <svg class="icon inline h-4 w-4 fill-current text-textBrand"><use xlink:href="/assets/deps/fontawesome/regular.svg#envelope"></use></svg>
                 <a
@@ -1140,7 +1148,7 @@
                   href="https://monoscopehq.com/discord"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Discord Community Server</a
+                  >{{ "docs.discord" | t: default: "Discord Community Server" }}</a
                 >
                 <span class="px-2">|</span>
                 <svg class="icon inline h-4 w-4 fill-current text-textBrand"><use xlink:href="/assets/deps/fontawesome/brands.svg#github"></use></svg>
@@ -1149,17 +1157,17 @@
                   href="https://github.com/monoscope-tech/monoscope-landing/issues/new/choose"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >GitHub Community Issues</a
+                  >{{ "docs.github" | t: default: "GitHub Community Issues" }}</a
                 >
               </p>
-              <p><button type="button" data-cookie-settings class="text-sm text-textWeak hover:text-textStrong underline underline-offset-4 cursor-pointer">Cookie settings</button></p>
+              <p><button type="button" data-cookie-settings class="text-sm text-textWeak hover:text-textStrong underline underline-offset-4 cursor-pointer">{{ "footer.cookie-settings" | t: default: "Cookie settings" }}</button></p>
             </footer>
           </div>
         </div>
           <section id="toc-section" class="w-64 hidden {% unless this.frontmatter.hideToc %}lg:block{% endunless %}">
             <div class="w-64 fixed top-32 pr-8">
               <nav class="sticky top-0">
-                <h3 class="font-medium text-xs text-textWeak mb-4">On this page</h3>
+                <h3 class="font-medium text-xs text-textWeak mb-4">{{ "docs.on_this_page" | t: default: "On this page" }}</h3>
                 <ul class="space-y-1 text-sm overflow-y-auto max-h-[calc(100vh-12rem)]" id="tableOfContents">
                   {% for toc in this.toc %}
                     {% assign indent_class = "" %}
@@ -1190,6 +1198,7 @@
 
     <link rel="stylesheet" href="/assets/deps/highlightjs/atom-one-dark.min.css" hx-preserve="true">
     <script defer src="/assets/deps/highlightjs/highlight.min.js"></script>
+    <script>window.codeLabels = { copy: "{{ 'docs.copy' | t: default: 'Copy' }}", copied: "{{ 'copy.done' | t: default: 'Copied' }}", label: "{{ 'docs.copy_code' | t: default: 'Copy code' }}" };</script>
     <script src="/assets/js/code-blocks.js"></script>
     <script defer src="/assets/deps/highlightjs/go.min.js"></script>
     <script defer src="/assets/deps/highlightjs/javascript.min.js"></script>
@@ -1226,12 +1235,12 @@
         var html = '';
         if (idx > 0) {
           html += '<a class="prev-next-card prev" href="' + links[idx-1].getAttribute('href') + '">' +
-            '<span class="direction">&larr; Previous</span>' +
+            '<span class="direction">&larr; {{ "docs.previous" | t: default: "Previous" }}</span>' +
             '<span class="title">' + links[idx-1].textContent.trim() + '</span></a>';
         }
         if (idx < links.length - 1) {
           html += '<a class="prev-next-card next" href="' + links[idx+1].getAttribute('href') + '">' +
-            '<span class="direction">Next &rarr;</span>' +
+            '<span class="direction">{{ "docs.next" | t: default: "Next" }} &rarr;</span>' +
             '<span class="title">' + links[idx+1].textContent.trim() + '</span></a>';
         }
         nav.innerHTML = html;

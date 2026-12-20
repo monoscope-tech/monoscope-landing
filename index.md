@@ -983,7 +983,7 @@ security:
           <div class="pt-6 border-t border-(--lp-tone)/[0.08] space-y-4">
             <h3 class="text-[13px] font-medium home-ink">{{ sk | append: "sub_heading" | t: default: s.sub_heading }}</h3>
             <ul class="space-y-3.5" style="--accent: {{s.accent}};">
-              {% render "default/components/landing-bullets", bullets:s.bullets %}
+              {% render "default/components/landing-bullets", bullets:s.bullets, keyed:true %}
             </ul>
           </div>
         </div>

@@ -1,11 +1,11 @@
-{% for b in bullets %}{% assign bk = b.title | slugify | prepend: "bullets." %}
+{% comment %}keyed: translate each bullet through `bullets.<title slug>` (homepage); otherwise the text is already translated frontmatter.{% endcomment %}{% for b in bullets %}{% assign bt = b.title %}{% assign bb = b.body %}{% if keyed %}{% assign bk = b.title | slugify | prepend: "bullets." %}{% assign bt = bk | append: ".title" | t: default: b.title %}{% assign bb = bk | append: ".body" | t: default: b.body %}{% endif %}
 <li class="flex items-start gap-3">
   {% if b.icon %}<span class="home-feature-icon mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg">
     <svg class="size-3.5" aria-hidden="true"><use href="/assets/deps/sprite.svg#{{b.icon}}"></use></svg>
   </span>{% endif %}
   <div class="space-y-0.5">
-    <h3 class="text-[14px] font-medium home-ink">{{ bk | append: ".title" | t: default: b.title }}</h3>
-    <p class="text-[13.5px] leading-[1.55] home-muted text-pretty">{{ bk | append: ".body" | t: default: b.body }}</p>
+    <h3 class="text-[14px] font-medium home-ink">{{ bt }}</h3>
+    <p class="text-[13.5px] leading-[1.55] home-muted text-pretty">{{ bb }}</p>
   </div>
 </li>
 {% endfor %}
