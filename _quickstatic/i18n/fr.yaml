@@ -91,7 +91,7 @@ compare:
   what_you_keep: "Ce que vous gardez"
 consent:
   accept: "Accepter"
-  body: "Nous utilisons des cookies pour mesurer nos publicités et voir quelles pages sont utiles. Vous pouvez changer d’avis à tout moment dans « Paramètres des cookies », en bas de page."
+  body: "Nous utilisons des cookies pour mesurer nos publicités et voir quelles pages sont utiles. Vous pouvez changer d’avis à tout moment dans « Paramètres des cookies », en bas de page."
   privacy: "Politique de confidentialité"
   reject: "Refuser"
   title: "Cookies"
@@ -409,6 +409,7 @@ menu:
 meta:
   description: "monoscope est une plateforme d’observabilité open source avec un AI SRE intégré. Chaque erreur, log, trace et métrique arrive avec la requête exacte qui l’a causée, et l’IA enquête, ouvre le correctif et répond dans Slack."
 nav:
+  english_only: "En anglais"
   ai-sre:
     description: "Des réponses dans Slack appuyées par la requête"
     title: "AI SRE"
@@ -537,3 +538,41 @@ tagline:
   fix: "Corrigez-le."
   know: "Sachez ce qui s’est passé."
   prove: "Prouvez-le."
+feature:
+  setup_docs: "Lire la documentation d’installation"
+  everything: "Tout ce que propose monoscope"
+  questions: "Questions"
+  other_agents: "Aussi dans vos autres agents"
+  works_with: "Fonctionne avec"
+  learn_more: "En savoir plus"
+docs:
+  site_title: "Documentation monoscope"
+  description: "Documentation du produit et des SDK monoscope"
+  back: "Retour au site"
+  search: "Rechercher"
+  sign_up: "Créer un compte"
+  home_title: "Accueil de la documentation"
+  home: "Accueil"
+  breadcrumb: "Fil d’Ariane"
+  crumb: "Docs"
+  copy_md: "Copier la page en Markdown"
+  copy_page: "Copier la page"
+  ai_options: "Options IA et copie"
+  more_copy: "Plus d’options de copie"
+  view_md: "Voir en Markdown"
+  open_in: "Ouvrir dans {name}"
+  help: "Besoin d’aide ? Écrivez-nous :"
+  discord: "Serveur communautaire Discord"
+  github: "Issues communautaires sur GitHub"
+  on_this_page: "Sur cette page"
+  previous: "Précédent"
+  next: "Suivant"
+  copy: "Copier"
+  copy_code: "Copier le code"
+agent_session:
+  "1":
+    user: "les commandes sont bloquées en traitement depuis ce matin. Acme a changé quelque chose ?"
+  "5":
+    say: "Acme ne renvoie plus <span class=\"y\">tracking_id</span> depuis 07:52. Depuis, chaque appel reçoit toujours 200 OK avec le status \"acknowledged\" : rien n’a échoué et aucune alerte ne s’est déclenchée. <span class=\"y\">advance.ts:42</span> a besoin de tracking_id pour marquer une commande comme expédiée, ce qui laisse 41 commandes en traitement. Votre dernier déploiement date d’il y a deux jours ; les réponses stockées placent le changement du côté d’Acme."
+  "6":
+    say: "Voulez-vous que je prévoie un repli qui cherche l’expédition par shipment_id ?"

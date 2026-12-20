@@ -1,0 +1,62 @@
+---
+sourceHash: 9e8ebd3a2510f3710ced76b99ef660703b9b9391
+title: "Monitoramento de APIs para as APIs que você expõe e as que você chama"
+description: "Monitoramento de APIs para chamadas de entrada e de saída: cada requisição e resposta guardada com os bodies completos, e mudanças incompatíveis sinalizadas nas suas APIs e nas dos seus fornecedores."
+eyebrow: "Monitoramento de APIs"
+h1: "Monitoramento de APIs para o que você enviou e o que eles responderam"
+pitch: "Cada requisição e resposta, as que os clientes enviam a você e as que você envia aos fornecedores, guardadas com os bodies completos. Quando um campo muda, você fica sabendo primeiro. Quando um parceiro contesta, você mostra a ele."
+preview_alt: "Endpoints de API e os schemas de requisição e resposta de cada um."
+sections:
+  - id: both-ways
+    eyebrow: "Entrada e saída"
+    title: "Seus endpoints e os dos seus fornecedores, lado a lado"
+    lead: "A maioria das ferramentas de monitoramento de APIs para nas suas próprias rotas. O monoscope também registra as chamadas que a sua aplicação faz a provedores de pagamento, parceiros de logística e fornecedores de KYC, com a requisição que você enviou e a resposta que eles retornaram."
+    bullets:
+      - title: "Um catálogo construído a partir do tráfego"
+        body: "Cada endpoint que você expõe, agrupado por host e serviço, com os campos, a latência e a taxa de erros. Nada para declarar de antemão."
+      - title: "Cada host que você chama"
+        body: "Os hosts de saída ganham o mesmo catálogo: quais serviços os chamam, com que frequência, com que lentidão e com que frequência falham."
+      - title: "Bodies completos, em cada chamada"
+        body: "Headers, body da requisição e body da resposta de cada chamada, ligados ao trace e aos logs ao redor. Os bodies não aumentam o preço."
+    link_label: "Monitore chamadas de saída"
+  - id: changes
+    eyebrow: "Mudanças incompatíveis"
+    title: "Saiba quando uma API muda de formato, antes dos clientes"
+    lead: "Um fornecedor deixa de enviar o tracking_id. A API continua retornando 200 OK, nada lança exceção e os traces continuam verdes. O monoscope compara cada resposta com o formato que aprendeu e sinaliza o campo ausente com as requisições que mostram isso."
+    bullets:
+      - title: "Campos adicionados, removidos ou com tipo alterado"
+        body: "Cada mudança indica o caminho do campo, o tipo antigo e o novo, e é classificada como incompatível, incremental ou segura."
+      - title: "Em APIs que não são suas"
+        body: "A mesma verificação roda nas respostas dos fornecedores, então a mudança deles chega a você como uma issue na primeira vez que uma resposta a mostra."
+      - title: "Novos endpoints e formatos"
+        body: "Uma rota que ninguém documentou, ou um campo que passou de número para string, aparece na primeira vez em que é visto."
+      - title: "Seus próprios deploys também"
+        body: "Um deploy que renomeia um campo que seu app mobile ainda lê é detectado na resposta, antes das avaliações na loja de apps."
+    link_label: "Como funciona a detecção de mudanças"
+  - id: proof
+    eyebrow: "O comprovante"
+    title: "Quando alguém contestar, mostre a requisição"
+    lead: "Um cliente levou um fornecedor à justiça. O fornecedor tinha confirmado cada requisição com um 200 e nunca fez o trabalho. As requisições armazenadas, com o que foi enviado e o que voltou, ao milissegundo, foram a base do processo."
+    bullets:
+      - title: "O suporte identifica o parceiro"
+        body: "\"Nosso suporte técnico conseguiu ver pelo APItoolkit qual parceiro de integração terceirizado era o responsável.\" Joshua Chinemezum, CEO da Platnova."
+      - title: "Compartilhe a chamada exata"
+        body: "Envie a um parceiro um link para a requisição e a resposta em vez de descrevê-las. Qualquer pessoa com o link pode vê-las por 48 horas."
+      - title: "Guarde pelo tempo que precisar"
+        body: "30 dias no Cloud. Adicione seu próprio bucket S3 (US$ 199/mês) para retenção ilimitada em Delta Lake e Parquet abertos."
+    code_label: "duckdb · todas as chamadas a um fornecedor num dia, do seu bucket"
+    link_label: "Seu próprio bucket S3"
+faqs:
+  - q: "Como as chamadas de saída são registradas?"
+    a: "Nossos SDKs envolvem os clientes HTTP que a sua aplicação usa, como o Axios no Node.js, e registram cada chamada com a requisição e a resposta. O OpenTelemetry puro registra a chamada como um span, sem os bodies."
+  - q: "Os bodies das requisições custam a mais?"
+    a: "Não. Uma requisição conta como um evento, seja qual for o tamanho. Grátis até 10.000 eventos por dia, depois US$ 29 por mês para 20 milhões de eventos e US$ 1 por milhão a partir daí."
+  - q: "E os campos sensíveis?"
+    a: "Liste headers e caminhos JSON como $.card.number na configuração do SDK. Eles são mascarados na sua aplicação antes que qualquer coisa seja enviada."
+  - q: "Por quanto tempo as requisições ficam guardadas?"
+    a: "30 dias no Cloud. Com seu próprio bucket S3, enquanto você mantiver o bucket, em Delta Lake e Parquet abertos que você pode consultar com DuckDB ou SQL compatível com Postgres."
+  - q: "Ele monitora APIs de terceiros e webhooks dos quais dependemos?"
+    a: "Sim, para as chamadas que a sua aplicação faz: nossos SDKs registram cada chamada de saída com a requisição e a resposta, e sinalizam quando a resposta de um fornecedor muda de formato. Webhooks recebidos são requisições à sua API, então são registrados como qualquer outra."
+  - q: "Isso substitui o Treblle ou as métricas de um API gateway?"
+    a: "Ele cobre o lado da API e acrescenta o resto: logs, traces, métricas, session replay e uma IA que investiga a partir das requisições armazenadas. Gateways veem as chamadas que entram, não as chamadas que a sua aplicação faz para fora."
+---

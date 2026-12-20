@@ -1,0 +1,62 @@
+---
+sourceHash: d2f9a077973fb182c7ac6cb2067902a9a7429bb1
+title: "Rastreamento e monitoramento de erros com a requisição por trás de cada erro"
+description: "Rastreamento de erros que guarda a requisição e a resposta exatas por trás de cada erro, crash e resposta de API alterada. Alertas no Slack, no PagerDuty ou por e-mail. Open source."
+eyebrow: "Rastreamento de erros"
+h1: "Rastreamento de erros com a requisição que os causou"
+pitch: "Exceções, crashes e respostas de API alteradas viram issues agrupadas, cada uma com os headers, o body e a resposta exatamente como estavam. Você fica sabendo no Slack antes que um cliente escreva."
+preview_alt: "Quatro respostas HTTP 500 agrupadas numa só issue."
+sections:
+  - id: request
+    eyebrow: "A requisição exata"
+    title: "Depure a partir da requisição, não de uma reprodução"
+    lead: "Um stack trace diz onde quebrou. A requisição diz por quê. Cada issue guarda o método, a URL, os headers, o body e a resposta que você devolveu, ao lado do trace e dos logs daquela mesma requisição."
+    bullets:
+      - title: "Requisição e resposta, como foram enviadas"
+        body: "O payload que quebrou o handler, como a sua aplicação o recebeu. Os campos que você marcar como sensíveis são mascarados na sua aplicação antes do envio."
+      - title: "O trace e os logs ao redor"
+        body: "Um clique para o trace completo, as chamadas ao banco de dados, as chamadas de saída para fornecedores e cada linha de log daquela requisição."
+      - title: "O que o cliente viu"
+        body: "Se o erro veio de um navegador ou de um app Flutter com replay ativo, abra a sessão e avance até o clique que disparou a requisição."
+    link_label: "Como funciona o rastreamento de erros"
+  - id: detect
+    eyebrow: "Nenhuma regra para escrever"
+    title: "Sinaliza o que é novo na primeira vez que acontece"
+    lead: "O monoscope aprende o formato do seu tráfego. Uma exceção nova, um endpoint novo, um campo que some de uma resposta ou uma mensagem de log que dispara de repente vira uma issue sem nenhum monitor por trás."
+    bullets:
+      - title: "Novos erros e crashes"
+        body: "Exceções de servidor, erros de navegador e crashes de Dart e nativos de apps Flutter, cada um agrupado por fingerprint."
+      - title: "Respostas que mudaram de formato"
+        body: "Um campo adicionado, removido ou com tipo alterado, numa API que você expõe ou numa que você chama. Classificado como incompatível, incremental ou seguro."
+      - title: "Novos padrões e picos de log"
+        body: "As linhas de log são agrupadas em padrões. Um padrão que você nunca viu, ou um cuja taxa dispara, abre uma issue."
+      - title: "Uma issue por problema"
+        body: "O mesmo bug atingindo milhares de requisições é uma única issue com uma contagem. Um monitor que dispara de novo reabre a issue antiga."
+  - id: alerts
+    eyebrow: "Alertas"
+    title: "O alerta chega antes do ticket de suporte"
+    lead: "As issues vão para o time responsável, no Slack, no Discord, no PagerDuty ou por e-mail, com um link para a requisição que falhou. Responda na thread do Slack e a IA investiga a partir dali."
+    bullets:
+      - title: "Roteado por time"
+        body: "Cada time tem seus próprios canais do Slack, serviços do PagerDuty e lista de e-mail. Silencie um canal sem perder os outros."
+      - title: "Monitores sobre qualquer consulta"
+        body: "Crie alertas sobre uma consulta de logs ou um widget de dashboard, com limites de aviso e de alerta, uma janela de sustentação e um nível de recuperação."
+      - title: "Reconheça, adie, arquive"
+        body: "Uma issue reconhecida fica em silêncio. Notificações repetidas seguem o intervalo que você definir e param depois do número que você escolher."
+    link_label: "O que a IA faz com uma issue"
+faqs:
+  - q: "Qual a diferença para o Sentry?"
+    a: "O Sentry mostra a exceção e o trace. O monoscope também guarda os bodies de requisição e resposta da chamada que falhou, inclusive chamadas que você fez a fornecedores, e sinaliza respostas de API que mudaram de formato mesmo quando nada lançou exceção."
+  - q: "Quanto custariam 10 milhões de spans e 10 milhões de erros separados?"
+    a: "Esses 20 milhões de eventos custam US$ 29 por mês no monoscope Cloud. O Sentry Team fica em cerca de US$ 1.926 com cobrança mensal e excedentes pay-as-you-go. <a href='/pricing/?workload=25,10,10#estimate'>Compare com o seu volume de erros</a>."
+  - q: "Quais linguagens são suportadas?"
+    a: "Qualquer SDK de OpenTelemetry envia erros, traces e logs. Nossos SDKs para Node.js, Python, Go, PHP, Java, .NET e Elixir também capturam os bodies de requisição e resposta. Os SDKs de navegador e de Flutter acrescentam erros de frontend, crashes e session replay."
+  - q: "Como mantenho senhas e tokens fora disso?"
+    a: "Liste os headers e caminhos JSON a mascarar, como $.password, na configuração do SDK. Eles são removidos na sua aplicação antes que qualquer dado saia dela."
+  - q: "Alguma coisa é amostrada?"
+    a: "Não no Cloud: cada requisição, log e span que você envia fica guardado por 30 dias. O plano grátis cobre 10.000 eventos por dia."
+  - q: "Posso hospedar por conta própria, como o Sentry?"
+    a: "Sim. O monoscope é open source sob AGPL. Rode nos seus próprios servidores, ou use o monoscope Cloud nos EUA ou na UE."
+  - q: "Posso rodar ao lado do meu rastreador de erros atual?"
+    a: "Sim. Rode os dois por uma ou duas semanas e compare quais erros e mudanças de API cada um detecta."
+---

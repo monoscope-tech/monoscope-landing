@@ -1,0 +1,72 @@
+---
+sourceHash: 0e8a0df1b09e85e0bf12cedcaccf3fa8eb141f95
+title: "Logs y traces con la solicitud y la respuesta completas"
+description: "Cada log, span y solicitud de API en un solo Explorer, con bodies de solicitud y respuesta, cascadas de traces, consultas en KQL o en lenguaje natural y live tail."
+eyebrow: "Logs y traces"
+h1: "Cada log, span y solicitud, con su body"
+pitch: "Busca logs, traces y llamadas a APIs en un solo lugar. Abre cualquier solicitud para ver sus headers, su body y su respuesta, y después el trace y los logs que la rodean."
+preview_alt: "Logs de checkout con un pedido fallido y el body de su respuesta."
+sections:
+  - id: request
+    eyebrow: "La solicitud exacta"
+    title: "El body que un trace muestreado no conserva"
+    lead: "Un span te dice que POST /v1/payments tardó 3,4 segundos y devolvió 502. Abre esa misma fila en monoscope y obtienes el body de la solicitud que enviaste y el body de la respuesta que volvió."
+    bullets:
+      - title: "Headers, body y respuesta"
+        body: "Las solicitudes entrantes y las llamadas que haces a proveedores, con sus bodies, exactamente como se enviaron."
+      - title: "También las llamadas a otras APIs"
+        body: "Las llamadas de pagos, logística y KYC aparecen junto a tu propio tráfico, en el mismo trace."
+      - title: "Enmascarado antes de salir"
+        body: "El SDK elimina dentro de tu aplicación los headers y los campos del body que listes, como $.password."
+    link_label: "Cómo funciona el Explorer"
+  - id: query
+    eyebrow: "Un solo lenguaje de consulta"
+    title: "Pregunta en lenguaje natural o escribe la consulta"
+    lead: "Escribe lo que buscas y monoscope escribe el KQL por ti. Edítalo o escribe el tuyo. La misma consulta funciona en el Explorer, los widgets de dashboard, los monitores, la CLI y el servidor MCP."
+    bullets:
+      - title: "Entra lenguaje natural, sale KQL"
+        body: "“errores de product-catalog desde el deploy” se convierte en una consulta que puedes leer y cambiar."
+      - title: "Facets en cada campo"
+        body: "Servicio, código de estado, ruta, host: haz clic en un valor para filtrar y ve los conteos antes de hacerlo."
+      - title: "Patrones, no 40.000 líneas"
+        body: "Las líneas de log parecidas se agrupan en patrones, así que la nueva destaca."
+      - title: "Consultas guardadas y recientes"
+        body: "Guarda las consultas que tu equipo ejecuta en cada incidente; las recientes se guardan por ti."
+    code_label: "KQL · errores de servidor por servicio en la última hora"
+    link_label: "Referencia del lenguaje de consulta"
+  - id: trace
+    eyebrow: "Traces"
+    title: "Sigue una solicitud a través de cada servicio"
+    lead: "Abre un trace para ver cada span en una cascada, con las consultas a la base de datos, las llamadas salientes y las líneas de log que produjo. Cambia a una línea de tiempo, a un desglose por servicio o a un mapa de los servicios por los que pasó."
+    bullets:
+      - title: "Cascada y línea de tiempo"
+        body: "En qué se fueron los 3,4 segundos: el SQL lento, el reintento, el proveedor que tardó dos segundos en responder."
+      - title: "Los logs dentro del trace"
+        body: "Cada línea de log escrita durante la solicitud, en orden, junto al span que la escribió."
+      - title: "Comparte la evidencia"
+        body: "Un enlace de solo lectura a la solicitud se abre para cualquiera durante 48 horas, sin necesidad de cuenta."
+    link_label: "Lee sobre los traces"
+  - id: live
+    eyebrow: "Live tail"
+    title: "Sigue un deploy mientras ocurre"
+    lead: "Activa el live tail y los logs y spans nuevos aparecen a medida que llegan, filtrados por la consulta que ya estás ejecutando."
+    bullets:
+      - title: "Filtrado mientras llega"
+        body: "Sigue un servicio, una ruta o un cliente, no todo el torrente."
+      - title: "Construido sobre OpenTelemetry"
+        body: "Cualquier SDK o collector de OpenTelemetry sirve, con más de 780 integraciones. Cambiar desde Datadog es cambiar un exporter."
+      - title: "Conservado, no muestreado"
+        body: "Los planes de pago conservan cada evento. Los bodies de las solicitudes no cuentan en tu factura."
+    link_label: "Envía tu telemetría"
+faqs:
+  - q: "¿Muestrean mis datos?"
+    a: "En los planes de pago, no: cada log, span y solicitud se conserva. El plan gratuito cubre 10.000 eventos al día; por encima de eso, conserva una parte del tráfico repartida durante el día, y los traces con errores se conservan completos."
+  - q: "¿Los bodies de solicitud y respuesta cuestan extra?"
+    a: "No. Un evento cuesta lo mismo con o sin su body. Cloud cuesta 29 US$ al mes por 20 millones de eventos y después 1 US$ por millón."
+  - q: "¿Cómo capturo los bodies?"
+    a: "Nuestros SDK para Node.js, Python, Go, PHP, Java, .NET y Elixir capturan los bodies de solicitud y respuesta, con enmascaramiento. OpenTelemetry por sí solo te da logs y traces sin bodies."
+  - q: "¿Es KQL como en Azure Data Explorer?"
+    a: "Es un subconjunto de KQL: where, summarize, extend, project, sort y take, con percentiles, tasas de contadores y agrupación por intervalos de tiempo. La referencia lista cada operador que soportamos."
+  - q: "¿Cuánto tiempo se conservan los datos?"
+    a: "30 días en Free y en Cloud. Conecta tu propio bucket de S3 para tener retención ilimitada."
+---

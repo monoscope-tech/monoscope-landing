@@ -409,6 +409,7 @@ menu:
 meta:
   description: "O monoscope é uma plataforma de observabilidade open source com um AI SRE integrado. Cada erro, log, trace e métrica vem com a requisição exata que o causou, e a IA investiga, abre a correção e responde no Slack."
 nav:
+  english_only: "Em inglês"
   ai-sre:
     description: "Respostas no Slack baseadas na requisição"
     title: "AI SRE"
@@ -537,3 +538,41 @@ tagline:
   fix: "Corrija."
   know: "Descubra o que aconteceu."
   prove: "Comprove."
+feature:
+  setup_docs: "Leia a documentação de configuração"
+  everything: "Tudo o que o monoscope inclui"
+  questions: "Perguntas"
+  other_agents: "Também nos seus outros agentes"
+  works_with: "Funciona com"
+  learn_more: "Saiba mais"
+docs:
+  site_title: "Documentação do monoscope"
+  description: "Documentação do produto e dos SDKs do monoscope"
+  back: "Voltar ao site"
+  search: "Buscar"
+  sign_up: "Criar conta"
+  home_title: "Início da documentação"
+  home: "Início"
+  breadcrumb: "Trilha de navegação"
+  crumb: "Docs"
+  copy_md: "Copiar a página como Markdown"
+  copy_page: "Copiar página"
+  ai_options: "Opções de IA e cópia"
+  more_copy: "Mais opções de cópia"
+  view_md: "Ver como Markdown"
+  open_in: "Abrir no {name}"
+  help: "Precisa de ajuda? Fale com a gente:"
+  discord: "Servidor da comunidade no Discord"
+  github: "Issues da comunidade no GitHub"
+  on_this_page: "Nesta página"
+  previous: "Anterior"
+  next: "Próximo"
+  copy: "Copiar"
+  copy_code: "Copiar código"
+agent_session:
+  "1":
+    user: "os pedidos estão travados em processamento desde hoje de manhã. a Acme mudou alguma coisa?"
+  "5":
+    say: "A Acme parou de retornar o <span class=\"y\">tracking_id</span> às 07:52. Desde então, toda chamada continua recebendo 200 OK com status \"acknowledged\", então nada deu erro e nenhum alerta disparou. O <span class=\"y\">advance.ts:42</span> precisa do tracking_id para marcar um pedido como enviado, por isso 41 pedidos continuam em processamento. Seu último deploy foi há dois dias; as respostas armazenadas mostram que a mudança foi do lado da Acme."
+  "6":
+    say: "Quer que eu faça um fallback buscando o envio pelo shipment_id?"
