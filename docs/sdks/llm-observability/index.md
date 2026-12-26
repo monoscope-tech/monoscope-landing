@@ -193,62 +193,6 @@ Wrap each model call in a span with the GenAI attributes using your language's [
 | `gen_ai.input.messages`, `gen_ai.output.messages` | JSON, in the conventions' message format |
 | `gen_ai.tool.name`, `gen_ai.tool.call.arguments`, `gen_ai.tool.call.result` | on `execute_tool` spans |
 
-## Score answers
-
-A score is an OpenTelemetry log event named `gen_ai.evaluation.result`. Send one from any evaluator or judge, with the trace context of the call it judged. It appears on the **Scores** tab and on the conversation. You can also press Good or Bad on a conversation yourself.
-
-| Attribute | Meaning |
-|---|---|
-| `gen_ai.evaluation.name` | The evaluator, such as `correctness` |
-| `gen_ai.evaluation.score.label` | `pass` or `fail`. Any other label is a category |
-| `gen_ai.evaluation.score.value` | A number, averaged when there is no pass or fail label |
-| `gen_ai.evaluation.explanation` | The reason, shown with the score |
-| `gen_ai.conversation.id` | The conversation it judges, when the event has no trace |
-
-## Run experiments
-
-Save real conversations as test cases: open a conversation, choose **Save as test case**, correct the answer, and pick a dataset. Then run the dataset through your agent with [Pydantic Evals](https://ai.pydantic.dev/evals/):
-
-```sh
-pip install httpx logfire pydantic-evals
-```
-
-```python
-import os, httpx, logfire
-from pydantic_evals import Dataset
-from pydantic_evals.evaluators import EqualsExpected
-
-logfire.configure(send_to_logfire=False)  # exports to OTEL_EXPORTER_OTLP_ENDPOINT
-
-r = httpx.get(
-    "https://app.monoscope.tech/api/v1/llm_datasets/support-questions",
-    headers={"Authorization": f"Bearer {os.environ['MONOSCOPE_API_KEY']}"},
-)
-dataset = Dataset[str, str, dict].from_dict(r.raise_for_status().json())
-dataset.add_evaluator(EqualsExpected())
-dataset.evaluate_sync(my_agent, name="prompt v2")
-```
-
-`my_agent` is your function: it takes the input text and returns the answer. The run appears on the **Experiments** tab, compared with the previous run of the same dataset, regressions first.
-
-The key needs `read` or `full` scope. An `ingest` key can send spans but can't read datasets or prompts.
-
-## Manage prompts
-
-Create a prompt on the **Prompts** tab. Each edit is a new numbered version, and your application fetches the live one:
-
-```python
-p = httpx.get(
-    "https://app.monoscope.tech/api/v1/llm_prompts/support-reply",
-    headers={"Authorization": f"Bearer {os.environ['MONOSCOPE_API_KEY']}"},
-).raise_for_status().json()
-system = p["template"].replace("{{company}}", "Acme")
-```
-
-Add `?version=3` for a specific version. Cache the reply, so your application keeps working if the request fails.
-
-Put `gen_ai.prompt.name` and `gen_ai.prompt.version` on the model call's span. The prompt's page then shows calls, latency, cost and failures for each version.
-
 ## Claude Code
 
 Claude Code exports OpenTelemetry logs and metrics. Each API request, tool result and prompt becomes an event in monoscope, with its model, tokens and cost.
@@ -286,6 +230,47 @@ curl -X POST https://otel.monoscopehq.com/v1/traces \
            {"key":"gen_ai.usage.output_tokens","value":{"intValue":"340"}},
            {"key":"gen_ai.conversation.id","value":{"stringValue":"conv_8f2a"}}]}]}]}]}'
 ```
+
+## Send eval results from code
+
+If your code already checks its answers, send each result as an OpenTelemetry log event. It appears on the **Evals** tab and on the conversation that it names:
+
+```sh
+curl -X POST https://otel.monoscopehq.com/v1/logs \
+  -H 'Content-Type: application/json' -H 'x-api-key: YOUR_API_KEY' \
+  -d '{"resourceLogs":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"my-agent"}}]},
+       "scopeLogs":[{"logRecords":[{"timeUnixNano":"'"$(date +%s)"'000000000","eventName":"gen_ai.evaluation.result",
+         "attributes":[
+           {"key":"gen_ai.evaluation.name","value":{"stringValue":"follows refund policy"}},
+           {"key":"gen_ai.evaluation.score.label","value":{"stringValue":"fail"}},
+           {"key":"gen_ai.evaluation.explanation","value":{"stringValue":"Promised a refund after 30 days"}},
+           {"key":"gen_ai.conversation.id","value":{"stringValue":"conv_8f2a"}}]}]}]}]}'
+```
+
+The [product guide](/docs/dashboard/dashboard-pages/llm-agents/#Send-Results-from-Your-Own-Code) lists every attribute.
+
+## Read datasets and prompts from code
+
+Both requests need an API key with `read` or `full` scope. An `ingest` key can send telemetry, but it cannot read datasets or prompts.
+
+{% raw %}
+```python
+import os, httpx
+
+api = httpx.Client(
+    base_url="https://app.monoscope.tech/api/v1",
+    headers={"Authorization": f"Bearer {os.environ['MONOSCOPE_API_KEY']}"},
+)
+
+cases = api.get("/llm_datasets/refund-policy").raise_for_status().json()["cases"]
+prompt = api.get("/llm_prompts/support-agent").raise_for_status().json()  # the live version
+system = prompt["template"].replace("{{company}}", "Acme")
+```
+{% endraw %}
+
+- Add `?version=3` to the prompt request for a specific version.
+- Keep the last prompt that you fetched, so your application still works if a request fails.
+- To run a dataset, open it and expand **Run it against your agent** for code that also records the experiment.
 
 ## Supported dialects
 

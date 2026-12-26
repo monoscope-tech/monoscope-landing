@@ -126,6 +126,8 @@ Read the individual calls before you change anything. Repeated calls can be inte
 
 Monoscope checks today's conversations first, then new ones every hour. To check sooner, click **Run now**. Each conversation is checked once, after it has been quiet for 10 minutes, so the agent has time to finish. When the model is unsure, the conversation is not flagged.
 
+Each result from a model, your code or a person counts as one event towards your plan. Built-in evals do not.
+
 A model can only read what your instrumentation captures. Open some flagged conversations and make sure that you agree with the result.
 
 ### Rate a Conversation Yourself
