@@ -20,26 +20,36 @@ This example follows one wrong answer from a customer's conversation to a fix:
 {% render "docs/components/llm-loop" %}
 ```
 
-Each tab answers one question:
+The page has one tab for each thing that you work on:
 
 | When you ask | Open |
 |---|---|
 | What did the agent say and do, and what did it cost? | [**Conversations**](#Find-a-Conversation) |
-| What do people ask for most? | [**Topics**](#Group-Conversations-by-Topic) |
+| What do people ask for most? | **Conversations**, then [**By topic**](#Group-Conversations-by-Topic) |
 | Where did it go wrong, and how good are the answers? | [**Evals**](#Check-Conversations-with-Evals) |
 | Which questions must the agent always get right? | [**Datasets**](#Save-Test-Cases-in-a-Dataset) |
-| Is my change better than what we run now? | [**Experiments**](#Compare-Changes-with-an-Experiment) |
+| Is my change better than what we run now? | **Datasets**, then [**Experiments**](#Compare-Changes-with-an-Experiment) |
 | Which prompt is live, and how is it doing? | [**Prompts**](#Version-Your-Prompts) |
 
 **Evals and experiments are different checks.** An eval looks at conversations that already happened, with real customers. An experiment runs your saved test cases on a new version before any customer sees it.
 
 ## Find a Conversation
 
+```=html
+{% render "docs/components/shot", name: "llm-conversations", alt: "The Conversations tab with totals, cost charts, filters, and the evals that flagged each conversation" %}
+```
+
 The **Conversations** tab shows each conversation's agents, models, timing, token use, cost and the evals that flagged it. Select a time range, then filter by **Agent**, **Model** or **Flag**. Use the search field to narrow the list.
 
 Spans with a shared conversation identifier belong together. Without a conversation identifier, an agent trace appears as its own conversation. Keep identifiers stable across turns.
 
 A conversation without captured prompt text can use its first tool call or agent name as its title. An untitled conversation does not necessarily mean that telemetry is missing.
+
+### Group Conversations by Topic
+
+Switch **Conversations** to **By topic** to group similar opening requests. Open a topic to see its conversations and compare their errors, tokens and cost.
+
+A topic groups related requests. It does not establish that every conversation has the same outcome or root cause.
 
 ## Inspect a Conversation
 
@@ -63,7 +73,7 @@ An SDK-reported cost takes precedence. Otherwise Monoscope can estimate cost fro
 
 An unpriced call has no usable reported or estimated cost. A partial total does not establish the full provider bill. Make sure that the instrumentation records the model and usage fields before comparing costs.
 
-For a chart across services or models, open **LLM calls** or use the [query language](/docs/dashboard/dashboard-pages/query-language/). For example:
+For a chart across services or models, click **LLM calls** or **Dashboard** at the top of the page, or use the [query language](/docs/dashboard/dashboard-pages/query-language/). For example:
 
 ```kql
 isnotnull(attributes.gen_ai.usage.cost)
@@ -114,7 +124,7 @@ Read the individual calls before you change anything. Repeated calls can be inte
    - **Is not true** is for a requirement, such as "The answer follows our refund policy."
 4. Click **Create eval**.
 
-Monoscope checks today's conversations first, then new ones every hour. To check sooner, click **Run now**. An **Is not true** eval waits until a conversation has been quiet for 10 minutes, so the agent has time to finish. When the model is unsure, the conversation is not flagged.
+Monoscope checks today's conversations first, then new ones every hour. To check sooner, click **Run now**. Each conversation is checked once, after it has been quiet for 10 minutes, so the agent has time to finish. When the model is unsure, the conversation is not flagged.
 
 A model can only read what your instrumentation captures. Open some flagged conversations and make sure that you agree with the result.
 
@@ -134,11 +144,13 @@ Send an OpenTelemetry log event named `gen_ai.evaluation.result` with these attr
 | `gen_ai.evaluation.explanation` | The reason, shown with the result. |
 | `gen_ai.conversation.id` | The conversation it belongs to. |
 
-## Group Conversations by Topic
+### Get an Alert When an Eval Fails
 
-The **Topics** tab groups similar opening requests. Open a topic to inspect its conversations and compare their errors, tokens and cost.
+1. Open **Evals** and click an eval to see the conversations that it flagged.
+2. Click **Create alert**. The query is already filled in.
+3. Choose who to notify, and save the monitor.
 
-A topic groups related requests. It does not establish that every conversation has the same outcome or root cause.
+An alert is available for evals from a model, your code or people. The **Tool error** and **Model error** evals have one too. The other built-in evals have no alert. See [Monitors](/docs/dashboard/dashboard-pages/monitors/) for the alert options.
 
 ## Save Test Cases in a Dataset
 
@@ -152,6 +164,8 @@ A dataset is a list of questions with the answers you expect. Start one from rea
 {% render "docs/components/shot", name: "llm-dataset", alt: "The refund-policy dataset with six questions and expected answers, and two experiments that passed 67% and 100% of them" %}
 ```
 
+The **Datasets** tab shows each dataset's last result and the change from the run before. It also lists a dataset that exists only in your code, if you ran it in the last 30 days.
+
 A dataset holds up to 1,000 cases. Saving the same question again replaces its expected answer. Your code can read the cases from the [API](/docs/api-reference/), or you can click **Download JSON**.
 
 ## Compare Changes with an Experiment
@@ -161,7 +175,7 @@ An experiment is one run of a dataset through your agent. Run one before you cha
 1. Open the dataset and expand **Run it against your agent**.
 2. Copy the code, and replace `my_agent` with a call to your agent.
 3. Replace the exact-match check with one that fits your answers.
-4. Run it, then open the result in **Experiments**.
+4. Run it, then open the result from the dataset, or switch **Datasets** to **Experiments** to see every run.
 
 ```=html
 {% render "docs/components/shot", name: "llm-experiment", alt: "An experiment on prompt v3 compared with prompt v2: two cases improved, and the policy check rose from 67% to 100%" %}
