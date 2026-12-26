@@ -9,7 +9,7 @@ plans:
     icon: zap
     price: Free
     price_note: up to 10k events a day
-    bullets: ["10k events a day", "Request and response bodies included", "1 user, the project owner", "30 days of retention", "No credit card"]
+    bullets: ["10k events a day", "Request and response bodies included", "1 user, the project owner", "30 days of logs and traces, 13 months of metrics", "No credit card"]
     cta: { label: Start for free, href: "https://app.monoscope.tech/login?screen_hint=signup", tracking: pricing-plan-free, event: SignUp }
   - eyebrow: monoscope Cloud
     name: Keep every event
@@ -18,7 +18,7 @@ plans:
     price: $29
     price_unit: /month
     price_note: includes 20M events, then $1 per million
-    bullets: ["Every event kept, never sampled", "Request and response bodies included", "20M metric datapoints, then $1 per 10M", "2,000 session replays, then $1 per 1,000", "30 days of retention", "No host or seat fees"]
+    bullets: ["Every event kept, never sampled", "Request and response bodies included", "20M metric datapoints, then $1 per 10M", "2,000 session replays, then $1 per 1,000", "30 days of logs and traces, 13 months of metrics", "No host or seat fees"]
     addon: { name: "Your own S3 bucket", price: "$199/month", note: "Replaces the $29 base. Every event written to your bucket as open Delta Lake and Parquet. Unlimited retention, queryable from monoscope, DuckDB or Spark." }
     cta: { label: Get started, href: "https://app.monoscope.tech/login?screen_hint=signup", tracking: pricing-plan-cloud, event: SignUp }
   - eyebrow: Self-hosted
@@ -35,7 +35,8 @@ plan_rows:
   - [Request and response bodies, Included, Included, Included, Included]
   - [Metric datapoints, "Counts toward the 10k a day", "20M included, then $1 per 10M", "20M included, then $1 per 10M", Unlimited]
   - [Session replays, "Counts toward the 10k a day", "2,000 included, then $1 per 1,000", "2,000 included, then $1 per 1,000", Unlimited]
-  - [Retention, 30 days, 30 days, Unlimited, You decide]
+  - ["Log, trace and replay retention", 30 days, 30 days, Unlimited, You decide]
+  - [Metric retention, 13 months, 13 months, Unlimited, You decide]
   - [Where your data lives, monoscope Cloud, monoscope Cloud, Your S3 bucket, Your servers]
   - [Team members, Project owner only, Unlimited, Unlimited, Unlimited]
   - [Price, Free, From $29/month, From $199/month, "Free, Enterprise from $500/month"]
