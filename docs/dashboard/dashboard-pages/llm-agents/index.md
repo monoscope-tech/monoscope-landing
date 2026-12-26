@@ -8,7 +8,7 @@ menuWeight: 8
 
 # LLM and Agents
 
-Open **LLM & Agents** to inspect model calls and tool use across an agent conversation. Monoscope groups compatible GenAI telemetry into conversations and shows transcripts, cost, tokens and failure signals.
+Open **LLM & Agents** to inspect model calls and tool use across an agent conversation. Monoscope groups compatible GenAI telemetry into conversations and shows transcripts, cost, tokens and what went wrong.
 
 First, [instrument your application](/docs/sdks/llm-observability/). The setup guide covers supported frameworks, conversation identifiers and content-capture options.
 
@@ -26,17 +26,16 @@ Each tab answers one question:
 |---|---|
 | What did the agent say and do, and what did it cost? | [**Conversations**](#Find-a-Conversation) |
 | What do people ask for most? | [**Topics**](#Group-Conversations-by-Topic) |
-| Where did something go wrong? | [**Signals**](#Built-in-Signals) |
-| How good are the answers, over time? | [**Scores**](#Score-Conversations) |
+| Where did it go wrong, and how good are the answers? | [**Evals**](#Check-Conversations-with-Evals) |
 | Which questions must the agent always get right? | [**Datasets**](#Save-Test-Cases-in-a-Dataset) |
 | Is my change better than what we run now? | [**Experiments**](#Compare-Changes-with-an-Experiment) |
 | Which prompt is live, and how is it doing? | [**Prompts**](#Version-Your-Prompts) |
 
-**Signals and experiments are different checks.** A signal looks at conversations that already happened, with real customers. An experiment runs your saved test cases on a new version before any customer sees it.
+**Evals and experiments are different checks.** An eval looks at conversations that already happened, with real customers. An experiment runs your saved test cases on a new version before any customer sees it.
 
 ## Find a Conversation
 
-The **Conversations** tab shows each conversation's agents, models, timing, token use, cost and signals. Select a time range, then filter by **Agent**, **Model** or **Signal**. Use the search field to narrow the list.
+The **Conversations** tab shows each conversation's agents, models, timing, token use, cost and the evals that flagged it. Select a time range, then filter by **Agent**, **Model** or **Flag**. Use the search field to narrow the list.
 
 Spans with a shared conversation identifier belong together. Without a conversation identifier, an agent trace appears as its own conversation. Keep identifiers stable across turns.
 
@@ -54,7 +53,7 @@ Open a row to read the transcript and timeline. The detail shows:
 - **Tokens:** input, output and available cache counts.
 - **Model calls:** the number of inference calls and their latency.
 - **Tool calls:** tool use, duration and failures.
-- **Signals:** detected or judged behavior, with its explanation.
+- **Evals:** what flagged the conversation and why, and every other result.
 
 Use **Open trace** to inspect the related HTTP, database and queue spans. Use **Spans in Explorer** for the underlying telemetry. **Ask AI** starts an investigation with the conversation as context.
 
@@ -74,65 +73,72 @@ isnotnull(attributes.gen_ai.usage.cost)
 
 This query counts only calls with a cost attribute. Keep the time range consistent with the conversation list.
 
-## Built-in Signals
+## Check Conversations with Evals
 
-The **Signals** tab includes these built-in checks:
+An eval is one question, asked of every conversation. "Did a tool fail?" is an eval. So is "Did the answer follow our refund policy?"
 
-| Signal | What it indicates |
+```=html
+{% render "docs/components/shot", name: "llm-evals", alt: "The Evals tab with the pass rate, flagged conversations and number of results for each eval" %}
+```
+
+An eval can pass, fail, or give a number or a label. A failed eval **flags** its conversation. Click an eval to open the conversations that it flagged. A number or a label never flags a conversation, because only you know which values are good.
+
+The label next to each name shows who answers the question:
+
+| Source | Use it for |
 |---|---|
-| **Tool error** | A failed tool call. |
-| **Model error** | A failed model call. |
+| **Built-in** | Technical failures. These evals are always on. |
+| **Model** | Behavior that needs judgment. You describe it, and a model checks each conversation. |
+| **Code** | Checks that your own code already makes. |
+| **People** | Your own opinion, with **Good** or **Bad**. |
+
+### Built-in Evals
+
+| Eval | Flags a conversation when |
+|---|---|
+| **Tool error** | A tool call failed. |
+| **Model error** | A model call failed. |
 | **Truncated** | A reply stopped at the output token limit. |
-| **Filtered** | A reply stopped because of content filtering. |
+| **Filtered** | A content filter refused or cut a reply. |
 | **Repeated tool call** | The same tool ran with the same arguments at least three times. |
 | **Context ≥80%** | A call used at least 80% of the model's context window. |
 
-Click a signal to open matching conversations. Read the individual calls before deciding whether the behavior needs a change. Repeated calls can be intentional, and truncation can depend on the requested output limit.
+Read the individual calls before you change anything. Repeated calls can be intentional, and truncation can depend on the requested output limit.
 
-## Create a Custom Signal
+### Describe an Eval for a Model
 
-Use a custom signal for behavior that needs interpretation, such as a user repeating a request after an incorrect answer.
+1. Open **Evals** and expand **New eval**.
+2. Choose an example, or enter a **Name** and a description of your own.
+3. Choose when to flag a conversation:
+   - **Happens** is for a problem, such as "The user repeats a request, says the answer is wrong, or gives up."
+   - **Is not true** is for a requirement, such as "The answer follows our refund policy."
+4. Click **Create eval**.
 
-1. Open **Signals** and expand **New signal**.
-2. Enter a **Name**.
-3. Describe **What to look for** in observable terms.
-4. Click **Create and judge today's conversations**.
-5. Read the matched conversations and the judge's reasons.
+Monoscope checks today's conversations first, then new ones every hour. To check sooner, click **Run now**. An **Is not true** eval waits until a conversation has been quiet for 10 minutes, so the agent has time to finish. When the model is unsure, the conversation is not flagged.
 
-For example:
+A model can only read what your instrumentation captures. Open some flagged conversations and make sure that you agree with the result.
 
-```text
-The user says the answer is wrong, repeats the same request after a failed response,
-or abandons the task after the agent fails to complete it.
-```
+### Rate a Conversation Yourself
 
-The table shows **Matched**, **Match rate** and **Judged**. The match rate uses judged conversations as its denominator. It does not imply that every historical conversation was evaluated.
+Open a conversation and press **Good** or **Bad**. You can add the reason. If you rate it again, the new rating replaces your earlier one.
 
-Use **Judge new conversations now** to request another evaluation. Custom judgments depend on captured content and model interpretation. Inspect their reasons before acting on the result.
+### Send Results from Your Own Code
+
+Send an OpenTelemetry log event named `gen_ai.evaluation.result` with these attributes:
+
+| Attribute | Value |
+|---|---|
+| `gen_ai.evaluation.name` | The name of the eval. |
+| `gen_ai.evaluation.score.label` | `pass` or `fail`, or a category of your own. |
+| `gen_ai.evaluation.score.value` | A number, if the eval gives one. |
+| `gen_ai.evaluation.explanation` | The reason, shown with the result. |
+| `gen_ai.conversation.id` | The conversation it belongs to. |
 
 ## Group Conversations by Topic
 
 The **Topics** tab groups similar opening requests. Open a topic to inspect its conversations and compare their errors, tokens and cost.
 
 A topic groups related requests. It does not establish that every conversation has the same outcome or root cause.
-
-## Score Conversations
-
-A score is a pass, a fail, a number or a label given to a conversation. Use scores to follow quality over time. The **Scores** tab groups them by name. There are three ways to give one:
-
-- **A person.** Open a conversation and press **Good** or **Bad**.
-- **A judge.** Open **Scores** and create a judge. Describe what must be true for a conversation to pass, such as "The answer follows our refund policy". A model scores each conversation after it has been quiet for 10 minutes. When the model is unsure, the conversation neither passes nor fails.
-- **Your own code.** Send an OpenTelemetry log event named `gen_ai.evaluation.result` with these attributes:
-
-| Attribute | Value |
-|---|---|
-| `gen_ai.evaluation.name` | The name of the check. |
-| `gen_ai.evaluation.score.label` | `pass` or `fail`, or a category of your own. |
-| `gen_ai.evaluation.score.value` | A number, if the check gives one. |
-| `gen_ai.evaluation.explanation` | The reason, shown with the score. |
-| `gen_ai.conversation.id` | The conversation it belongs to. |
-
-A failed score flags its conversation, so you can filter for it next to the signals.
 
 ## Save Test Cases in a Dataset
 
