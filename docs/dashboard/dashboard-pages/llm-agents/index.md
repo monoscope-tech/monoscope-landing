@@ -175,8 +175,8 @@ A dataset holds up to 1,000 cases. Saving the same question again replaces its e
 An experiment is one run of a dataset through your agent. Run one before you change a prompt, a model or a tool.
 
 1. Open the dataset and expand **Test your agent**.
-2. Pick **Python** or **TypeScript** and copy the script, or pick **Other language** and paste the prompt into your coding assistant. The script needs a **Full access** API key, because it reads the dataset and sends the result.
-3. In the script, call your agent in `my_agent`, and say in `passes` when an answer is right.
+2. Copy the **Command line** command. It tests an agent written in any language, at a URL or as a command, and `--judge` has a model check each answer. See [every option](/docs/ai/cli/commands/#Test-an-AI-agent-with-a-dataset).
+3. To change how the test works, copy the **Python** or **TypeScript** script instead, or pick **Other language** and paste the prompt into your coding assistant. Call your agent in `my_agent`, and say in `passes` when an answer is right. The script needs a **Full access** API key, because it reads the dataset and sends the result.
 4. Run it, then open the result from the dataset, or switch **Datasets** to **Experiments** to see every run.
 
 Expected answers often describe a right answer, such as "Gives a shipping cost", so comparing for an exact match fails good answers. Check for what matters, or ask a model.
