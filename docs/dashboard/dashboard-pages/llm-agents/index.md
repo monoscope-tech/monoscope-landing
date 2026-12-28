@@ -174,10 +174,12 @@ A dataset holds up to 1,000 cases. Saving the same question again replaces its e
 
 An experiment is one run of a dataset through your agent. Run one before you change a prompt, a model or a tool.
 
-1. Open the dataset and expand **Run it against your agent**.
-2. Copy the code, and replace `my_agent` with a call to your agent.
-3. Replace the exact-match check with one that fits your answers.
+1. Open the dataset and expand **Test your agent**.
+2. Pick **Python** or **TypeScript** and copy the script, or pick **Other language** and paste the prompt into your coding assistant. The script needs a **Full access** API key, because it reads the dataset and sends the result.
+3. In the script, call your agent in `my_agent`, and say in `passes` when an answer is right.
 4. Run it, then open the result from the dataset, or switch **Datasets** to **Experiments** to see every run.
+
+Expected answers often describe a right answer, such as "Gives a shipping cost", so comparing for an exact match fails good answers. Check for what matters, or ask a model.
 
 ```=html
 {% render "docs/components/shot", name: "llm-experiment", alt: "An experiment on prompt v3 compared with prompt v2: two cases improved, and the policy check rose from 67% to 100%" %}
