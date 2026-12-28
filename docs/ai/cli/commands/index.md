@@ -192,6 +192,30 @@ monoscope project get
 monoscope project patch patch.yaml             # subset: title, description, time_zone, ...
 ```
 
+## Test an AI agent with a dataset
+
+Ask your agent every question in an LLM dataset, and record the answers as an [experiment](/docs/dashboard/dashboard-pages/llm-agents/#Compare-Changes-with-an-Experiment) to compare with earlier runs. The agent can be written in any language. Needs version 0.6.34 or later.
+
+```sh
+# POSTs {"input": question}; the answer is the response's "output", or its whole body
+monoscope llm-datasets run "support-questions" --name "prompt v2" --judge --url http://localhost:3000/chat
+
+# The question on stdin, the answer on stdout
+monoscope llm-datasets run "support-questions" --name "prompt v2" --judge -- ./ask-agent
+
+# In CI: your own check, and a failing job when fewer than 90% pass
+monoscope llm-datasets run "support-questions" --name "$GIT_SHA" --check ./check.sh --fail-under 90 -- ./ask-agent
+```
+
+| Flag | What it does |
+| --- | --- |
+| `--judge` | A model compares each answer with the expected one. It uses the project's AI allowance. Cases without an expected answer are not checked. |
+| `--check COMMAND` | A shell command gets `{"input", "output", "expected_output"}` as JSON on stdin. Exit 0 passes and 1 fails; what it prints is the reason. Any other exit leaves the case unchecked. |
+| `--fail-under PERCENT` | Exits 1 when fewer answers pass, or when any case crashed or was not checked. |
+| `--timeout SECONDS` | How long to wait for each answer. The default is 120. |
+
+Without `--judge` or `--check`, the answers are recorded but not checked. Sign in with `monoscope auth login` as a member who can edit, or use a **Full access** API key.
+
 ## Share links
 
 ```sh

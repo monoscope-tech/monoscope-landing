@@ -270,7 +270,7 @@ system = prompt["template"].replace("{{company}}", "Acme")
 
 - Add `?version=3` to the prompt request for a specific version.
 - Keep the last prompt that you fetched, so your application still works if a request fails.
-- To run a dataset, open it and expand **Run it against your agent** for code that also records the experiment.
+- To run a dataset, open it and expand **Test your agent**, or use [`monoscope llm-datasets run`](/docs/ai/cli/commands/#Test-an-AI-agent-with-a-dataset). Both record the experiment.
 
 ## Supported dialects
 
