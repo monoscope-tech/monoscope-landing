@@ -1,7 +1,7 @@
 ---
 title: Install & Authenticate
 date: 2026-05-02
-updatedDate: 2026-05-02
+updatedDate: 2026-12-28
 faLogo: download
 menuWeight: 1
 ---
@@ -66,6 +66,19 @@ monoscope auth login
 Opens your browser, prompts you to approve a device code, then writes a
 session token to `~/.config/monoscope/tokens.json` (mode `0600`).
 
+### Several projects and accounts
+
+Requires CLI 0.6.35 or later. Run `monoscope auth login` once per account; each login is kept beside the others. Then name the project, and the CLI uses the login that has it:
+
+```sh
+monoscope projects list                      # every project, with its account
+monoscope -p checkout-prod issues list       # by name or UUID
+monoscope projects use checkout-prod         # set the default
+```
+
+A name ignores case and punctuation, and part of a name works if only one project matches.
+An API key reaches only its own project, so naming another one fails.
+
 ### Token-based login (CI / non-interactive)
 
 For CI pipelines and any environment where opening a browser is impractical,
@@ -93,8 +106,9 @@ monoscope auth status
 
 ```sh
 monoscope auth status     # human-readable
-monoscope --json auth status   # {authenticated, method, api_url, project}
-monoscope auth logout     # remove ~/.config/monoscope/tokens.json
+monoscope --json auth status   # {authenticated, method, api_url, project, accounts}
+monoscope auth logout EMAIL    # end one account's login
+monoscope auth logout     # end every login
 ```
 
 ```=html
@@ -126,7 +140,7 @@ monoscope config init
 ### Manual
 
 ```sh
-monoscope config set project <project-uuid>
+monoscope config set project <project-name-or-uuid>
 monoscope config set api_url https://your-self-hosted-instance.example.com
 monoscope config get             # show all
 monoscope config get project     # show one value
@@ -140,7 +154,7 @@ Valid keys: `api_url`, `project`, `api_key`.
 | Variable | Description |
 |---|---|
 | `MONOSCOPE_API_KEY` | API key — takes precedence over stored token. |
-| `MONOSCOPE_PROJECT` | Default project UUID — overridable per-invocation with `--project/-p`. |
+| `MONOSCOPE_PROJECT` | Default project, by name or UUID — overridable per-invocation with `--project/-p`. |
 | `MONOSCOPE_API_URL` | API base URL (default: `https://api.monoscope.tech`). Point at `http://localhost:8080` to drive a self-hosted dev server. |
 | `MONOSCOPE_FORCE_COLOR` | Set to `1` to keep colored table output when stdout is piped (otherwise the pipe auto-detect switches to JSON). |
 | `MONOSCOPE_DEBUG` | Set to `1` (or pass `--debug`) to print every outgoing request URL and params to stderr. With `--debug`, the server also includes raw SQL / Hasql exception text under `error.details`. |
