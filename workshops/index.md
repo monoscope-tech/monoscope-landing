@@ -39,7 +39,7 @@ order: [first-trace-nodejs, kql-queries-to-dashboards, investigate-from-terminal
     <div class="card rounded-2xl border border-strokeWeak p-6 md:p-8 flex flex-col gap-4">
       <h2 class="text-xl font-semibold text-textStrong">Walk through it with your team</h2>
       <p class="text-base leading-relaxed text-textWeak text-pretty">Book a call and an engineer from the monoscope team will go through your setup with you: instrumenting your services, alerts and routines, and connecting your coding agents.</p>
-      <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" rel="noopener noreferrer" data-tracking="workshops-book-demo" data-reddit-event="ScheduleDemo" class="btn mt-auto w-fit py-2.5 px-5 rounded-lg bg-fillBrand-strong text-textInverse-strong">Book a session</a>
+      <a href="https://calendar.app.google/3pKCtDyskyfYhfxC8" target="_blank" rel="noopener noreferrer" data-tracking="workshops-book-demo" data-reddit-event="ScheduleDemo" class="btn mt-auto w-fit py-2.5 px-5 rounded-lg bg-fillBrand-strong text-textInverse-strong">Book a session</a>
     </div>
   </section>
 </div>
