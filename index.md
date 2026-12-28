@@ -645,7 +645,7 @@ security:
             Catch issues, verify PRs and continuously improve production with an AI SRE and observability data lake.
           </p>
           <div class="flex flex-wrap items-center md:justify-end gap-2.5">
-            <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" rel="noopener noreferrer" class="home-btn-secondary" data-tracking="home-talk-engineer" data-reddit-event="ScheduleDemo"><span>Talk to an engineer</span><svg class="hero-action size-3.5" aria-hidden="true"><use href="/assets/deps/sprite.svg#calendar"></use></svg></a>
+            <a href="https://calendar.app.google/3pKCtDyskyfYhfxC8" target="_blank" rel="noopener noreferrer" class="home-btn-secondary" data-tracking="home-talk-engineer" data-reddit-event="ScheduleDemo"><span>Talk to an engineer</span><svg class="hero-action size-3.5" aria-hidden="true"><use href="/assets/deps/sprite.svg#calendar"></use></svg></a>
             <a href="https://app.monoscope.tech/login?screen_hint=signup" class="home-btn-primary" data-tracking="home-start-hero" data-reddit-event="SignUp"><span>Start for free</span><svg class="hero-action size-3.5" aria-hidden="true"><use href="/assets/deps/sprite.svg#arrow-right"></use></svg></a>
           </div>
           <p class="hero-note text-[12.5px] home-muted tabular-nums">10k events/day free · No credit card <span>·</span> <a href="https://app.monoscope.tech/p/00000000-0000-0000-0000-000000000000/log_explorer" class="underline underline-offset-4 hover:decoration-2" data-tracking="home-playground" data-reddit-event="ViewContent">Try the live playground</a></p>
@@ -1242,7 +1242,7 @@ security:
           <p class="text-[14px] home-muted">Run monoscope next to it for a week, compare which errors and API changes each one catches, then move your services over.</p>
         </div>
         <div class="flex flex-wrap gap-2.5">
-          <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" rel="noopener noreferrer" class="home-btn-secondary" data-tracking="home-migration-call" data-reddit-event="ScheduleDemo">Talk to an engineer</a>
+          <a href="https://calendar.app.google/3pKCtDyskyfYhfxC8" target="_blank" rel="noopener noreferrer" class="home-btn-secondary" data-tracking="home-migration-call" data-reddit-event="ScheduleDemo">Talk to an engineer</a>
           <a href="https://app.monoscope.tech/login?screen_hint=signup" class="home-btn-primary" data-tracking="home-start-migration" data-reddit-event="SignUp">Start for free</a>
         </div>
       </div>

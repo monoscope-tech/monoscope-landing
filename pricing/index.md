@@ -61,7 +61,7 @@ faqs:
   - q: Can I switch plans later?
     a: Yes, at any time. When you turn on your own bucket, we help move your existing data into it. If you move to self-hosting, an engineer from our team can help with the migration.
   - q: Do you offer volume pricing?
-    a: Yes, usually above a billion events a month. Email <a href="mailto:hello@monoscope.tech" class="text-textBrand underline underline-offset-2">hello@monoscope.tech</a> or <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" rel="noopener noreferrer" class="text-textBrand underline underline-offset-2">book a call</a> with your numbers.
+    a: Yes, usually above a billion events a month. Email <a href="mailto:hello@monoscope.tech" class="text-textBrand underline underline-offset-2">hello@monoscope.tech</a> or <a href="https://calendar.app.google/3pKCtDyskyfYhfxC8" target="_blank" rel="noopener noreferrer" class="text-textBrand underline underline-offset-2">book a call</a> with your numbers.
   - q: Where is my data stored?
     a: In monoscope Cloud, in the US or the EU, your choice. With your own bucket, the data sits in your account. Self-hosted, it never leaves your network.
   - q: Are you SOC 2 or ISO 27001 certified?
@@ -114,7 +114,7 @@ faqs:
           <p class="text-base leading-relaxed text-textWeak text-pretty max-w-[70ch]">Sending over a billion events a month, or need SSO, an SLA and priority support? We’ll price it with you, in the cloud or on your servers.</p>
         </div>
         <div class="flex flex-wrap gap-3">
-          <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" rel="noopener noreferrer" class="press btn btn-secondary py-2.5 px-5 rounded-lg" data-tracking="pricing-enterprise-call" data-reddit-event="ScheduleDemo">Talk to an engineer</a>
+          <a href="https://calendar.app.google/3pKCtDyskyfYhfxC8" target="_blank" rel="noopener noreferrer" class="press btn btn-secondary py-2.5 px-5 rounded-lg" data-tracking="pricing-enterprise-call" data-reddit-event="ScheduleDemo">Talk to an engineer</a>
           <a href="mailto:hello@monoscope.tech" class="inline-flex items-center min-h-11 px-2 text-base font-medium text-textBrand underline underline-offset-4">hello@monoscope.tech</a>
         </div>
       </div>
