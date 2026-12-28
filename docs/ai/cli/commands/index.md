@@ -1,7 +1,7 @@
 ---
 title: Command Reference
 date: 2026-05-02
-updatedDate: 2026-11-19
+updatedDate: 2026-12-28
 faLogo: keyboard
 menuWeight: 2
 ---
@@ -16,7 +16,7 @@ for the complete flag list; the exhaustive reference lives in the
 
 | Flag | Description |
 |---|---|
-| `--project/-p <uuid>` | Override the project for this invocation. |
+| `--project/-p <name-or-uuid>` | Override the project for this invocation. |
 | `--json` | Emit JSON (forced anyway when stdout is piped). |
 | `--yaml` | Emit YAML. |
 | `--table` | Force pretty-printed table (overrides pipe → JSON auto-detect). |
