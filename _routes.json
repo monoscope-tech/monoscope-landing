@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": ["/assets/*", "/static/*", "/pagefind/*", "/es/*", "/pt/*", "/fr/*", "/blog/*", "/changelog/*", "/events/*", "/workshops/*", "/customers/*", "/resources/*", "/tags/*", "/docs/api-reference/*", "/featured/*", "/press/*"]
+}

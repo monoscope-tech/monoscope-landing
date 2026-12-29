@@ -65,7 +65,7 @@
             <svg class="size-3.5 group-open/lang:rotate-180" aria-hidden="true"><use xlink:href="/assets/deps/sprite.svg#chevron-down"></use></svg>
           </summary>
           <ul class="xl:absolute xl:end-0 xl:top-full mt-2 min-w-40 p-1.5 rounded-xl bg-bgBase border border-strokeWeak shadow-lg z-40">
-            {% for tr in this.translations %}<li><a href="{{ tr.permalink }}" hreflang="{{ tr.locale }}" lang="{{ tr.locale }}" class="flex min-h-10 items-center px-3 rounded-lg text-sm hover:bg-fillWeak {% if tr.lang == this.lang %}font-semibold text-textStrong" aria-current="page{% else %}text-textWeak{% endif %}">{{ tr.name }}</a></li>{% endfor %}
+            {% for tr in this.translations %}<li><a href="{{ tr.permalink }}" onclick="document.cookie='lang={{ tr.lang }};path=/;max-age=31536000;samesite=lax'" hreflang="{{ tr.locale }}" lang="{{ tr.locale }}" class="flex min-h-10 items-center px-3 rounded-lg text-sm hover:bg-fillWeak {% if tr.lang == this.lang %}font-semibold text-textStrong" aria-current="page{% else %}text-textWeak{% endif %}">{{ tr.name }}</a></li>{% endfor %}
           </ul>
         </details>{% endif %}
         <a href="https://app.monoscope.tech" class="text-textWeak hover:text-textStrong transition-colors font-normal" data-tracking="nav-login" data-reddit-event="SignUp">{{ "nav.login" | t: default: "Login" }}</a>
