@@ -111,6 +111,6 @@ faqs:
   - q: "Is it KQL as in Azure Data Explorer?"
     a: "It's a subset of KQL: where, summarize, extend, project, sort and take, with percentiles, counter rates and time bins. The reference lists every operator we support."
   - q: "How long is data kept?"
-    a: "30 days on Free and Cloud. Connect your own S3 bucket for unlimited retention."
+    a: "30 days on Free and Cloud, and 13 months for metrics. Connect your own S3 bucket for unlimited retention."
 related: [error-tracking, dashboards, byob-s3]
 ---

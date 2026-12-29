@@ -1,0 +1,41 @@
+<figure class="not-prose my-8" aria-label="How the LLM and Agents features fit together">
+  <ol class="grid gap-3 md:grid-cols-5 list-none p-0 m-0">
+    <li class="flex flex-col gap-3 rounded-xl border border-strokeWeak p-4 md:p-3">
+      <div class="flex flex-col md:h-24 justify-center gap-1.5 text-xs" aria-hidden="true">
+        <span class="self-end rounded-lg bg-fillWeak px-2 py-1 text-textStrong">Money back after 45 days?</span>
+        <span class="self-start rounded-lg border border-strokeWeak px-2 py-1 text-textStrong">Yes, full refund.</span>
+      </div>
+      <div class="text-sm"><b class="block text-textStrong">1. Conversation</b><span class="text-textWeak">Your agent answers a customer.</span></div>
+    </li>
+    <li class="flex flex-col gap-3 rounded-xl border border-strokeWeak p-4 md:p-3">
+      <div class="flex flex-col md:h-24 justify-center gap-1.5 text-xs" aria-hidden="true">
+        <span class="self-start rounded-lg border border-error-content px-2 py-1 text-textStrong">Yes, full refund.</span>
+        <span class="self-start text-error-content">⚑ Breaks the refund policy</span>
+      </div>
+      <div class="text-sm"><b class="block text-textStrong">2. Eval</b><span class="text-textWeak">A check flags the wrong answer.</span></div>
+    </li>
+    <li class="flex flex-col gap-3 rounded-xl border border-strokeWeak p-4 md:p-3">
+      <div class="flex flex-col md:h-24 justify-center text-xs" aria-hidden="true">
+        <span class="border-b border-strokeWeak py-1 text-textWeak">Worn shoes?</span>
+        <span class="border-b border-strokeWeak py-1 text-textWeak">Arrived broken?</span>
+        <span class="py-1 font-medium text-textStrong">+ After 45 days?</span>
+      </div>
+      <div class="text-sm"><b class="block text-textStrong">3. Dataset</b><span class="text-textWeak">You save it as a test case, with the right answer.</span></div>
+    </li>
+    <li class="flex flex-col gap-3 rounded-xl border border-strokeWeak p-4 md:p-3">
+      <div class="flex flex-col md:h-24 justify-center gap-2 text-xs text-textStrong" aria-hidden="true">
+        <span class="flex items-center gap-2"><span class="w-5">v2</span><span class="h-2 flex-1 overflow-hidden rounded-full bg-fillWeak"><span class="block h-full w-2/3 rounded-full bg-error-content"></span></span><span class="w-9 text-right tabular-nums">67%</span></span>
+        <span class="flex items-center gap-2"><span class="w-5">v3</span><span class="h-2 flex-1 overflow-hidden rounded-full bg-fillWeak"><span class="block h-full w-full rounded-full bg-success-content"></span></span><span class="w-9 text-right tabular-nums">100%</span></span>
+      </div>
+      <div class="text-sm"><b class="block text-textStrong">4. Experiment</b><span class="text-textWeak">You run every case on a new prompt and compare.</span></div>
+    </li>
+    <li class="flex flex-col gap-3 rounded-xl border border-strokeWeak p-4 md:p-3">
+      <div class="flex flex-col md:h-24 justify-center gap-1.5 text-xs" aria-hidden="true">
+        <span class="flex items-center justify-between rounded-lg border border-success-content px-2 py-1 text-textStrong">Version 3 <span class="text-success-content">Live</span></span>
+        <span class="rounded-lg border border-strokeWeak px-2 py-1 text-textWeak">Version 2</span>
+      </div>
+      <div class="text-sm"><b class="block text-textStrong">5. Prompt</b><span class="text-textWeak">You make the better version live.</span></div>
+    </li>
+  </ol>
+  <figcaption class="mt-3 text-sm text-textWeak">Steps 1 and 2 watch real traffic. Steps 3 and 4 test a change before customers see it. Step 5 ships it, and the next conversations show whether it worked.</figcaption>
+</figure>
