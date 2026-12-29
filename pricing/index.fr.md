@@ -1,5 +1,5 @@
 ---
-sourceHash: 5850ba3038ccdd9ffd777373ee9d242b31033a72
+sourceHash: 9bbc67fd96874c6b950d7b8247ba57fb63d03470
 title: Tarifs
 description: "Gratuit jusqu’à 10 000 événements par jour. monoscope Cloud coûte 29 $US par mois pour 20 millions d’événements, puis 1 $US par million, bodies de requête et de réponse inclus. Auto-hébergez gratuitement l’édition open source."
 plans:
@@ -60,7 +60,7 @@ faqs:
   - q: "Puis-je changer d’offre plus tard ?"
     a: "Oui, à tout moment. Quand vous activez votre propre bucket, nous vous aidons à y déplacer vos données existantes. Si vous passez à l’auto-hébergement, un ingénieur de notre équipe peut vous aider à migrer."
   - q: "Proposez-vous des tarifs dégressifs ?"
-    a: "Oui, en général au-delà d’un milliard d’événements par mois. Écrivez à <a href=\"mailto:hello@monoscope.tech\" class=\"text-textBrand underline underline-offset-2\">hello@monoscope.tech</a> ou <a href=\"https://calendar.app.google/1a4HG5GZYv1sjjZG6\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-textBrand underline underline-offset-2\">réservez un appel</a> avec vos chiffres."
+    a: "Oui, en général au-delà d’un milliard d’événements par mois. Écrivez à <a href=\"mailto:hello@monoscope.tech\" class=\"text-textBrand underline underline-offset-2\">hello@monoscope.tech</a> ou <a href=\"https://calendar.app.google/3pKCtDyskyfYhfxC8\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-textBrand underline underline-offset-2\">réservez un appel</a> avec vos chiffres."
   - q: "Où sont stockées mes données ?"
     a: "Sur monoscope Cloud, aux États-Unis ou dans l’UE, au choix. Avec votre propre bucket, les données restent dans votre compte. En auto-hébergement, elles ne quittent jamais votre réseau."
   - q: "Êtes-vous certifiés SOC 2 ou ISO 27001 ?"

@@ -3,10 +3,10 @@
       <!-- Footer CTA-->
       <div class="max-w-9xl w-full text-textWeak space-y-10 py-20 px-3">
         {% unless this.frontmatter.hideFooterCta or hideFooterCta %}
-        <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.1] text-balance text-textStrong"><span class="text-textBrand">{{ "tagline.know" | t: default: "Know what happened." }}</span> {{ "tagline.prove" | t: default: "Prove it." }}</h2>
+        <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.1] text-balance text-textStrong"><span class="text-textBrand">{{ "tagline.know" | t: default: "Know what's happening." }}</span> {{ "tagline.prove" | t: default: "Prove it." }}</h2>
         <div class="flex flex-wrap gap-3">
           <a href="https://app.monoscope.tech/login?screen_hint=signup" class="btn px-5 py-2.5 rounded-lg bg-fillBrand-strong text-textInverse-strong font-semibold" data-tracking="footer-start-trial" data-reddit-event="SignUp">{{ "cta.start" | t: default: "Start for free" }}</a>
-          <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" rel="noopener noreferrer" class="btn btn-secondary px-5 py-2.5 rounded-lg font-normal" data-tracking="footer-book-demo" data-reddit-event="ScheduleDemo">{{ "cta.demo" | t: default: "Book a demo" }}</a>
+          <a href="https://calendar.app.google/3pKCtDyskyfYhfxC8" target="_blank" rel="noopener noreferrer" class="btn btn-secondary px-5 py-2.5 rounded-lg font-normal" data-tracking="footer-book-demo" data-reddit-event="ScheduleDemo">{{ "cta.demo" | t: default: "Book a demo" }}</a>
         </div>
         {% endunless %}
         {% assign social_links = "github|https://github.com/monoscope-tech,twitter|https://x.com/monoscope_tech,linkedin|https://www.linkedin.com/company/monoscope-tech,youtube|https://www.youtube.com/@Monoscope,discord|https://discord.gg/BSFCaUHxt4" | split: "," %}

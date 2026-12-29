@@ -88,11 +88,11 @@ messaging:
     success: "You wake up to a Slack message: the root cause, the exact failing request, and a pull request with the fix, ready to review. Risky changes get flagged against production data before they merge. When a customer says their payment failed, within a minute you have the exact request you sent, the supplier's 200 acknowledgement, and an AI routine's summary that already flagged it in Slack. The team keeps shipping at AI-agent speed without a pager rotation."
     failure: "You keep finding out from customers, spend days reproducing bugs from partial logs, absorb supplier failures you can't prove, and pay enterprise prices for sampled data. As AI agents ship more code, more breaks with nobody watching."
     transformation: "From hearing it from customers and guessing, to knowing first and holding the receipt."
-  tagline: "Know what happened. Prove it. Fix it."
-  tagline_short: "Know what happened. Prove it."
+  tagline: "Know what's happening. Prove it. Fix it."
+  tagline_short: "Know what's happening. Prove it."
   tagline_candidates:
-    - { text: "Know what happened. Prove it.", verdict: "short form (ads, bios, footer)", swap_test: "Pass. 'Prove it' needs stored payloads + long retention; Datadog/SigNoz (no bodies by default) and Sentry (errors only) can't back it." }
-    - { text: "Know what happened. Prove it. Fix it.", verdict: chosen, swap_test: "Pass. 'Fix it' alone is Polylane/Superlog's claim, but paired with 'prove it' it needs the stored evidence they don't have." }
+    - { text: "Know what's happening. Prove it.", verdict: "short form (ads, bios, footer)", swap_test: "Pass. 'Prove it' needs stored payloads + long retention; Datadog/SigNoz (no bodies by default) and Sentry (errors only) can't back it." }
+    - { text: "Know what's happening. Prove it. Fix it.", verdict: chosen, swap_test: "Pass. 'Fix it' alone is Polylane/Superlog's claim, but paired with 'prove it' it needs the stored evidence they don't have." }
     - { text: "Observability that keeps the evidence.", verdict: "use as category line / meta", swap_test: "Pass vs Datadog/SigNoz (sampling, no bodies). Weaker vs Treblle, which keeps API payloads." }
     - { text: "Every request. Every response. Kept.", verdict: alternate, swap_test: "Partial. Treblle could claim it; doesn't signal logs/traces or AI." }
     - { text: "Your production, with receipts.", verdict: "internal / campaign", swap_test: "Pass (hand test strong) but too clever for a first-time visitor." }
@@ -100,7 +100,7 @@ messaging:
   trueline: "monoscope's AI SRE reads the exact request and response behind every incident, because monoscope keeps them; every other AI SRE works from what some other tool decided to keep."
   elevator_pitch: "Teams on Datadog want an AI SRE, but every AI SRE on the market works from sampled traces and error strings, so it guesses. monoscope is an AI SRE built on its own open-source observability: it keeps every request and response, yours and your suppliers', next to your logs, traces and metrics, and its routines investigate errors and deploys, answer in Slack and open the fix from that full record. Per-event pricing with request bodies included, hosted in the US or EU, in your own S3 bucket or self-hosted, and we help you move off Datadog."
   homepage_hero_draft:
-    h1: "Know what happened. Prove it. Fix it."
+    h1: "Know what's happening. Prove it. Fix it."
     section_structure: ["Know: errors, crashes, breaking API changes, logs/traces/metrics", "Prove: full payloads, your own S3 as database, the court-case receipt", "Fix: AI routines, fix PRs, pre-merge change review, Slack Q&A"]
     sub: "Every issue comes with the exact request behind it, and everything around it: the response, the trace, what the customer saw. An AI reads it and opens the fix."
     sub_alt: "Every error, crash and breaking API change, with the exact request and response that caused it. Logs, traces and metrics in one place, and AI routines that flag issues in Slack before your customers do."
@@ -141,7 +141,7 @@ voice:
     avoid: ["innovative", "cutting-edge", "best-in-class", "world-class", "next-generation", "revolutionary", "game-changing", "seamless", "holistic", "synergy", "leverage", "empower", "transform", "solutions", "passionate about", "comprehensive", "robust", "unified", "single pane of glass", "AI-powered (without saying what it does)", "autonomous", "enterprise-grade", "insights (as a noun on its own)", "visibility (on its own)", "simply", "just", "nobody should be on-call (Polylane's line)"]
   examples:
     on_brand:
-      - { context: "Homepage headline", text: "Know what happened. Prove it. Fix it." }
+      - { context: "Homepage headline", text: "Know what's happening. Prove it. Fix it." }
       - { context: "Product description", text: "monoscope keeps every API request and response, yours and your suppliers', next to your logs, traces and metrics. When something breaks, its AI finds the request that caused it and opens a PR with the fix." }
       - { context: "Error message (S3 connection)", text: "We can't write to your bucket 'acme-telemetry': access denied for s3:PutObject. Data is buffering for up to 24 hours. Add PutObject to the IAM policy and we'll resume automatically." }
       - { context: "Email subject", text: "Your payment provider changed its response shape on Tuesday" }

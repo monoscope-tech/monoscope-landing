@@ -8,17 +8,17 @@ pitch: 'monoscope conserve chaque requête et chaque réponse d’API, les vôtr
 preview_alt: 'monoscope signale dans Slack un changement cassant dans l’API d’un fournisseur, avec des liens vers la PR #491 et les 41 requêtes concernées.'
 sections:
   - id: error-tracking
-    eyebrow: Sachez ce qui s’est passé · Suivi des erreurs
+    eyebrow: Sachez ce qui se passe · Suivi des erreurs
     title: 'Chaque erreur, avec la requête qui l’a causée'
     lead: 'Exceptions, crashs et nouveaux patterns de logs deviennent des issues, chacune avec les en-têtes, le body et la réponse tels qu’ils étaient. Les alertes arrivent dans Slack, PagerDuty ou par e-mail avant qu’un client vous écrive.'
     link_label: Suivi des erreurs
   - id: api-monitoring
-    eyebrow: Sachez ce qui s’est passé · Monitoring d’API
+    eyebrow: Sachez ce qui se passe · Monitoring d’API
     title: Les changements cassants dans les API que vous exposez et celles que vous appelez
     lead: 'Chaque appel entrant et sortant, avec ses bodies. Quand un fournisseur retire un champ et renvoie toujours 200 OK, vous recevez une issue avec les requêtes qui le montrent.'
     link_label: Monitoring d’API
   - id: dashboards
-    eyebrow: Sachez ce qui s’est passé · Métriques et dashboards
+    eyebrow: Sachez ce qui se passe · Métriques et dashboards
     title: Des dashboards et des alertes sur n’importe quelle requête
     lead: 'Tracez la latence, le trafic et les erreurs à partir des logs, des traces et des métriques, gardez vos dashboards sous forme de code dans votre dépôt, et passez d’un pic aux requêtes qui l’expliquent en un clic.'
     link_label: Métriques et dashboards

@@ -8,17 +8,17 @@ pitch: "O monoscope guarda cada requisição e resposta de API, as suas e as dos
 preview_alt: "O monoscope reporta no Slack uma mudança incompatível na API de um fornecedor, com links para o PR #491 e as 41 requisições afetadas."
 sections:
   - id: error-tracking
-    eyebrow: "Descubra o que aconteceu · Rastreamento de erros"
+    eyebrow: "Descubra o que está acontecendo · Rastreamento de erros"
     title: "Cada erro, com a requisição que o causou"
     lead: "Exceções, crashes e novos padrões de log viram issues, cada uma com os headers, o body e a resposta exatamente como estavam. Os alertas chegam ao Slack, ao PagerDuty ou por e-mail antes que um cliente escreva."
     link_label: "Rastreamento de erros"
   - id: api-monitoring
-    eyebrow: "Descubra o que aconteceu · Monitoramento de APIs"
+    eyebrow: "Descubra o que está acontecendo · Monitoramento de APIs"
     title: "Mudanças incompatíveis nas APIs que você expõe e nas que você chama"
     lead: "Cada chamada de entrada e de saída, com os bodies. Quando um fornecedor remove um campo e continua retornando 200 OK, você recebe uma issue com as requisições que mostram isso."
     link_label: "Monitoramento de APIs"
   - id: dashboards
-    eyebrow: "Descubra o que aconteceu · Métricas e dashboards"
+    eyebrow: "Descubra o que está acontecendo · Métricas e dashboards"
     title: "Dashboards e alertas sobre qualquer consulta"
     lead: "Monte gráficos de latência, tráfego e erros a partir de logs, traces e métricas, mantenha os dashboards como código no seu repositório e clique num pico para chegar às requisições por trás dele."
     link_label: "Métricas e dashboards"

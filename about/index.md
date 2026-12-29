@@ -58,7 +58,7 @@ beliefs:
       <p class="text-lg leading-[1.7] text-textWeak text-pretty">We’re engineers, and monoscope started as a bad day in production. If you’ve lost orders, data or a weekend to something your tools didn’t keep, we’d like to hear about it.</p>
       <div class="flex flex-wrap gap-3">
         <a href="https://discord.gg/BSFCaUHxt4" target="_blank" rel="noopener noreferrer" class="btn py-2.5 px-5 rounded-lg bg-fillBrand-strong text-textInverse-strong" data-tracking="about-discord" data-reddit-event="Contact">Join our Discord</a>
-        <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" rel="noopener noreferrer" class="btn btn-secondary py-2.5 px-5 rounded-lg" data-tracking="about-book-call" data-reddit-event="ScheduleDemo">Book a call with us</a>
+        <a href="https://calendar.app.google/3pKCtDyskyfYhfxC8" target="_blank" rel="noopener noreferrer" class="btn btn-secondary py-2.5 px-5 rounded-lg" data-tracking="about-book-call" data-reddit-event="ScheduleDemo">Book a call with us</a>
         <a href="https://github.com/monoscope-tech/monoscope" target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 px-2 text-base font-medium text-textBrand underline underline-offset-4" data-tracking="about-github" data-reddit-event="ViewContent">Read the code on GitHub <span class="ms-2" aria-hidden="true">↗</span></a>
       </div>
     </div>

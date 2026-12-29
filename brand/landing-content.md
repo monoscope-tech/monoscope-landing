@@ -63,7 +63,7 @@ Sections keep their current IDs and components. Two moves and two additions:
 
 **Eyebrow:** AI SRE + open-source observability *(was "Open-source observability + AI SRE")*
 
-**H1:** Know what happened. Prove it. Fix it. *(keep. The tagline holds; the pitch line carries the AI SRE.)*
+**H1:** Know what's happening. Prove it. Fix it. *(keep. The tagline holds; the pitch line carries the AI SRE.)*
 
 **Pitch line.** The live line, "Observability data lake and an AI SRE agent, to catch issues and continuously improve production", was aiming at the AI SRE but reads like Axiom plus everyone else. Proposed:
 
@@ -108,7 +108,7 @@ Alternatives:
 - **07:54.** monoscope flags the breaking change in Slack, with all 41 affected requests attached.
 - **09:41.** An engineer asks what's going on. monoscope answers from the stored requests and opens PR #491 with a fallback.
 
-### 3.4 01 · Know What Happened
+### 3.4 01 · Know What’s Happening
 
 **H2:** Every error, with the exact request behind it *(keep)*
 
@@ -244,7 +244,7 @@ Stats and quotes: keep. Customer quotes stay verbatim even where they break our 
 
 ### 3.10 Final CTA (new)
 
-**H2:** Know what happened.
+**H2:** Know what's happening.
 
 **Line:** Next time a customer says their payment failed, have the request in front of you before you reply.
 

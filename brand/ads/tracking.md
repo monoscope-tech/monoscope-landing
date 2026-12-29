@@ -9,7 +9,7 @@ Read from `_quickstatic/themes/default/components/head.liquid` and `assets/js/ad
 - Inside `{% unless config.dev %}` (line 166 to 389): Amplitude, Google Tag Manager `GTM-TF4BQQ3D`, PostHog, Facebook (two pixels), LinkedIn, reb2b, Reddit, Apollo. All load unconditionally. **No consent banner, no Consent Mode.**
 - No direct Google tag (`gtag.js` / `AW-…`). What GTM contains is not visible from the repo; the lead must check the container before adding anything, so Google Ads tags don't fire twice.
 - `ad-tracking.js` calls `gtag('event', 'sign_up')` when someone **clicks** a link to `app.monoscope.tech`, `generate_lead` on a click to the Google Calendar booking page, and `view_item` on scroll depth. It only reaches Google if `window.gtag` exists, which GTM alone does not define. These are clicks, not signups.
-- Signup, onboarding and first data all happen on `app.monoscope.tech`. Demo booking is a Google Calendar appointment page (`calendar.app.google/1a4HG5GZYv1sjjZG6`) where no tag can run.
+- Signup, onboarding and first data all happen on `app.monoscope.tech`. Demo booking is a Google Calendar appointment page (`calendar.app.google/3pKCtDyskyfYhfxC8`) where no tag can run.
 
 ## UTM Convention
 

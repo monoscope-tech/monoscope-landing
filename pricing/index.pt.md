@@ -1,5 +1,5 @@
 ---
-sourceHash: 5850ba3038ccdd9ffd777373ee9d242b31033a72
+sourceHash: 9bbc67fd96874c6b950d7b8247ba57fb63d03470
 title: Preços
 description: Grátis até 10.000 eventos por dia. O monoscope Cloud custa US$ 29 por mês para 20 milhões de eventos e depois US$ 1 por milhão, com os bodies de requisição e resposta incluídos. Hospede a edição open source você mesmo, de graça.
 plans:
@@ -60,7 +60,7 @@ faqs:
   - q: Posso trocar de plano depois?
     a: Sim, a qualquer momento. Quando você ativa seu próprio bucket, ajudamos a mover os dados existentes para ele. Se você passar a hospedar por conta própria, um engenheiro do nosso time pode ajudar na migração.
   - q: Vocês têm preço por volume?
-    a: Sim, normalmente acima de 1 bilhão de eventos por mês. Escreva para <a href="mailto:hello@monoscope.tech" class="text-textBrand underline underline-offset-2">hello@monoscope.tech</a> ou <a href="https://calendar.app.google/1a4HG5GZYv1sjjZG6" target="_blank" rel="noopener noreferrer" class="text-textBrand underline underline-offset-2">agende uma call</a> com os seus números.
+    a: Sim, normalmente acima de 1 bilhão de eventos por mês. Escreva para <a href="mailto:hello@monoscope.tech" class="text-textBrand underline underline-offset-2">hello@monoscope.tech</a> ou <a href="https://calendar.app.google/3pKCtDyskyfYhfxC8" target="_blank" rel="noopener noreferrer" class="text-textBrand underline underline-offset-2">agende uma call</a> com os seus números.
   - q: Onde meus dados ficam armazenados?
     a: No monoscope Cloud, nos EUA ou na UE, você escolhe. Com seu próprio bucket, os dados ficam na sua conta. Se você hospedar por conta própria, eles nunca saem da sua rede.
   - q: Vocês têm certificação SOC 2 ou ISO 27001?

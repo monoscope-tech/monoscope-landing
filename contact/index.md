@@ -6,7 +6,7 @@ updatedDate: 2026-10-29
 hide_date: true
 layout: default/index.liquid
 channels:
-  - { href: "https://calendar.app.google/1a4HG5GZYv1sjjZG6", icon: calendar, title: Book a call, body: "A call with an engineer on the team. Bring a migration plan, a pricing question or a bug.", label: Pick a time, tracking: contact-book-call, event: ScheduleDemo, external: true }
+  - { href: "https://calendar.app.google/3pKCtDyskyfYhfxC8", icon: calendar, title: Book a call, body: "A call with an engineer on the team. Bring a migration plan, a pricing question or a bug.", label: Pick a time, tracking: contact-book-call, event: ScheduleDemo, external: true }
   - { href: "mailto:hello@monoscope.tech", icon: mail, title: Email us, body: "For support, billing, security questions and anything that needs a paper trail.", label: hello@monoscope.tech, tracking: contact-email, event: Contact }
   - { href: "https://discord.gg/BSFCaUHxt4", icon: discord, title: Ask in Discord, body: "Questions about setup, SDKs and queries, answered by the team and other users.", label: Join the Discord server, tracking: contact-discord, event: Contact, external: true }
   - { href: "https://github.com/monoscope-tech/monoscope-landing/issues/new/choose", icon: github, title: Open a GitHub issue, body: "Found a mistake in the docs or on this site? File it where we can track the fix.", label: Open an issue, tracking: contact-github, event: Contact, external: true }

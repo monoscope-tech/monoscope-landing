@@ -307,7 +307,7 @@ home:
       sub_heading: "Résolution automatisée"
       title: "Transformez les incidents de production en pull requests."
     know:
-      eyebrow: "Sachez ce qui s’est passé"
+      eyebrow: "Sachez ce qui se passe"
       lead: "Conservez chaque requête et chaque réponse, sans échantillonnage, à côté de vos logs, traces et métriques. Soyez alerté des nouvelles erreurs, des endpoints lents et des changements cassants dans les API."
       link_label: "Voir comment fonctionne le suivi des erreurs"
       sub_heading: "Des preuves sans échantillonnage"
@@ -536,7 +536,7 @@ pricing:
   total_events: "4 événements, bodies inclus"
 tagline:
   fix: "Corrigez-le."
-  know: "Sachez ce qui s’est passé."
+  know: "Sachez ce qui se passe."
   prove: "Prouvez-le."
 feature:
   setup_docs: "Lire la documentation d’installation"

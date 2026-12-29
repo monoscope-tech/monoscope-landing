@@ -307,7 +307,7 @@ home:
       sub_heading: "Resolución automatizada"
       title: "Convierte los problemas de producción en pull requests."
     know:
-      eyebrow: "Descubre qué pasó"
+      eyebrow: "Descubre qué está pasando"
       lead: "Guarda cada solicitud y respuesta, sin muestreo, junto a tus logs, traces y métricas. Recibe alertas de errores nuevos, endpoints lentos y cambios incompatibles en APIs."
       link_label: "Mira cómo funciona el seguimiento de errores"
       sub_heading: "Evidencia sin muestreo"
@@ -536,7 +536,7 @@ pricing:
   total_events: "4 eventos, bodies incluidos"
 tagline:
   fix: "Arréglalo."
-  know: "Descubre qué pasó."
+  know: "Descubre qué está pasando."
   prove: "Demuéstralo."
 feature:
   setup_docs: "Lee la documentación de configuración"
