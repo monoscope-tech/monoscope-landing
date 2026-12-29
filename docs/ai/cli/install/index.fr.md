@@ -1,5 +1,5 @@
 ---
-sourceHash: df7ebcad6dc18dfc0c14d37f42b142b218f24070
+sourceHash: ce7a1c2ee7f416a8cedadd201d8cc0494f5cac1e
 title: "Installation et authentification"
 ---
 
@@ -68,6 +68,20 @@ monoscope auth login
 
 Ouvre votre navigateur, vous demande d’approuver un code d’appareil, puis écrit un jeton de session dans `~/.config/monoscope/tokens.json` (mode `0600`).
 
+{#Several-projects-and-accounts}
+### Plusieurs projets et comptes
+
+Nécessite la CLI 0.6.35 ou ultérieure. Lancez `monoscope auth login` une fois par compte ; chaque connexion est conservée à côté des autres. Nommez ensuite le projet, et la CLI utilise la connexion qui y a accès :
+
+```sh
+monoscope projects list                      # every project, with its account
+monoscope -p checkout-prod issues list       # by name or UUID
+monoscope projects use checkout-prod         # set the default
+```
+
+Un nom ignore la casse et la ponctuation, et une partie du nom suffit si un seul projet correspond.
+Une clé d’API n’atteint que son propre projet : en nommer un autre échoue.
+
 {#Token-based-login-CI-non-interactive}
 ### Connexion par jeton (CI / non interactive)
 
@@ -95,8 +109,9 @@ monoscope auth status
 
 ```sh
 monoscope auth status     # human-readable
-monoscope --json auth status   # {authenticated, method, api_url, project}
-monoscope auth logout     # remove ~/.config/monoscope/tokens.json
+monoscope --json auth status   # {authenticated, method, api_url, project, accounts}
+monoscope auth logout EMAIL    # end one account's login
+monoscope auth logout     # end every login
 ```
 
 ```=html
@@ -131,7 +146,7 @@ monoscope config init
 ### Manuelle
 
 ```sh
-monoscope config set project <project-uuid>
+monoscope config set project <project-name-or-uuid>
 monoscope config set api_url https://your-self-hosted-instance.example.com
 monoscope config get             # show all
 monoscope config get project     # show one value
@@ -146,7 +161,7 @@ Clés valides : `api_url`, `project`, `api_key`.
 | Variable | Description |
 |---|---|
 | `MONOSCOPE_API_KEY` | Clé d’API, prioritaire sur le jeton enregistré. |
-| `MONOSCOPE_PROJECT` | UUID du projet par défaut, remplaçable à chaque appel avec `--project/-p`. |
+| `MONOSCOPE_PROJECT` | Projet par défaut, par nom ou UUID, remplaçable à chaque appel avec `--project/-p`. |
 | `MONOSCOPE_API_URL` | URL de base de l’API (par défaut : `https://api.monoscope.tech`). Pointez vers `http://localhost:8080` pour piloter un serveur de développement auto-hébergé. |
 | `MONOSCOPE_FORCE_COLOR` | Mettez `1` pour garder la sortie en tableau colorée quand stdout est redirigé (sinon la détection automatique du pipe passe en JSON). |
 | `MONOSCOPE_DEBUG` | Mettez `1` (ou passez `--debug`) pour afficher sur stderr l’URL et les paramètres de chaque requête sortante. Avec `--debug`, le serveur inclut aussi le texte brut des exceptions SQL / Hasql dans `error.details`. |

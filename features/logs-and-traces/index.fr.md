@@ -1,5 +1,5 @@
 ---
-sourceHash: 0e8a0df1b09e85e0bf12cedcaccf3fa8eb141f95
+sourceHash: 35b8ef1fe6e332a09348caaece8356f7852363c6
 title: Logs et traces avec la requête et la réponse complètes
 description: 'Chaque log, span et requête d’API dans un seul Explorer, avec les bodies de requête et de réponse, des cascades de traces, des requêtes en KQL ou en langage courant et le live tail.'
 eyebrow: Logs et traces
@@ -68,5 +68,5 @@ faqs:
   - q: "Est-ce le KQL d’Azure Data Explorer ?"
     a: "C’est un sous-ensemble de KQL : where, summarize, extend, project, sort et take, avec les percentiles, les taux de compteurs et les intervalles de temps. La référence liste chaque opérateur que nous prenons en charge."
   - q: "Combien de temps les données sont-elles conservées ?"
-    a: 30 jours sur les offres Gratuite et Cloud. Connectez votre propre bucket S3 pour une rétention illimitée.
+    a: 30 jours sur les offres Gratuite et Cloud, et 13 mois pour les métriques. Connectez votre propre bucket S3 pour une rétention illimitée.
 ---

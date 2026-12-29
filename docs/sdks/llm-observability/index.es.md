@@ -1,5 +1,5 @@
 ---
-sourceHash: 5fd8ad2cde082d37d3c1ad40896a331a59f388be
+sourceHash: a85a2765e56d976d8c46ef8fb7beb9c23602865d
 title: Observabilidad de LLM y agentes
 ogTitle: Observabilidad de LLM y agentes de IA con OpenTelemetry - monoscope
 ---
@@ -15,7 +15,7 @@ Lee OpenTelemetry estándar. Envía spans desde cualquiera de los SDK o framewor
 <hr>
 ```
 
-Cuando lleguen los datos, usa la [guía del producto de LLM y agentes](/docs/dashboard/dashboard-pages/llm-agents/) para investigar conversaciones, temas y señales.
+Cuando lleguen los datos, usa la [guía del producto de LLM y agentes](/docs/dashboard/dashboard-pages/llm-agents/) para investigar conversaciones, temas y evals.
 
 {#What-you-get}
 ## Qué obtienes
@@ -23,7 +23,7 @@ Cuando lleguen los datos, usa la [guía del producto de LLM y agentes](/docs/das
 - **Conversaciones.** Los spans que comparten `gen_ai.conversation.id` (o `session.id`) forman una conversación. Un trace que ejecutó un agente pero no lleva id es una conversación por sí solo.
 - **Transcripción y línea de tiempo.** Cada mensaje aparece una vez, con el modelo, la latencia, los tokens y el costo de la llamada que lo generó. Las llamadas a herramientas muestran sus argumentos, su resultado y su duración.
 - **Costo.** Las llamadas al modelo con precio llevan `gen_ai.usage.cost` en dólares estadounidenses. Las llamadas sin datos de precio o de uso aprovechables quedan sin precio. Si tu SDK o tu gateway reportan un costo, se usa ese. Si no, monoscope lo estima a partir del precio publicado del modelo, incluidas las tarifas de lectura y escritura de caché. Como el costo es un atributo, puedes graficarlo, crear alertas sobre él y agruparlo por cualquier campo en [KQL](/docs/dashboard/dashboard-pages/query-language/).
-- **Señales.** En cada conversación se buscan errores de herramientas, errores del modelo, respuestas truncadas, rechazos por filtro de contenido, llamadas idénticas repetidas a una herramienta y llamadas que usaron al menos el 80% de la ventana de contexto del modelo.
+- **Evals.** En cada conversación se buscan errores de herramientas, errores del modelo, respuestas truncadas, rechazos por filtro de contenido, llamadas idénticas repetidas a una herramienta y llamadas que usaron al menos el 80% de la ventana de contexto del modelo.
 - **Ask AI.** Con un clic le pasas la conversación al asistente de monoscope, que explica qué pasó y por qué.
 - **Dashboard.** Un dashboard ya preparado grafica el costo, los tokens, las llamadas, la latencia y los errores de herramientas por modelo, agente y servicio.
 
@@ -244,6 +244,49 @@ curl -X POST https://otel.monoscopehq.com/v1/traces \
            {"key":"gen_ai.usage.output_tokens","value":{"intValue":"340"}},
            {"key":"gen_ai.conversation.id","value":{"stringValue":"conv_8f2a"}}]}]}]}]}'
 ```
+
+{#Send-eval-results-from-code}
+## Envía resultados de evals desde el código
+
+Si tu código ya revisa sus respuestas, envía cada resultado como un evento de log de OpenTelemetry. Aparece en la pestaña **Evals** y en la conversación que nombra:
+
+```sh
+curl -X POST https://otel.monoscopehq.com/v1/logs \
+  -H 'Content-Type: application/json' -H 'x-api-key: YOUR_API_KEY' \
+  -d '{"resourceLogs":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"my-agent"}}]},
+       "scopeLogs":[{"logRecords":[{"timeUnixNano":"'"$(date +%s)"'000000000","eventName":"gen_ai.evaluation.result",
+         "attributes":[
+           {"key":"gen_ai.evaluation.name","value":{"stringValue":"follows refund policy"}},
+           {"key":"gen_ai.evaluation.score.label","value":{"stringValue":"fail"}},
+           {"key":"gen_ai.evaluation.explanation","value":{"stringValue":"Promised a refund after 30 days"}},
+           {"key":"gen_ai.conversation.id","value":{"stringValue":"conv_8f2a"}}]}]}]}]}'
+```
+
+La [guía del producto](/docs/dashboard/dashboard-pages/llm-agents/#Send-Results-from-Your-Own-Code) muestra todos los atributos.
+
+{#Read-datasets-and-prompts-from-code}
+## Lee datasets y prompts desde el código
+
+Las dos solicitudes necesitan una API key con scope `read` o `full`. Una key `ingest` puede enviar telemetría, pero no puede leer datasets ni prompts.
+
+{% raw %}
+```python
+import os, httpx
+
+api = httpx.Client(
+    base_url="https://app.monoscope.tech/api/v1",
+    headers={"Authorization": f"Bearer {os.environ['MONOSCOPE_API_KEY']}"},
+)
+
+cases = api.get("/llm_datasets/refund-policy").raise_for_status().json()["cases"]
+prompt = api.get("/llm_prompts/support-agent").raise_for_status().json()  # the live version
+system = prompt["template"].replace("{{company}}", "Acme")
+```
+{% endraw %}
+
+- Añade `?version=3` a la solicitud del prompt para obtener una versión concreta.
+- Guarda el último prompt que obtuviste, para que tu aplicación siga funcionando si una solicitud falla.
+- Para ejecutar un dataset, ábrelo y despliega **Test your agent**, o usa [`monoscope llm-datasets run`](/docs/ai/cli/commands/#Test-an-AI-agent-with-a-dataset). Las dos opciones registran el experimento.
 
 {#Supported-dialects}
 ## Dialectos compatibles

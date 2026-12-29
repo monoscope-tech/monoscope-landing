@@ -1,5 +1,5 @@
 ---
-sourceHash: 1447bfd9a3699ac83fca973a2f6464e16f79b26f
+sourceHash: a37166dcb9ff53e1d44c2d60777425189acd2b79
 title: Servidor MCP
 ---
 
@@ -27,12 +27,12 @@ processo separado.
   - `find_error_patterns`: os principais padrões de log estabelecidos, ordenados pela contagem da hora atual. Use para responder "o que está explodindo agora" sem montar uma consulta.
   - `search_events_nl`: traduz uma descrição em linguagem natural para uma consulta KQL (retorna a consulta para o agente executar via `search_events`).
   - `analyze_issue`: busca uma issue e retorna tanto o payload quanto um diagnóstico gerado por LLM (causa provável / sinais / próximos passos).
-- **Login com OAuth**: adicione a URL ao Claude, ChatGPT, Cursor, VS Code ou qualquer cliente MCP, entre no monoscope e escolha um projeto. Nenhuma chave para copiar. Agentes headless ainda podem enviar uma API key do projeto.
+- **Login com OAuth**: adicione a URL ao Claude, ChatGPT, Cursor, VS Code ou qualquer cliente MCP, entre no monoscope e escolha um projeto ou todos eles. Nenhuma chave para copiar. Agentes headless ainda podem enviar uma API key do projeto.
 
 {#Quick-start}
 ## Início rápido
 
-A URL do servidor é `https://api.monoscope.tech/api/v1/mcp`. Clientes que suportam servidores MCP remotos descobrem o fluxo de login sozinhos: você aprova a conexão em uma página de consentimento do monoscope e escolhe qual projeto ela pode acessar. A conexão age com o seu papel nesse projeto, então o assistente de um viewer pode ler, mas não alterar nada.
+A URL do servidor é `https://api.monoscope.tech/api/v1/mcp`. Clientes que suportam servidores MCP remotos descobrem o fluxo de login sozinhos: você aprova a conexão em uma página de consentimento do monoscope e escolhe um projeto, ou **All my projects**. A conexão age com o seu papel em cada projeto, então o assistente de um viewer pode ler, mas não alterar nada.
 
 {#Claude-claudeai-Desktop-mobile}
 ### Claude (claude.ai, Desktop, mobile)
@@ -67,6 +67,21 @@ Adicione a URL como um servidor remoto (Streamable HTTP). No Cursor, `~/.cursor/
 ```
 
 VS Code: `code --add-mcp '{"name":"monoscope","type":"http","url":"https://api.monoscope.tech/api/v1/mcp"}'`. Gemini CLI: `gemini mcp add --transport http monoscope https://api.monoscope.tech/api/v1/mcp`.
+
+{#Several-projects-or-accounts}
+### Vários projetos ou contas
+
+Escolha **All my projects** na página de consentimento para acessar todos os projetos dos quais você faz parte, inclusive os que você entrar depois. Diga o projeto ao perguntar: `errors in checkout-prod over the last hour`. Toda ferramenta passa então a exigir um `project`, por nome ou id. `list_projects` mostra o que a conexão acessa.
+
+Se alguns projetos pertencem a outro login do monoscope, adicione essa conta à mesma conexão:
+
+1. Peça ao seu assistente para adicionar outra conta do monoscope. Ele chama `add_account` e te dá uma página e um código. O código vale por 15 minutos.
+2. Abra a página e escolha **Use a different account** para entrar com o outro e-mail.
+3. Digite o código e aprove.
+
+Aprove só um código que você pediu: quem usa a conexão recebe o acesso dessa conta. Para tirar uma conta, entre com ela e abra **Linked assistants** no menu do usuário, depois **Remove**. Desconectar o assistente encerra o acesso de todas as contas.
+
+Uma conexão criada para um projeto continua nesse projeto. Para trocar, reconecte e escolha **All my projects**.
 
 {#With-an-API-key-CI-background-agents}
 ### Com uma API key (CI, agentes em segundo plano)
@@ -153,6 +168,8 @@ curl -s -H "Authorization: Bearer $MONOSCOPE_API_KEY" \
 | Ferramenta | Descrição |
 |---|---|
 | `whoami` | A identidade autenticada + o projeto do escopo. |
+| `list_projects` | Os projetos que esta conexão acessa. Só em uma conexão **All my projects**. |
+| `add_account` | Gera uma página e um código que adicionam outra conta do monoscope. Só em uma conexão **All my projects**. |
 | `get_project` / `patch_project` | Leitura do projeto + atualização parcial. |
 | `list_teams` / `get_team` / `create_team` / `update_team` / `patch_team` / `delete_team` / `bulk_teams` | CRUD de times. |
 | `list_members` / `get_member` / `add_member` / `patch_member` / `remove_member` | CRUD de membros. |
@@ -201,7 +218,7 @@ Toda chamada de ferramenta retorna o envelope MCP padrão:
 ## Autenticação, escopo de projeto e segurança
 
 - **OAuth 2.1** com PKCE e registro dinâmico de clientes. A descoberta segue a especificação de autorização do MCP: uma requisição não autenticada recebe `401` com um header `WWW-Authenticate` apontando para `/.well-known/oauth-protected-resource`.
-- Cada conexão aprovada fica vinculada ao projeto que você escolheu e age com o seu papel atual nele. Se você for removido do projeto ou tiver o papel alterado, isso vale a partir da próxima chamada. Os tokens de acesso duram uma hora e são renovados automaticamente; uma conexão sem uso expira depois de 30 dias.
+- Cada conexão aprovada acessa o projeto que você escolheu, ou todos os seus se você escolheu **All my projects**, e age com o seu papel atual em cada um. Se você for removido de um projeto ou tiver o papel alterado, isso vale a partir da próxima chamada. Os tokens de acesso duram uma hora e são renovados automaticamente; uma conexão sem uso expira depois de 30 dias.
 - **API keys** continuam suportadas: `Authorization: Bearer <key>`, com escopo no projeto da chave. Use chaves por usuário; nunca compartilhe uma chave em texto puro em uma configuração do time.
 - A rota MCP **não** se expõe como ferramenta, então um agente não consegue chamar `/api/v1/mcp` recursivamente de dentro de uma chamada de ferramenta.
 - Server card: `https://api.monoscope.tech/api/v1/mcp/server-card`.

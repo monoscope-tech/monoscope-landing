@@ -1,5 +1,5 @@
 ---
-sourceHash: 78b74af737df665d221e01b3fd8f905bee9c3755
+sourceHash: 1d5990a3662773baa6627dbd070c2ddbb1ac2809
 title: "Observabilidad de LLM para agentes, con el costo de cada llamada"
 description: "Observabilidad de LLM sobre OpenTelemetry: monoscope agrupa las llamadas a modelos y herramientas en conversaciones, calcula el precio de cada llamada y señala errores, bucles y respuestas truncadas."
 eyebrow: "Observabilidad de LLM"
@@ -11,8 +11,8 @@ sections:
     title: "Lee lo que hizo el agente, llamada por llamada"
     lead: "Los spans que comparten un id de conversación forman una sola conversación. La transcripción muestra cada mensaje una vez, con el modelo, la latencia, los tokens y el costo de la llamada que lo produjo, y cada llamada a una herramienta con sus argumentos, su resultado y su duración."
     bullets:
-      - title: "Filtra por agente, modelo o señal"
-        body: "La lista de conversaciones muestra los agentes, los modelos, los tokens, el costo y las señales de cada conversación en el rango de tiempo."
+      - title: "Filtra por agente, modelo o marca"
+        body: "La lista de conversaciones muestra los agentes, los modelos, los tokens, el costo y los evals fallidos de cada conversación en el rango de tiempo."
       - title: "El resto de la solicitud"
         body: "El botón Open trace muestra los spans HTTP, de base de datos y de colas alrededor de las llamadas al modelo, en una sola cascada."
       - title: "Pregúntale al AI SRE"
@@ -31,18 +31,18 @@ sections:
         body: "Una llamada sin datos de modelo o de uso aprovechables queda sin precio, y el total indica cuántas llamadas deja fuera."
     code_label: "KQL · gasto en LLM por servicio"
     link_label: "Referencia del lenguaje de consulta"
-  - id: signals
-    eyebrow: "Señales"
+  - id: evals
+    eyebrow: "Evals"
     title: "Bucles, truncamientos y herramientas que fallan, señalados"
     lead: "monoscope revisa cada conversación en busca de seis patrones de fallo: errores de herramientas, errores del modelo, respuestas cortadas en el límite de tokens, paradas del filtro de contenido, la misma herramienta llamada una y otra vez con los mismos argumentos, y llamadas que usaron el 80% o más de la ventana de contexto."
     bullets:
-      - title: "Señales que tú describes"
-        body: "Una señal personalizada es una descripción en texto, como un usuario que repite una solicitud después de una respuesta equivocada. Un modelo evalúa las conversaciones con ese criterio y registra su razón."
+      - title: "Evals que tú describes"
+        body: "Escribe qué buscar en palabras sencillas, como un usuario que repite una solicitud después de una respuesta equivocada. Un modelo revisa cada conversación y señala las que coinciden."
       - title: "Temas"
         body: "Las solicitudes iniciales parecidas se agrupan, así que comparas errores, tokens y costo dentro de un mismo tipo de tarea."
-      - title: "Tasas de coincidencia que puedes revisar"
-        body: "Cada señal personalizada muestra cuántas conversaciones evaluadas coincidieron, con la razón del evaluador en cada coincidencia."
-    link_label: "Señales y temas"
+      - title: "Tus propias comprobaciones también cuentan"
+        body: "Envía resultados desde tu propio código como eventos de OpenTelemetry, o califica una conversación como Good o Bad. Cada eval muestra su tasa de aprobación y las conversaciones que señaló."
+    link_label: "Evals y temas"
   - id: setup
     eyebrow: "Configuración"
     title: "La instrumentación que ya usas"

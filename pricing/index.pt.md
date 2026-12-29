@@ -1,5 +1,5 @@
 ---
-sourceHash: 9bbc67fd96874c6b950d7b8247ba57fb63d03470
+sourceHash: 457ef330829ef7962415e87986101001c8d502a9
 title: Preços
 description: Grátis até 10.000 eventos por dia. O monoscope Cloud custa US$ 29 por mês para 20 milhões de eventos e depois US$ 1 por milhão, com os bodies de requisição e resposta incluídos. Hospede a edição open source você mesmo, de graça.
 plans:
@@ -8,7 +8,7 @@ plans:
     icon: zap
     price: Grátis
     price_note: até 10.000 eventos por dia
-    bullets: ["10.000 eventos por dia", "Bodies de requisição e resposta incluídos", "1 usuário, o dono do projeto", "30 dias de retenção", "Sem cartão de crédito"]
+    bullets: ["10.000 eventos por dia", "Bodies de requisição e resposta incluídos", "1 usuário, o dono do projeto", "30 dias de logs e traces, 13 meses de métricas", "Sem cartão de crédito"]
     cta: { label: Comece grátis, href: "https://app.monoscope.tech/login?screen_hint=signup", tracking: pricing-plan-free, event: SignUp }
   - eyebrow: monoscope Cloud
     name: Mantenha cada evento
@@ -17,7 +17,7 @@ plans:
     price: US$ 29
     price_unit: /mês
     price_note: inclui 20 mi de eventos, depois US$ 1 por milhão
-    bullets: ["Cada evento mantido, sem amostragem", "Bodies de requisição e resposta incluídos", "20 mi de datapoints de métricas, depois US$ 1 a cada 10 mi", "2.000 session replays, depois US$ 1 a cada 1.000", "30 dias de retenção", "Sem cobrança por host ou por usuário"]
+    bullets: ["Cada evento mantido, sem amostragem", "Bodies de requisição e resposta incluídos", "20 mi de datapoints de métricas, depois US$ 1 a cada 10 mi", "2.000 session replays, depois US$ 1 a cada 1.000", "30 dias de logs e traces, 13 meses de métricas", "Sem cobrança por host ou por usuário"]
     addon: { name: "Seu próprio bucket S3", price: "US$ 199/mês", note: "Substitui a base de US$ 29. Cada evento é gravado no seu bucket como Delta Lake e Parquet abertos. Retenção ilimitada, consultável pelo monoscope, DuckDB ou Spark." }
     cta: { label: Comece agora, href: "https://app.monoscope.tech/login?screen_hint=signup", tracking: pricing-plan-cloud, event: SignUp }
   - eyebrow: Self-hosted
@@ -35,7 +35,8 @@ plan_rows:
   - [Bodies de requisição e resposta, Included, Included, Included, Included]
   - [Datapoints de métricas, "Contam nos 10.000 por dia", "20 mi incluídos, depois US$ 1 a cada 10 mi", "20 mi incluídos, depois US$ 1 a cada 10 mi", Ilimitados]
   - [Session replays, "Contam nos 10.000 por dia", "2.000 incluídos, depois US$ 1 a cada 1.000", "2.000 incluídos, depois US$ 1 a cada 1.000", Ilimitados]
-  - [Retenção, 30 dias, 30 dias, Ilimitada, Você decide]
+  - ["Retenção de logs, traces e replays", 30 dias, 30 dias, Ilimitada, Você decide]
+  - [Retenção de métricas, 13 meses, 13 meses, Ilimitada, Você decide]
   - [Onde ficam seus dados, monoscope Cloud, monoscope Cloud, Seu bucket S3, Seus servidores]
   - [Membros do time, Só o dono do projeto, Ilimitados, Ilimitados, Ilimitados]
   - [Preço, Grátis, A partir de US$ 29/mês, A partir de US$ 199/mês, "Grátis, Enterprise a partir de US$ 500/mês"]

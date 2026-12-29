@@ -1,5 +1,5 @@
 ---
-sourceHash: 0e8a0df1b09e85e0bf12cedcaccf3fa8eb141f95
+sourceHash: 35b8ef1fe6e332a09348caaece8356f7852363c6
 title: "Logs e traces com a requisição e a resposta completas"
 description: "Cada log, span e requisição de API num só Explorer, com os bodies de requisição e resposta, cascatas de trace, consultas em KQL ou em linguagem natural e live tail."
 eyebrow: "Logs e traces"
@@ -68,5 +68,5 @@ faqs:
   - q: "É KQL como no Azure Data Explorer?"
     a: "É um subconjunto do KQL: where, summarize, extend, project, sort e take, com percentis, taxas de contadores e intervalos de tempo. A referência lista cada operador que suportamos."
   - q: "Por quanto tempo os dados ficam guardados?"
-    a: "30 dias no Grátis e no Cloud. Conecte seu próprio bucket S3 para retenção ilimitada."
+    a: "30 dias no Grátis e no Cloud, e 13 meses para métricas. Conecte seu próprio bucket S3 para retenção ilimitada."
 ---

@@ -1,5 +1,5 @@
 ---
-sourceHash: 78b74af737df665d221e01b3fd8f905bee9c3755
+sourceHash: 1d5990a3662773baa6627dbd070c2ddbb1ac2809
 title: 'Observabilité des LLM pour les agents, avec le coût de chaque appel'
 description: "Observabilité des LLM sur OpenTelemetry : monoscope regroupe les appels de modèle et d’outils en conversations, chiffre chaque appel et signale les erreurs, les boucles et les réponses tronquées."
 eyebrow: Observabilité des LLM
@@ -12,8 +12,8 @@ sections:
     lead: 'Les spans qui partagent un identifiant de conversation forment une seule conversation. La transcription affiche chaque message une fois, avec le modèle, la latence, les tokens et le coût de l’appel qui l’a produit, et chaque appel d’outil avec ses arguments, son résultat et sa durée.'
     link_label: Enquêter sur une conversation
     bullets:
-      - title: 'Filtrez par agent, modèle ou signal'
-        body: 'La liste des conversations affiche les agents, les modèles, les tokens, le coût et les signaux de chaque conversation sur la période.'
+      - title: 'Filtrez par agent, modèle ou signalement'
+        body: 'La liste des conversations affiche les agents, les modèles, les tokens, le coût et les evals en échec de chaque conversation sur la période.'
       - title: Le reste de la requête
         body: 'Le bouton Open trace affiche les spans HTTP, base de données et file d’attente autour des appels de modèle, dans une seule cascade.'
       - title: Demandez à l’AI SRE
@@ -31,18 +31,18 @@ sections:
         body: 'Le dashboard LLM & Agents trace le coût, les tokens, les appels de modèle, la latence et le taux d’erreur par modèle, service et utilisateur.'
       - title: Les appels non chiffrés sont comptés
         body: 'Un appel sans données de modèle ou d’usage exploitables reste non chiffré, et le total indique combien d’appels il laisse de côté.'
-  - id: signals
-    eyebrow: Signaux
+  - id: evals
+    eyebrow: Evals
     title: 'Boucles, troncatures et outils en échec, signalés'
     lead: "monoscope vérifie chaque conversation selon six schémas d’échec : erreurs d’outil, erreurs de modèle, réponses coupées à la limite de tokens, arrêts par le filtre de contenu, le même outil appelé encore et encore avec les mêmes arguments, et les appels qui ont utilisé 80 % ou plus de la fenêtre de contexte."
-    link_label: Signaux et sujets
+    link_label: Evals et sujets
     bullets:
-      - title: Des signaux que vous décrivez
-        body: 'Un signal personnalisé est une description en langage courant, comme un utilisateur qui répète sa demande après une mauvaise réponse. Un modèle évalue les conversations selon ce signal et enregistre sa raison.'
+      - title: Des evals que vous décrivez
+        body: 'Décrivez en langage courant ce qu’il faut repérer, comme un utilisateur qui répète sa demande après une mauvaise réponse. Un modèle vérifie chaque conversation et signale celles qui correspondent.'
       - title: Sujets
         body: 'Les demandes initiales similaires sont regroupées, pour comparer erreurs, tokens et coût sur un même type de tâche.'
-      - title: Des taux de correspondance vérifiables
-        body: 'Chaque signal personnalisé indique combien de conversations évaluées correspondent, avec la raison du juge sur chaque correspondance.'
+      - title: Vos propres vérifications comptent aussi
+        body: 'Envoyez les résultats de votre propre code sous forme d’événements OpenTelemetry, ou notez une conversation Good ou Bad. Chaque eval affiche son taux de réussite et les conversations qu’elle a signalées.'
   - id: setup
     eyebrow: Configuration
     title: L’instrumentation que vous utilisez déjà

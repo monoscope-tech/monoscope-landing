@@ -1,5 +1,5 @@
 ---
-sourceHash: 1447bfd9a3699ac83fca973a2f6464e16f79b26f
+sourceHash: a37166dcb9ff53e1d44c2d60777425189acd2b79
 title: "Serveur MCP"
 ---
 
@@ -23,12 +23,12 @@ monoscope fournit un serveur [Model Context Protocol](https://modelcontextprotoc
   - `find_error_patterns` : les principaux patterns de logs établis, classés par volume sur l’heure en cours. Pour répondre à « qu’est-ce qui explose en ce moment » sans écrire de requête.
   - `search_events_nl` : traduit une description en langage courant en requête KQL (renvoie la requête, que l’agent exécute via `search_events`).
   - `analyze_issue` : récupère une issue et renvoie à la fois le payload et un diagnostic généré par un LLM (cause probable / signaux / étapes suivantes).
-- **Connexion OAuth** : ajoutez l’URL à Claude, ChatGPT, Cursor, VS Code ou tout client MCP, connectez-vous à monoscope et choisissez un projet. Aucune clé à copier. Les agents sans interface peuvent toujours envoyer une clé d’API de projet à la place.
+- **Connexion OAuth** : ajoutez l’URL à Claude, ChatGPT, Cursor, VS Code ou tout client MCP, connectez-vous à monoscope et choisissez un projet ou tous vos projets. Aucune clé à copier. Les agents sans interface peuvent toujours envoyer une clé d’API de projet à la place.
 
 {#Quick-start}
 ## Démarrage rapide
 
-L’URL du serveur est `https://api.monoscope.tech/api/v1/mcp`. Les clients qui prennent en charge les serveurs MCP distants découvrent seuls le parcours de connexion : vous approuvez la connexion sur une page de consentement monoscope et choisissez le projet auquel elle a accès. La connexion agit avec votre rôle dans ce projet : l’assistant d’un lecteur peut lire, mais ne peut rien modifier.
+L’URL du serveur est `https://api.monoscope.tech/api/v1/mcp`. Les clients qui prennent en charge les serveurs MCP distants découvrent seuls le parcours de connexion : vous approuvez la connexion sur une page de consentement monoscope et choisissez un projet, ou **All my projects**. La connexion agit avec votre rôle dans chaque projet : l’assistant d’un lecteur peut lire, mais ne peut rien modifier.
 
 {#Claude-claudeai-Desktop-mobile}
 ### Claude (claude.ai, Desktop, mobile)
@@ -63,6 +63,21 @@ Ajoutez l’URL comme serveur distant (Streamable HTTP). Pour Cursor, `~/.cursor
 ```
 
 VS Code : `code --add-mcp '{"name":"monoscope","type":"http","url":"https://api.monoscope.tech/api/v1/mcp"}'`. Gemini CLI : `gemini mcp add --transport http monoscope https://api.monoscope.tech/api/v1/mcp`.
+
+{#Several-projects-or-accounts}
+### Plusieurs projets ou comptes
+
+Choisissez **All my projects** sur la page de consentement pour atteindre tous les projets dont vous êtes membre, y compris ceux que vous rejoindrez plus tard. Nommez le projet dans votre demande : `errors in checkout-prod over the last hour`. Chaque outil prend alors un paramètre `project` obligatoire, un nom ou un id. `list_projects` montre ce que la connexion atteint.
+
+Si certains projets appartiennent à un autre compte monoscope, ajoutez ce compte à la même connexion :
+
+1. Demandez à votre assistant d’ajouter un autre compte monoscope. Il appelle `add_account` et vous donne une page et un code. Le code est valable 15 minutes.
+2. Ouvrez la page et choisissez **Use a different account** pour vous connecter avec l’autre adresse e-mail.
+3. Saisissez le code et approuvez.
+
+N’approuvez qu’un code que vous avez demandé : quiconque utilise la connexion obtient les accès de ce compte. Pour retirer un compte, connectez-vous avec lui et ouvrez **Linked assistants** dans le menu utilisateur, puis **Remove**. Déconnecter l’assistant met fin à l’accès pour tous les comptes.
+
+Une connexion créée pour un seul projet reste liée à ce projet. Pour changer, reconnectez-vous et choisissez **All my projects**.
 
 {#With-an-API-key-CI-background-agents}
 ### Avec une clé d’API (CI, agents en arrière-plan)
@@ -149,6 +164,8 @@ curl -s -H "Authorization: Bearer $MONOSCOPE_API_KEY" \
 | Outil | Description |
 |---|---|
 | `whoami` | L’identité authentifiée et le projet associé. |
+| `list_projects` | Les projets que cette connexion atteint. Uniquement sur une connexion **All my projects**. |
+| `add_account` | Obtenir une page et un code qui ajoutent un autre compte monoscope. Uniquement sur une connexion **All my projects**. |
 | `get_project` / `patch_project` | Lecture et mise à jour partielle du projet. |
 | `list_teams` / `get_team` / `create_team` / `update_team` / `patch_team` / `delete_team` / `bulk_teams` | CRUD des équipes. |
 | `list_members` / `get_member` / `add_member` / `patch_member` / `remove_member` | CRUD des membres. |
@@ -189,7 +206,7 @@ Chaque appel d’outil renvoie l’enveloppe MCP standard :
 ## Authentification, périmètre du projet et sécurité
 
 - **OAuth 2.1** avec PKCE et enregistrement dynamique des clients. La découverte suit la spécification d’autorisation MCP : une requête non authentifiée reçoit un `401` avec un en-tête `WWW-Authenticate` qui pointe vers `/.well-known/oauth-protected-resource`.
-- Chaque connexion approuvée est liée au seul projet que vous avez choisi et agit avec votre rôle actuel dans ce projet. Votre retrait du projet, ou un changement de rôle, prend effet dès l’appel suivant. Les jetons d’accès durent une heure et sont renouvelés automatiquement ; une connexion inutilisée expire au bout de 30 jours.
+- Chaque connexion approuvée atteint le seul projet que vous avez choisi, ou tous les vôtres si vous avez choisi **All my projects**, et agit avec votre rôle actuel dans chacun. Votre retrait d’un projet, ou un changement de rôle, prend effet dès l’appel suivant. Les jetons d’accès durent une heure et sont renouvelés automatiquement ; une connexion inutilisée expire au bout de 30 jours.
 - Les **clés d’API** restent prises en charge : `Authorization: Bearer <key>`, limitées au projet de la clé. Utilisez des clés par utilisateur ; ne partagez jamais une clé en clair dans une configuration d’équipe.
 - La route MCP ne s’expose **pas** elle-même comme outil : un agent ne peut donc pas appeler `/api/v1/mcp` de manière récursive depuis un appel d’outil.
 - Server card : `https://api.monoscope.tech/api/v1/mcp/server-card`.

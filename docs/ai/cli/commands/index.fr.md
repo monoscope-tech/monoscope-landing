@@ -1,5 +1,5 @@
 ---
-sourceHash: 15adc2c2cb2cae3d5ef489437631f984c71748df
+sourceHash: 3ab2553a114be4a04dd9b2f70c7e3006f5bef567
 title: "Référence des commandes"
 ---
 
@@ -13,7 +13,7 @@ Un tour d’horizon orienté, regroupé par cas d’usage. Chaque commande accep
 
 | Option | Description |
 |---|---|
-| `--project/-p <uuid>` | Remplace le projet pour cet appel. |
+| `--project/-p <name-or-uuid>` | Remplace le projet pour cet appel. |
 | `--json` | Émet du JSON (forcé de toute façon quand stdout est redirigé). |
 | `--yaml` | Émet du YAML. |
 | `--table` | Force un tableau mis en forme (remplace la détection automatique pipe → JSON). |
@@ -180,6 +180,31 @@ monoscope me                                   # current project identity
 monoscope project get
 monoscope project patch patch.yaml             # subset: title, description, time_zone, ...
 ```
+
+{#Test-an-AI-agent-with-a-dataset}
+## Tester un agent IA avec un dataset
+
+Posez à votre agent chaque question d’un dataset LLM, et enregistrez les réponses comme une [expérience](/docs/dashboard/dashboard-pages/llm-agents/#Compare-Changes-with-an-Experiment) à comparer avec les exécutions précédentes. L’agent peut être écrit dans n’importe quel langage. Nécessite la version 0.6.34 ou ultérieure.
+
+```sh
+# POSTs {"input": question}; the answer is the response's "output", or its whole body
+monoscope llm-datasets run "support-questions" --name "prompt v2" --judge --url http://localhost:3000/chat
+
+# The question on stdin, the answer on stdout
+monoscope llm-datasets run "support-questions" --name "prompt v2" --judge -- ./ask-agent
+
+# In CI: your own check, and a failing job when fewer than 90% pass
+monoscope llm-datasets run "support-questions" --name "$GIT_SHA" --check ./check.sh --fail-under 90 -- ./ask-agent
+```
+
+| Option | Ce qu’elle fait |
+| --- | --- |
+| `--judge` | Un modèle compare chaque réponse avec la réponse attendue. Cela utilise l’allocation IA du projet. Les cas sans réponse attendue ne sont pas vérifiés. |
+| `--check COMMAND` | Une commande shell reçoit `{"input", "output", "expected_output"}` en JSON sur stdin. Le code de sortie 0 valide et 1 fait échouer ; ce qu’elle affiche est la raison. Tout autre code de sortie laisse le cas non vérifié. |
+| `--fail-under PERCENT` | Sort avec le code 1 quand moins de réponses réussissent, ou quand un cas a planté ou n’a pas été vérifié. |
+| `--timeout SECONDS` | Le temps d’attente pour chaque réponse. La valeur par défaut est 120. |
+
+Sans `--judge` ni `--check`, les réponses sont enregistrées mais pas vérifiées. Connectez-vous avec `monoscope auth login` en tant que membre qui peut modifier, ou utilisez une clé d’API **Full access**.
 
 {#Share-links}
 ## Liens de partage
