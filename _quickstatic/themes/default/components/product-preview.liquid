@@ -4,8 +4,8 @@
     <img src="/static/android-chrome-192x192.png" alt="">
     <div>
       <strong>monoscope</strong> <small>AGENT</small> <time>7:54 AM</time>
-      <p><strong>Breaking change in a supplier API.</strong> Since 07:52, <code>POST /v1/shipments</code> omits <code>tracking_id</code> but still returns <code>200</code>. 41 shipments are stuck, so I opened a fix.</p>
-      <div class="preview-actions"><span>Open PR #491</span><span>View the 41 requests</span></div>
+      <p>{{ "preview.alert" | t: default: "<strong>Breaking change in a supplier API.</strong> Since 07:52, <code>POST /v1/shipments</code> omits <code>tracking_id</code> but still returns <code>200</code>. 41 shipments are stuck, so I opened a fix." }}</p>
+      <div class="preview-actions"><span>{{ "preview.open_pr" | t: default: "Open PR #491" }}</span><span>{{ "preview.view_requests" | t: default: "View the 41 requests" }}</span></div>
     </div>
   </div>
 {% elsif preview == "api-catalog" %}

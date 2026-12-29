@@ -1,0 +1,86 @@
+---
+sourceHash: 239849fe13363e813e9fb1316130557098821377
+title: "Uma software factory que começa pela produção"
+description: "Dê aos seus agentes de código dados de produção via MCP e CLI, ou deixe o monoscope rodar o próprio ciclo: vigiar a produção, encontrar correções, abrir o pull request."
+eyebrow: "Software factory"
+h1: "O ciclo de qualidade da sua software factory"
+pitch: "Conecte o monoscope aos agentes de código que você já usa, para que eles leiam a produção antes de escrever código. Ou deixe-o rodar o próprio ciclo: vigiar a produção, descobrir o que corrigir, abrir o pull request."
+sections:
+  - id: agents
+    eyebrow: "Sua factory"
+    title: "Conecte-se aos agentes que você já usa"
+    lead: "Claude Code, Cursor, Codex, Warp ou um agente que você mesmo escreveu: aponte para o servidor MCP hospedado e ele pode buscar as requisições, logs, traces e issues por trás do código que está prestes a mudar. A mesma API key da CLI e da API REST."
+    code_label: "mcpServers · Claude Code, Cursor e qualquer cliente que leia este formato"
+    bullets:
+      - title: "Servidor MCP hospedado"
+        body: "Cada operação da API pública é uma ferramenta, mais analyze_issue, find_error_patterns e search_events_nl. Nada para instalar nem manter rodando."
+      - title: "Uma CLI para shells e CI"
+        body: "Um único binário. Quando a saída vai para um pipe, ela passa a ser JSON com formato estável, então agentes e jobs de CI leem sempre a mesma coisa."
+      - title: "Skills para o Claude Code"
+        body: "investigate, triage, manage, instrument e kql-reference transformam uma pergunta simples nas chamadas certas da CLI."
+    link_label: "Conecte seu agente"
+  - id: loop
+    eyebrow: "O próprio ciclo"
+    title: "Vigia a produção e abre o pull request"
+    lead: "As rotinas rodam na agenda que você definir e verificam performance, erros, telemetria e deploys. Quando uma encontra algo que vale mudar, o monoscope escreve a mudança no seu repositório e abre um pull request em draft com as requisições que a justificam."
+    bullets:
+      - title: "Endpoints lentos"
+        body: "A Slow endpoint watch roda a cada hora e aponta os endpoints que ficaram mais lentos, com os traces por trás deles."
+      - title: "Erros que voltaram"
+        body: "O Error regression radar sinaliza erros que voltaram ou cresceram, agrupados numa issue por problema."
+      - title: "Cada nova versão"
+        body: "A Deployment regression review compara erros e latência antes e depois de cada deploy."
+      - title: "Lacunas na sua telemetria"
+        body: "O Telemetry gap detector encontra serviços que pararam de enviar logs, traces ou métricas."
+    link_label: "Como as rotinas funcionam"
+  - id: requests
+    eyebrow: "O que os usuários pedem"
+    title: "Constrói o que seus usuários pedem"
+    lead: "Peça uma funcionalidade no Slack ou no app, e o monoscope a transforma em trabalho de implementação no seu repositório: lê o código no commit em produção, verifica como os endpoints afetados são usados em produção e abre um pull request para sua revisão."
+    bullets:
+      - title: "Pelo Slack ou pelo app"
+        body: "Pergunte numa thread de canal ou no chat de IA. Perguntas de acompanhamento mantêm o contexto do pedido."
+      - title: "Dimensionado pelo tráfego real"
+        body: "Ele consulta as requisições que passam pelo código que está mudando, então o plano bate com o uso real do endpoint."
+      - title: "Feedback vira issue"
+        body: "O feedback que seus usuários enviam de dentro do seu produto chega como uma issue, ao lado das requisições ao redor."
+  - id: review
+    eyebrow: "Antes do merge"
+    title: "Cada pull request, conferido com a produção"
+    lead: "Seja quem for o autor, uma pessoa, seu agente ou o monoscope, cada pull request aberto recebe um comentário com o que o tráfego real diz sobre as linhas alteradas: quantas requisições passaram por elas, quantas falharam e o que verificar antes do merge."
+    github_review:
+      title: "Faz retry do tratamento de webhooks do Stripe em caso de 5xx"
+      verdict: "Vale verificar"
+      finding: "57 requisições nesta semana entregaram um id de evento do Stripe que este handler já tinha processado. Um retry aqui executaria esses eventos duas vezes."
+      next_check: "Confirme que o handler ignora ids de evento que já processou."
+    bullets:
+      - title: "Ligado às linhas alteradas"
+        body: "As descobertas apontam para um arquivo e uma linha do diff, com contagens de eventos e erros da produção."
+      - title: "Diz quando não sabe"
+        body: "Se o código alterado ainda não tem tráfego, o veredito diz que a cobertura é desconhecida."
+      - title: "Consultivo, por repositório"
+        body: "As revisões nunca bloqueiam um merge. Ative por repositório com o GitHub App."
+    link_label: "Conecte um repositório"
+  - id: memory
+    eyebrow: "Feedback"
+    title: "Aprende com o que seu time diz"
+    lead: "Respostas no Slack, comentários nos pull requests dele e correções no app vão para uma memória mantida por projeto. A próxima investigação, rotina ou pull request parte do que seu time já disse."
+    bullets:
+      - title: "Uma memória por projeto"
+        body: "O que ele aprende fica com o projeto, não com uma única thread de chat."
+      - title: "De todos os canais"
+        body: "Threads do Slack, revisões no GitHub e o chat de IA alimentam a mesma memória."
+      - title: "Seus agentes de código também leem"
+        body: "Agentes conectados via MCP ou CLI recebem o mesmo contexto de projeto que o monoscope usa."
+faqs:
+  - q: "O que vocês querem dizer com software factory?"
+    a: "Um ambiente em que agentes de código escrevem, testam e abrem pull requests, e pessoas revisam o que vai para produção. O monoscope se encaixa de duas formas: dá dados de produção aos seus agentes e roda o próprio ciclo, da produção ao pull request."
+  - q: "Ele faz merge ou deploy de alguma coisa sozinho?"
+    a: "Não. Os pull requests dele são drafts e as revisões são comentários. Seus revisores e seu CI decidem o que entra e o que vai para produção."
+  - q: "Preciso substituir os agentes de código que usamos?"
+    a: "Não. Mantenha o Claude Code, o Cursor, o Codex ou seus próprios agentes. Conecte-os via MCP ou CLI com uma API key de projeto, e eles consultam os mesmos dados que a IA do monoscope."
+  - q: "Quais dados de produção os agentes veem?"
+    a: "Logs, traces, métricas, issues, deploys e, com os nossos SDKs, os bodies de requisição e resposta das suas chamadas de API e das chamadas que você faz a fornecedores, sem amostragem nos planos pagos."
+  - q: "Ele pode ler nosso código?"
+    a: "Só os repositórios que você conectar. Ele lê o código-fonte no commit que foi para produção, então as mudanças e as revisões batem com o código que rodou."
+---

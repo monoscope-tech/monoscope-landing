@@ -31,7 +31,7 @@ pageFullWidth: true
       <div class="rounded-xl overflow-hidden shadow-sm" style="background:#0d1117;border:1px solid rgba(255,255,255,.08)">
         <div class="flex items-center justify-between px-4 py-2 text-xs font-mono uppercase tracking-wider" style="color:rgba(230,237,243,.55);border-bottom:1px solid rgba(255,255,255,.06)">
           <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full" style="background:rgba(230,237,243,.35)"></span><span>With your coding agent</span></div>
-          <button type="button" class="opacity-70 hover:opacity-100 transition-opacity cursor-pointer" onclick="const p=this.closest('div.rounded-xl').querySelector('pre');navigator.clipboard.writeText(p.innerText);this.innerText='Copied';setTimeout(()=>this.innerText='Copy',1500)">Copy</button>
+          <button type="button" class="opacity-70 hover:opacity-100 transition-opacity cursor-pointer" data-copy="{{ 'docs.copy' | t: default: 'Copy' }}" data-copied="{{ 'copy.done' | t: default: 'Copied' }}" onclick="const p=this.closest('div.rounded-xl').querySelector('pre');navigator.clipboard.writeText(p.innerText);this.innerText=this.dataset.copied;setTimeout(()=>this.innerText=this.dataset.copy,1500)">{{ 'docs.copy' | t: default: 'Copy' }}</button>
         </div>
         <pre class="m-0 px-5 py-4 text-[13px] leading-relaxed overflow-x-auto" style="background:transparent;color:#e6edf3;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace"><span style="color:rgba(230,237,243,.45)"># Install the monoscope skills (Claude Code)</span>
 claude plugin marketplace add monoscope-tech/skills

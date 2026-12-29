@@ -1,8 +1,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  {% assign pages = file_list | where_glob: 'file_path', "./**/index.md" %}
+  {% assign pages = file_list | where_glob: 'file_path', "./**/index*.md" %}
   {% for page in pages %}
     <url>
       <loc>{{ config.raw.base_url }}{{ page.permalink }}</loc>
+      {% if page.translations.size > 1 %}{% for tr in page.translations %}<xhtml:link rel="alternate" hreflang="{{ tr.locale }}" href="{{ config.raw.base_url }}{{ tr.permalink }}"/>{% endfor %}<xhtml:link rel="alternate" hreflang="x-default" href="{{ config.raw.base_url }}{{ page.translations.first.permalink }}"/>{% endif %}
       {% if page.frontmatter.updatedDate %}
         <lastmod>{{ page.frontmatter.updatedDate | date: '%Y-%m-%dT%H:%M:%S%:z' }}</lastmod>
       {% else %}

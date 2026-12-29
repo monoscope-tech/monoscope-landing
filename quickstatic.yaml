@@ -4,6 +4,15 @@ description: Monitoring and Observability Platform.
 # Stylesheet cache-buster; build.sh replaces it with a hash of tailwind.min.css
 css_version: dev
 
+# Translations live next to their page as `<name>.<lang>.md` (e.g. pricing/index.es.md → /es/pricing/),
+# inherit any frontmatter they leave out, and read UI strings from _quickstatic/i18n/<lang>.yaml via `t`.
+default_language: en
+languages:
+  en: { name: English, locale: en }
+  es: { name: Español, locale: es }
+  pt: { name: Português, locale: pt-BR }
+  fr: { name: Français, locale: fr }
+
 layouts:
   "./blog/**/index.md": default/blog-single.liquid
   "./changelog/index.md": default/changelog-list.liquid

@@ -144,7 +144,7 @@ Content from the root directory gets copied into the output directory in the exa
 ### Brand Personality
 **Friendly, approachable, modern** — like Vercel or Linear. Three words: **Clear. Modern. Capable.**
 
-**Copy voice:** follow `brand/voice.md` (on-brand examples, rules, banned words) for all marketing, docs and product copy. Tagline: "Know what happened. Prove it. Fix it." Strategy lives in `brand-brief.md`. Both are internal and excluded from the build.
+**Copy voice:** follow `brand/voice.md` (on-brand examples, rules, banned words) for all marketing, docs and product copy. Tagline: "Know what's happening. Prove it. Fix it." Strategy lives in `brand-brief.md`. Both are internal and excluded from the build.
 
 ### Aesthetic Direction
 - Refined minimalism with warmth. Light, airy, generous whitespace. Subtle blue accents.

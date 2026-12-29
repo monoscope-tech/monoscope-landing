@@ -2,8 +2,8 @@
 
 Internal reference for anyone writing copy for the site, docs, product, emails or social. Not published (ignored in `quickstatic.yaml`). Full strategy lives in `brand-brief.md`.
 
-**Tagline:** Know what happened. Prove it. Fix it.
-**Short form:** Know what happened. Prove it.
+**Tagline:** Know what's happening. Prove it. Fix it.
+**Short form:** Know what's happening. Prove it.
 
 ## Who We Sound Like
 
@@ -24,7 +24,7 @@ The senior engineer at the postmortem who, while everyone argues about what happ
 These set the bar. When in doubt, write something that sits next to these without standing out.
 
 **Homepage headline**
-> Know what happened. Prove it. Fix it.
+> Know what's happening. Prove it. Fix it.
 
 **Product description**
 > monoscope keeps every API request and response, yours and your suppliers', next to your logs, traces and metrics. When something breaks, its AI finds the request that caused it and opens a PR with the fix.

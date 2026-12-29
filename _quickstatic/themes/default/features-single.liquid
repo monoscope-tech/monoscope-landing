@@ -61,11 +61,11 @@
         <div class="flex flex-col md:items-end md:text-right gap-5">
           <p class="max-w-[56ch] text-[16px] lg:text-[17px] font-medium leading-[1.5] home-muted text-balance">{{fm.pitch}}</p>
           <div class="flex flex-wrap items-center md:justify-end gap-2.5">
-            <a href="https://calendar.app.google/3pKCtDyskyfYhfxC8" target="_blank" rel="noopener noreferrer" class="home-btn-secondary" data-tracking="feature-talk-engineer" data-reddit-event="ScheduleDemo">Talk to an engineer</a>
-            <a href="https://app.monoscope.tech/login?screen_hint=signup" class="home-btn-primary" data-tracking="feature-start" data-reddit-event="SignUp">{% if fm.cta %}{{fm.cta}}{% else %}Start for free{% endif %}</a>
+            <a href="https://calendar.app.google/3pKCtDyskyfYhfxC8" target="_blank" rel="noopener noreferrer" class="home-btn-secondary" data-tracking="feature-talk-engineer" data-reddit-event="ScheduleDemo">{{ "cta.engineer" | t: default: "Talk to an engineer" }}</a>
+            <a href="https://app.monoscope.tech/login?screen_hint=signup" class="home-btn-primary" data-tracking="feature-start" data-reddit-event="SignUp">{% if fm.cta %}{{fm.cta}}{% else %}{{ "cta.start" | t: default: "Start for free" }}{% endif %}</a>
           </div>
-          <p class="text-[12.5px] home-muted tabular-nums">10k events/day free · No credit card ·
-            <a href="{% if fm.docs %}{{fm.docs}}{% else %}https://app.monoscope.tech/p/00000000-0000-0000-0000-000000000000/{% if fm.playground %}{{fm.playground}}{% else %}log_explorer{% endif %}{% endif %}" class="inline-block underline underline-offset-4 hover:decoration-2" data-tracking="feature-playground" data-reddit-event="ViewContent">{% if fm.docs %}Read the setup docs{% else %}Try the live playground{% endif %}</a>
+          <p class="text-[12.5px] home-muted tabular-nums">{{ "home.free_note" | t: default: "10k events/day free · No credit card" }} ·
+            <a href="{% if fm.docs %}{{fm.docs}}{% else %}https://app.monoscope.tech/p/00000000-0000-0000-0000-000000000000/{% if fm.playground %}{{fm.playground}}{% else %}log_explorer{% endif %}{% endif %}" class="inline-block underline underline-offset-4 hover:decoration-2" data-tracking="feature-playground" data-reddit-event="ViewContent">{% if fm.docs %}{{ "feature.setup_docs" | t: default: "Read the setup docs" }}{% else %}{{ "home.playground" | t: default: "Try the live playground" }}{% endif %}</a>
           </p>
         </div>
       </div>
@@ -91,11 +91,11 @@
   {% if fm.show_all %}{% assign product = config.raw.main_nav | first %}
   <section id="all" class="home-divider py-16 sm:py-24 scroll-mt-16">
     <div class="home-wrap space-y-8">
-      <h2 class="product-heading">Everything in monoscope</h2>
+      <h2 class="product-heading">{{ "feature.everything" | t: default: "Everything in monoscope" }}</h2>
       <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {% for i in product.dropdown %}<li><a href="{{i.url}}" class="product-link flex h-full items-start gap-3">
           <svg class="size-4 mt-1 shrink-0 home-muted" aria-hidden="true"><use href="/assets/deps/sprite.svg#{{i.sprite}}"></use></svg>
-          <span class="space-y-1"><span class="block font-medium">{{i.title}}</span><span class="block text-[14px] leading-relaxed home-muted text-pretty">{{i.description}}</span></span>
+          <span class="space-y-1"><span class="block font-medium">{{ i.title | slugify | prepend: "nav." | append: ".title" | t: default: i.title }}</span><span class="block text-[14px] leading-relaxed home-muted text-pretty">{{ i.title | slugify | prepend: "nav." | append: ".description" | t: default: i.description }}</span></span>
         </a></li>{% endfor %}
       </ul>
     </div>
@@ -105,7 +105,7 @@
   {% if fm.faqs %}
   <section id="faq" class="home-divider py-16 sm:py-24 scroll-mt-16">
     <div class="home-wrap grid lg:grid-cols-[0.68fr_1.32fr] gap-8 lg:gap-14">
-      <h2 class="product-heading">Questions</h2>
+      <h2 class="product-heading">{{ "feature.questions" | t: default: "Questions" }}</h2>
       <div class="divide-y divide-(--lp-border)">
         {% for f in fm.faqs %}<details class="group py-1"{% if forloop.first %} open{% endif %}>
           <summary class="flex items-center justify-between gap-6 min-h-12 cursor-pointer list-none text-[16px] font-medium [&::-webkit-details-marker]:hidden">{{f.q}}<svg class="size-4 shrink-0 home-muted group-open:rotate-180" aria-hidden="true"><use href="/assets/deps/sprite.svg#chevron-down"></use></svg></summary>
@@ -119,19 +119,19 @@
   {% if fm.logo %}{% for n in config.raw.main_nav %}{% if n.agents %}
   <section class="home-divider py-12">
     <div class="home-wrap space-y-6">
-      <h2 class="product-heading">Also in your other agents</h2>
+      <h2 class="product-heading">{{ "feature.other_agents" | t: default: "Also in your other agents" }}</h2>
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:justify-between gap-5">
-        {% for a in n.agents %}{% unless a.url == this.permalink %}<a href="{{a.url}}" class="home-link"><svg class="size-5 shrink-0" aria-hidden="true"><use href="/assets/deps/sprite.svg#{{a.sprite}}"></use></svg>{{a.title}}</a>{% endunless %}{% endfor %}
+        {% for a in n.agents %}{% unless a.url == this.translation_key %}<a href="{{a.url}}" class="home-link"><svg class="size-5 shrink-0" aria-hidden="true"><use href="/assets/deps/sprite.svg#{{a.sprite}}"></use></svg>{{a.title}}</a>{% endunless %}{% endfor %}
       </div>
     </div>
   </section>
   {% endif %}{% endfor %}{% endif %}
 
   {% if fm.related %}
-  {% assign products = file_list | where_glob: 'file_path', "./features/*/index.md" %}
+  {% assign products_glob = "./features/*/index.md" %}{% unless this.lang == config.default_language %}{% assign products_glob = "./features/*/index." | append: this.lang | append: ".md" %}{% endunless %}{% assign products = file_list | where_glob: 'file_path', products_glob %}
   <section class="home-divider py-16 sm:py-24">
     <div class="home-wrap space-y-8">
-      <h2 class="product-heading">Works with</h2>
+      <h2 class="product-heading">{{ "feature.works_with" | t: default: "Works with" }}</h2>
       <div class="grid sm:grid-cols-3 gap-4">
         {% for p in products %}{% assign slug = p.file_path | split: "/" %}{% if fm.related contains slug[2] %}
         <a href="{{p.permalink}}" class="product-link flex flex-col gap-3">

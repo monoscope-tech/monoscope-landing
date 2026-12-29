@@ -1,0 +1,72 @@
+---
+sourceHash: 335e3c55b07cd806515feab1336782e00d78713f
+title: "Seu próprio bucket S3 como banco de dados"
+description: "Cada requisição, payload, log, trace, métrica e replay gravado no seu bucket S3 em Delta Lake e Parquet abertos. Retenção ilimitada, a partir de US$ 199/mês."
+eyebrow: "Seu próprio bucket"
+h1: "Seu bucket S3 é o banco de dados"
+pitch: "O monoscope grava cada requisição, resposta, log, trace, métrica e session replay no seu bucket em Delta Lake e Parquet, e consulta tudo a partir de lá. Guarde pelo tempo que quiser."
+preview_alt: "Requisições de checkout armazenadas e a resposta por trás de um pagamento que falhou."
+cta: "Comece agora"
+sections:
+  - id: receipt
+    eyebrow: "O comprovante"
+    title: "Meses depois, você ainda tem o que enviou"
+    lead: "Um fornecedor retornou 200 OK e nunca enviou o pedido. Um cliente tinha a requisição e a resposta, com data e hora, no próprio bucket, e levou o caso à justiça. Uma retenção de trinta dias teria apagado tudo."
+    bullets:
+      - title: "Retenção ilimitada"
+        body: "Os dados ficam até você apagá-los. Configure regras de ciclo de vida no S3 se quiser um limite."
+      - title: "Ao vivo, não um arquivo morto"
+        body: "O Explorer, os dashboards, os monitores e a IA consultam as mesmas tabelas. Não há job de exportação nem reidratação."
+      - title: "Tudo num só lugar"
+        body: "Requisições com os bodies, logs, spans e métricas como tabelas Delta; session replays como JSON do rrweb."
+    link_label: "Como o bucket é organizado"
+  - id: duckdb
+    eyebrow: "Formato aberto"
+    title: "Consulte com as ferramentas que você já tem"
+    lead: "Logs, spans e requisições de API ficam numa tabela Delta otel_logs_and_spans, e as métricas em otel_metrics, particionadas por projeto e data. DuckDB, Spark, Polars, Trino ou delta-rs leem tudo sem etapa de exportação."
+    bullets:
+      - title: "Delta Lake e Parquet"
+        body: "Formatos abertos com leitores em qualquer stack de dados. Nada para migrar se você for embora."
+      - title: "Sua IA pode ler"
+        body: "Aponte seus próprios agentes, notebooks ou data warehouse para o bucket, ou use o servidor MCP e a CLI do monoscope."
+      - title: "Qualquer storage compatível com S3"
+        body: "AWS S3, Cloudflare R2, MinIO, DigitalOcean Spaces, Backblaze B2 ou OVH."
+    code_label: "duckdb · todas as chamadas a um fornecedor num dia"
+    link_label: "Mais exemplos com DuckDB"
+  - id: sql
+    eyebrow: "SQL do Postgres"
+    title: "Ou conecte como se fosse Postgres"
+    lead: "Se preferir não rodar o DuckDB, consulte as mesmas tabelas pelo protocolo wire do Postgres. Quem serve é o TimeFusion, o banco de dados open source sobre o qual o monoscope roda, então o psql e qualquer driver de Postgres funcionam."
+    bullets:
+      - title: "Trilhas de auditoria para seus clientes"
+        body: "Mostre aos seus próprios clientes o que eles enviaram e o que voltou, a partir das requisições que o monoscope já guarda."
+      - title: "Dashboards de atividade no seu produto"
+        body: "Alimente gráficos para os clientes com as mesmas tabelas que seus engenheiros usam para depurar."
+      - title: "Open source por baixo"
+        body: "O TimeFusion está no GitHub sob licença MIT. Leia o código que guarda seus dados, ou rode-o você mesmo."
+    code_label: "psql · os mesmos dados a partir de qualquer cliente Postgres"
+    link_label: "TimeFusion no GitHub"
+  - id: setup
+    eyebrow: "Configuração"
+    title: "Quatro campos e uma policy"
+    lead: "Crie um bucket e um usuário IAM com acesso de list, get e put. Cole a access key, o secret, a região e o nome do bucket em Settings, e o monoscope testa a conexão antes de salvar."
+    bullets:
+      - title: "Suas chaves, suas regras"
+        body: "Você controla acesso, criptografia e ciclo de vida na sua própria conta de nuvem."
+      - title: "Saia quando quiser"
+        body: "Remova o bucket em Settings e o monoscope para de gravar nele. Tudo o que já está lá permanece."
+      - title: "US$ 199 por mês"
+        body: "O Cloud com seu próprio bucket começa em US$ 199 por mês. O armazenamento é cobrado pelo seu provedor de nuvem, direto para você."
+    link_label: "Guia de configuração"
+faqs:
+  - q: "Isso é uma exportação ou um backup?"
+    a: "Nenhum dos dois. Seu bucket é onde o monoscope guarda os dados do projeto e de onde os lê. Novos eventos chegam às tabelas Delta em minutos."
+  - q: "Quem paga pelo armazenamento?"
+    a: "Você, direto para a AWS ou para o provedor onde está o bucket. O plano do monoscope começa em US$ 199 por mês."
+  - q: "O que acontece com meus dados se eu cancelar?"
+    a: "Eles ficam no seu bucket em Delta Lake e Parquet. Você pode continuar consultando com DuckDB ou qualquer leitor de Delta."
+  - q: "Isso ajuda com residência de dados?"
+    a: "Sim. Escolha a região do bucket e os dados ficam lá. Também assinamos um acordo de processamento de dados (DPA) da GDPR. Ainda não temos SOC 2 nem ISO 27001."
+  - q: "Posso hospedar por conta própria em vez disso?"
+    a: "Sim. O monoscope é open source sob AGPL 3.0, e a Community Edition é grátis para rodar nos seus próprios servidores."
+---

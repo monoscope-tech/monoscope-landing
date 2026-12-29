@@ -10,11 +10,11 @@
         </p>
         <h2 class="product-heading">{{s.title}}</h2>
         {% if s.lead %}<p class="home-muted text-pretty">{{s.lead}}</p>{% endif %}
-        {% if s.link %}<a href="{{s.link}}" class="home-link">{% if s.link_label %}{{s.link_label}}{% else %}Learn more{% endif %} <span aria-hidden="true">→</span></a>{% endif %}
+        {% if s.link %}<a href="{{s.link}}" class="home-link">{% if s.link_label %}{{s.link_label}}{% else %}{{ "feature.learn_more" | t: default: "Learn more" }}{% endif %} <span aria-hidden="true">→</span></a>{% endif %}
       </div>
       {% if media and s.bullets %}
       <ul class="home-divider pt-6 space-y-4">
-        {% render "default/components/landing-bullets", bullets:s.bullets %}
+        {% render "default/components/landing-bullets", bullets:s.bullets, keyed:false %}
       </ul>
       {% endif %}
     </div>
@@ -28,7 +28,7 @@
     </div>
     {% elsif s.bullets %}
     <ul class="grid sm:grid-cols-2 gap-6 self-center">
-      {% render "default/components/landing-bullets", bullets:s.bullets %}
+      {% render "default/components/landing-bullets", bullets:s.bullets, keyed:false %}
     </ul>
     {% endif %}
   </div>

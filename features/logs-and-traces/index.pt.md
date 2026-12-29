@@ -1,0 +1,72 @@
+---
+sourceHash: 35b8ef1fe6e332a09348caaece8356f7852363c6
+title: "Logs e traces com a requisição e a resposta completas"
+description: "Cada log, span e requisição de API num só Explorer, com os bodies de requisição e resposta, cascatas de trace, consultas em KQL ou em linguagem natural e live tail."
+eyebrow: "Logs e traces"
+h1: "Cada log, span e requisição, com o body"
+pitch: "Busque logs, traces e chamadas de API num só lugar. Abra qualquer requisição para ver os headers, o body e a resposta, depois o trace e os logs ao redor."
+preview_alt: "Logs de checkout com um pedido que falhou e o body da resposta."
+sections:
+  - id: request
+    eyebrow: "A requisição exata"
+    title: "O body que um trace amostrado não guarda"
+    lead: "Um span diz que POST /v1/payments levou 3,4 segundos e retornou 502. Abra a mesma linha no monoscope e você vê o body da requisição que enviou e o body da resposta que voltou."
+    bullets:
+      - title: "Headers, body e resposta"
+        body: "Requisições recebidas e as chamadas que você faz a fornecedores, com os bodies, exatamente como foram enviados."
+      - title: "Chamadas a outras APIs também"
+        body: "Chamadas de pagamento, logística e KYC ficam ao lado do seu próprio tráfego, no mesmo trace."
+      - title: "Mascarado antes de sair"
+        body: "O SDK remove os headers e os campos do body que você listar, como $.password, dentro da sua aplicação."
+    link_label: "Como o Explorer funciona"
+  - id: query
+    eyebrow: "Uma linguagem de consulta"
+    title: "Pergunte em linguagem natural, ou escreva a consulta"
+    lead: "Digite o que você procura e o monoscope escreve o KQL para você. Edite-o ou escreva a sua própria consulta. A mesma consulta roda no Explorer, nos widgets de dashboard, nos monitores, na CLI e no servidor MCP."
+    bullets:
+      - title: "Linguagem natural na entrada, KQL na saída"
+        body: "“erros do product-catalog desde o deploy” vira uma consulta que você pode ler e alterar."
+      - title: "Facetas em cada campo"
+        body: "Serviço, status code, rota, host: clique num valor para filtrar e veja as contagens antes de clicar."
+      - title: "Padrões, não 40.000 linhas"
+        body: "Linhas de log parecidas são agrupadas em padrões, então o padrão novo se destaca."
+      - title: "Consultas salvas e recentes"
+        body: "Salve as consultas que seu time roda em todo incidente; as recentes ficam guardadas para você."
+    code_label: "KQL · erros de servidor por serviço na última hora"
+    link_label: "Referência da linguagem de consulta"
+  - id: trace
+    eyebrow: "Traces"
+    title: "Siga uma requisição por todos os serviços"
+    lead: "Abra um trace para ver cada span numa cascata, com as consultas ao banco de dados, as chamadas de saída e as linhas de log que ele produziu. Mude para uma linha do tempo, um detalhamento por serviço ou um mapa dos serviços por onde passou."
+    bullets:
+      - title: "Cascata e linha do tempo"
+        body: "Para onde foram os 3,4 segundos: o SQL lento, o retry, o fornecedor que levou dois segundos para responder."
+      - title: "Logs dentro do trace"
+        body: "Cada linha de log escrita durante a requisição, em ordem, ao lado do span que a escreveu."
+      - title: "Compartilhe a evidência"
+        body: "Um link somente leitura para a requisição abre para qualquer pessoa por 48 horas, sem precisar de conta."
+    link_label: "Saiba mais sobre traces"
+  - id: live
+    eyebrow: "Live tail"
+    title: "Acompanhe um deploy enquanto ele acontece"
+    lead: "Ative o live tail e os novos logs e spans chegam em tempo real, filtrados pela consulta que você já está rodando."
+    bullets:
+      - title: "Filtrado enquanto chega"
+        body: "Acompanhe um serviço, uma rota ou um cliente, não o fluxo inteiro."
+      - title: "Construído sobre OpenTelemetry"
+        body: "Qualquer SDK ou collector de OpenTelemetry funciona, com mais de 780 integrações. Migrar do Datadog é trocar o exporter."
+      - title: "Guardado, não amostrado"
+        body: "Os planos pagos mantêm cada evento. Os bodies das requisições não entram na sua fatura."
+    link_label: "Envie sua telemetria"
+faqs:
+  - q: "Vocês fazem amostragem dos meus dados?"
+    a: "Não nos planos pagos: cada log, span e requisição é mantido. O plano grátis cobre 10.000 eventos por dia; acima disso, ele guarda uma parte do tráfego distribuída ao longo do dia, e traces com erros são mantidos inteiros."
+  - q: "Os bodies de requisição e resposta custam a mais?"
+    a: "Não. Um evento custa o mesmo com ou sem o body. O Cloud custa US$ 29 por mês para 20 milhões de eventos, depois US$ 1 por milhão."
+  - q: "Como capturo os bodies?"
+    a: "Nossos SDKs para Node.js, Python, Go, PHP, Java, .NET e Elixir capturam os bodies de requisição e resposta, com mascaramento. O OpenTelemetry puro dá logs e traces sem os bodies."
+  - q: "É KQL como no Azure Data Explorer?"
+    a: "É um subconjunto do KQL: where, summarize, extend, project, sort e take, com percentis, taxas de contadores e intervalos de tempo. A referência lista cada operador que suportamos."
+  - q: "Por quanto tempo os dados ficam guardados?"
+    a: "30 dias no Grátis e no Cloud, e 13 meses para métricas. Conecte seu próprio bucket S3 para retenção ilimitada."
+---

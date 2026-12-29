@@ -3,10 +3,10 @@
       <!-- Footer CTA-->
       <div class="max-w-9xl w-full text-textWeak space-y-10 py-20 px-3">
         {% unless this.frontmatter.hideFooterCta or hideFooterCta %}
-        <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.1] text-balance text-textStrong"><span class="text-textBrand">Know what happened.</span> Prove it.</h2>
+        <h2 class="text-4xl md:text-5xl font-medium tracking-tight leading-[1.1] text-balance text-textStrong"><span class="text-textBrand">{{ "tagline.know" | t: default: "Know what's happening." }}</span> {{ "tagline.prove" | t: default: "Prove it." }}</h2>
         <div class="flex flex-wrap gap-3">
-          <a href="https://app.monoscope.tech/login?screen_hint=signup" class="btn px-5 py-2.5 rounded-lg bg-fillBrand-strong text-textInverse-strong font-semibold" data-tracking="footer-start-trial" data-reddit-event="SignUp">Start for free</a>
-          <a href="https://calendar.app.google/3pKCtDyskyfYhfxC8" target="_blank" rel="noopener noreferrer" class="btn btn-secondary px-5 py-2.5 rounded-lg font-normal" data-tracking="footer-book-demo" data-reddit-event="ScheduleDemo">Book a demo</a>
+          <a href="https://app.monoscope.tech/login?screen_hint=signup" class="btn px-5 py-2.5 rounded-lg bg-fillBrand-strong text-textInverse-strong font-semibold" data-tracking="footer-start-trial" data-reddit-event="SignUp">{{ "cta.start" | t: default: "Start for free" }}</a>
+          <a href="https://calendar.app.google/3pKCtDyskyfYhfxC8" target="_blank" rel="noopener noreferrer" class="btn btn-secondary px-5 py-2.5 rounded-lg font-normal" data-tracking="footer-book-demo" data-reddit-event="ScheduleDemo">{{ "cta.demo" | t: default: "Book a demo" }}</a>
         </div>
         {% endunless %}
         {% assign social_links = "github|https://github.com/monoscope-tech,twitter|https://x.com/monoscope_tech,linkedin|https://www.linkedin.com/company/monoscope-tech,youtube|https://www.youtube.com/@Monoscope,discord|https://discord.gg/BSFCaUHxt4" | split: "," %}
@@ -18,16 +18,16 @@
             {% endfor %}
           </div>
           <span class="text-textDisabled hidden md:block">|</span>
-          <button type="button" aria-haspopup="dialog" onclick="document.getElementById('newsletter').showModal()" class="group cursor-pointer text-left">Sign up for the <span class="underline underline-offset-2 font-semibold text-textBrand group-hover:text-fillBrand-strong transition-colors duration-150">newsletter</span> to stay updated</button>
+          <button type="button" aria-haspopup="dialog" onclick="document.getElementById('newsletter').showModal()" class="group cursor-pointer text-left">{{ "footer.newsletter_cta" | t: default: 'Sign up for the <span class="underline underline-offset-2 font-semibold text-textBrand group-hover:text-fillBrand-strong transition-colors duration-150">newsletter</span> to stay updated' }}</button>
           <dialog id="newsletter" aria-labelledby="newsletter-title" class="m-auto w-sm max-w-[92vw] rounded-2xl bg-bgBase p-6 text-textStrong shadow-xl backdrop:bg-black/50">
             <div class="flex items-center justify-between gap-4 mb-5">
-              <h2 id="newsletter-title" class="text-xl font-medium">Monoscope newsletter</h2>
-              <button type="button" aria-label="Close" onclick="this.closest('dialog').close()" class="size-8 cursor-pointer text-2xl">×</button>
+              <h2 id="newsletter-title" class="text-xl font-medium">{{ "footer.newsletter" | t: default: "Monoscope newsletter" }}</h2>
+              <button type="button" aria-label="{{ "footer.close" | t: default: "Close" }}" onclick="this.closest('dialog').close()" class="size-8 cursor-pointer text-2xl">×</button>
             </div>
             <form action="https://app.kit.com/forms/4993723/subscriptions" method="post" class="grid gap-3 text-left">
-              <label for="newsletter-email">Email address</label>
+              <label for="newsletter-email">{{ "footer.email" | t: default: "Email address" }}</label>
               <input id="newsletter-email" name="email_address" type="email" autocomplete="email" required autofocus class="w-full rounded-lg border border-strokeWeak p-3">
-              <button class="cursor-pointer rounded-lg bg-blue-600 p-3 font-medium text-white">Subscribe</button>
+              <button class="cursor-pointer rounded-lg bg-blue-600 p-3 font-medium text-white">{{ "footer.subscribe" | t: default: "Subscribe" }}</button>
             </form>
           </dialog>
         </div>
@@ -36,7 +36,7 @@
 
       <footer class="max-w-9xl w-full px-3"><div class="border-t border-strokeWeak pt-20 pb-5 space-y-12">
         <!-- Logo Section -->
-        <a href="/" class="py-1 block" aria-label="Back to homepage">
+        <a href="{{ "/" | lang_url }}" class="py-1 block" aria-label="{{ "nav.home" | t: default: "Back to homepage" }}">
           <img class="h-8 dark:hidden" loading="lazy" src="/assets/brand/logo_full_color.svg" alt="monoscope full color logo">
           <img class="h-8 hidden dark:inline-block" loading="lazy" src="/assets/brand/logo_full_white.svg" alt="monoscope white logo">
         </a>
@@ -44,83 +44,83 @@
         <div class="grid grid-cols-2 lg:grid-cols-6 gap-8">
             <!-- Navigation Columns -->
             <div class="col-span-1">
-                <h3 class="text-sm font-medium uppercase tracking-wide text-textDisabled mb-4">Product</h3>
+                <h3 class="text-sm font-medium uppercase tracking-wide text-textDisabled mb-4">{{ "menu.product" | t: default: "Product" }}</h3>
                 <ul class="space-y-2.5 text-base [&_a]:footer-link">
-                    <li><a href="/features/ai-sre/">AI SRE</a></li>
-                    <li><a href="/features/software-factory/">Software factory</a></li>
-                    <li><a href="/features/error-tracking/">Error tracking</a></li>
-                    <li><a href="/features/api-monitoring/">API monitoring</a></li>
-                    <li><a href="/features/logs-and-traces/">Logs & traces</a></li>
-                    <li><a href="/features/dashboards/">Metrics & dashboards</a></li>
-                    <li><a href="/features/session-replay/">Session replay</a></li>
-                    <li><a href="/features/byob-s3/">Your own bucket</a></li>
-                    <li><a href="/features/log-management/">Log management</a></li>
-                    <li><a href="/features/distributed-tracing/">Distributed tracing</a></li>
-                    <li><a href="/features/apm/">Application performance</a></li>
-                    <li><a href="/features/opentelemetry/">OpenTelemetry</a></li>
-                    <li><a href="/features/real-user-monitoring/">Real user monitoring</a></li>
-                    <li><a href="/features/uptime-monitoring/">Uptime monitoring</a></li>
-                    <li><a href="/features/llm-observability/">LLM observability</a></li>
-                    <li><a href="/features/infrastructure-monitoring/">Infrastructure monitoring</a></li>
+                    <li><a href="{{ "/features/ai-sre/" | lang_url }}">{{ "nav.ai-sre.title" | t: default: "AI SRE" }}</a></li>
+                    <li><a href="{{ "/features/software-factory/" | lang_url }}">{{ "nav.software-factory.title" | t: default: "Software factory" }}</a></li>
+                    <li><a href="{{ "/features/error-tracking/" | lang_url }}">{{ "nav.error-tracking.title" | t: default: "Error tracking" }}</a></li>
+                    <li><a href="{{ "/features/api-monitoring/" | lang_url }}">{{ "nav.api-monitoring.title" | t: default: "API monitoring" }}</a></li>
+                    <li><a href="{{ "/features/logs-and-traces/" | lang_url }}">{{ "nav.logs-traces.title" | t: default: "Logs & traces" }}</a></li>
+                    <li><a href="{{ "/features/dashboards/" | lang_url }}">{{ "nav.metrics-dashboards.title" | t: default: "Metrics & dashboards" }}</a></li>
+                    <li><a href="{{ "/features/session-replay/" | lang_url }}">{{ "nav.session-replay.title" | t: default: "Session replay" }}</a></li>
+                    <li><a href="{{ "/features/byob-s3/" | lang_url }}">{{ "nav.your-own-bucket.title" | t: default: "Your own bucket" }}</a></li>
+                    <li><a href="{{ "/features/log-management/" | lang_url }}">{{ "nav.log-management.title" | t: default: "Log management" }}</a></li>
+                    <li><a href="{{ "/features/distributed-tracing/" | lang_url }}">{{ "nav.distributed-tracing.title" | t: default: "Distributed tracing" }}</a></li>
+                    <li><a href="{{ "/features/apm/" | lang_url }}">{{ "nav.application-performance.title" | t: default: "Application performance" }}</a></li>
+                    <li><a href="{{ "/features/opentelemetry/" | lang_url }}">{{ "nav.opentelemetry.title" | t: default: "OpenTelemetry" }}</a></li>
+                    <li><a href="{{ "/features/real-user-monitoring/" | lang_url }}">{{ "nav.real-user-monitoring.title" | t: default: "Real user monitoring" }}</a></li>
+                    <li><a href="{{ "/features/uptime-monitoring/" | lang_url }}">{{ "nav.uptime-monitoring.title" | t: default: "Uptime monitoring" }}</a></li>
+                    <li><a href="{{ "/features/llm-observability/" | lang_url }}">{{ "nav.llm-observability.title" | t: default: "LLM observability" }}</a></li>
+                    <li><a href="{{ "/features/infrastructure-monitoring/" | lang_url }}">{{ "nav.infrastructure-monitoring.title" | t: default: "Infrastructure monitoring" }}</a></li>
                 </ul>
             </div>
 
             <div class="col-span-1">
-                <h3 class="text-sm font-medium uppercase tracking-wide text-textDisabled mb-4">Developers and Support</h3>
+                <h3 class="text-sm font-medium uppercase tracking-wide text-textDisabled mb-4">{{ "footer.developers-and-support" | t: default: "Developers and Support" }}</h3>
                 <ul class="space-y-2.5 text-base [&_a]:footer-link">
-                    <li><a href="/docs/">Documentation</a></li>
-                    <li><a href="/docs/onboarding/">Getting Started</a></li>
-                    <li><a href="/docs/sdks/">SDK Guides</a></li>
-                    <li><a href="/docs/dashboard/">Dashboard</a></li>
-                    <li><a href="/docs/dashboard/">Product guide</a></li>
-                    <li><a href="/docs/faqs/">FAQs</a></li>
-                    <li><a href="/docs/glossary/">Glossary</a></li>
-                    <li><a href="/compare/">Why Choose monoscope?</a></li>
-                    <li><a href="/pricing/">Pricing</a></li>
-                    <li><a href="/tools/json-redacter/">Test JSON Redaction</a></li>
-                    <li><a href="https://status.monoscope.tech/">Status Page</a></li>
+                    <li><a href="{{ "/docs/" | lang_url }}">{{ "footer.documentation" | t: default: "Documentation" }}</a></li>
+                    <li><a href="{{ "/docs/onboarding/" | lang_url }}">{{ "footer.getting-started" | t: default: "Getting Started" }}</a></li>
+                    <li><a href="{{ "/docs/sdks/" | lang_url }}">{{ "footer.sdk-guides" | t: default: "SDK Guides" }}</a></li>
+                    <li><a href="{{ "/docs/dashboard/" | lang_url }}">{{ "footer.dashboard" | t: default: "Dashboard" }}</a></li>
+                    <li><a href="{{ "/docs/dashboard/" | lang_url }}">{{ "footer.product-guide" | t: default: "Product guide" }}</a></li>
+                    <li><a href="{{ "/docs/faqs/" | lang_url }}">{{ "footer.faqs" | t: default: "FAQs" }}</a></li>
+                    <li><a href="{{ "/docs/glossary/" | lang_url }}">{{ "footer.glossary" | t: default: "Glossary" }}</a></li>
+                    <li><a href="{{ "/compare/" | lang_url }}">{{ "footer.why-choose-monoscope" | t: default: "Why Choose monoscope?" }}</a></li>
+                    <li><a href="{{ "/pricing/" | lang_url }}">{{ "footer.pricing" | t: default: "Pricing" }}</a></li>
+                    <li><a href="{{ "/tools/json-redacter/" | lang_url }}">{{ "footer.test-json-redaction" | t: default: "Test JSON Redaction" }}</a></li>
+                    <li><a href="https://status.monoscope.tech/">{{ "footer.status-page" | t: default: "Status Page" }}</a></li>
                 </ul>
             </div>
 
             <div class="col-span-1">
-              <h3 class="text-sm font-medium uppercase tracking-wide text-textDisabled mb-4">Product Comparisons</h3>
+              <h3 class="text-sm font-medium uppercase tracking-wide text-textDisabled mb-4">{{ "footer.product-comparisons" | t: default: "Product Comparisons" }}</h3>
               <ul class="space-y-2.5 text-base [&_a]:footer-link">
-                  <li><a href="/compare/datadog">vs Datadog</a></li>
-                  <li><a href="/compare/sentry">vs Sentry</a></li>
-                  <li><a href="/compare/honeybadger">vs Honeybadger</a></li>
-                  <li><a href="/compare/newrelic">vs New Relic</a></li>
-                  <li><a href="/compare/baselime">vs Baselime</a></li>
-                  <li><a href="/compare/treblle">vs Treblle</a></li>
-                  <li><a href="/compare/axiom">vs Axiom</a></li>
-                  <li><a href="/compare/splunk/">vs Splunk</a></li>
-                  <li><a href="/compare/grafana/">vs Grafana</a></li>
-                  <li><a href="/compare/elastic/">vs Elastic</a></li>
-                  <li><a href="/compare/">All comparisons</a></li>
+                  <li><a href="{{ "/compare/datadog" | lang_url }}">{{ "footer.vs" | t: default: "vs" }} Datadog</a></li>
+                  <li><a href="{{ "/compare/sentry" | lang_url }}">{{ "footer.vs" | t: default: "vs" }} Sentry</a></li>
+                  <li><a href="{{ "/compare/honeybadger" | lang_url }}">{{ "footer.vs" | t: default: "vs" }} Honeybadger</a></li>
+                  <li><a href="{{ "/compare/newrelic" | lang_url }}">{{ "footer.vs" | t: default: "vs" }} New Relic</a></li>
+                  <li><a href="{{ "/compare/baselime" | lang_url }}">{{ "footer.vs" | t: default: "vs" }} Baselime</a></li>
+                  <li><a href="{{ "/compare/treblle" | lang_url }}">{{ "footer.vs" | t: default: "vs" }} Treblle</a></li>
+                  <li><a href="{{ "/compare/axiom" | lang_url }}">{{ "footer.vs" | t: default: "vs" }} Axiom</a></li>
+                  <li><a href="{{ "/compare/splunk/" | lang_url }}">{{ "footer.vs" | t: default: "vs" }} Splunk</a></li>
+                  <li><a href="{{ "/compare/grafana/" | lang_url }}">{{ "footer.vs" | t: default: "vs" }} Grafana</a></li>
+                  <li><a href="{{ "/compare/elastic/" | lang_url }}">{{ "footer.vs" | t: default: "vs" }} Elastic</a></li>
+                  <li><a href="{{ "/compare/" | lang_url }}">{{ "footer.all-comparisons" | t: default: "All comparisons" }}</a></li>
               </ul>
             </div>
 
             <div class="col-span-1">
-              <h3 class="text-sm font-medium uppercase tracking-wide text-textDisabled mb-4">Company</h3>
+              <h3 class="text-sm font-medium uppercase tracking-wide text-textDisabled mb-4">{{ "footer.company" | t: default: "Company" }}</h3>
               <ul class="space-y-2.5 text-base [&_a]:footer-link">
-                  <li><a href="/about/">About</a></li>
-                  <li><a href="/docs/faqs">FAQs</a></li>
-                  <li><a href="/blog/">Blog</a></li>
-                  <li><a href="/events/">Events</a></li>
-                  <li><a href="/workshops/">Workshops</a></li>
-                  <li><a href="/customers/">Customers</a></li>
-                  <li><a href="/changelog/">Changelog</a></li>
-                  <li><a href="/press/">Press kit</a></li>
-                  <li><a href="/featured/">Featured on</a></li>
-                  <li><a href="/contact/">Contact</a></li>
-                  <li><a href="https://trust.inc/monoscope" target="_blank" rel="noopener noreferrer">Trust Center</a></li>
-                  <li><a href="/privacy-policy/">Privacy Policy</a></li>
-                  <li><a href="/terms-and-conditions/">Terms of Service</a></li>
-                  <li><button type="button" data-cookie-settings class="footer-link cursor-pointer">Cookie settings</button></li>
+                  <li><a href="{{ "/about/" | lang_url }}">{{ "footer.about" | t: default: "About" }}</a></li>
+                  <li><a href="{{ "/docs/faqs" | lang_url }}">{{ "footer.faqs" | t: default: "FAQs" }}</a></li>
+                  <li><a href="{{ "/blog/" | lang_url }}">{{ "footer.blog" | t: default: "Blog" }}</a></li>
+                  <li><a href="{{ "/events/" | lang_url }}">{{ "footer.events" | t: default: "Events" }}</a></li>
+                  <li><a href="{{ "/workshops/" | lang_url }}">{{ "footer.workshops" | t: default: "Workshops" }}</a></li>
+                  <li><a href="{{ "/customers/" | lang_url }}">{{ "footer.customers" | t: default: "Customers" }}</a></li>
+                  <li><a href="{{ "/changelog/" | lang_url }}">{{ "footer.changelog" | t: default: "Changelog" }}</a></li>
+                  <li><a href="{{ "/press/" | lang_url }}">{{ "footer.press-kit" | t: default: "Press kit" }}</a></li>
+                  <li><a href="{{ "/featured/" | lang_url }}">{{ "footer.featured-on" | t: default: "Featured on" }}</a></li>
+                  <li><a href="{{ "/contact/" | lang_url }}">{{ "footer.contact" | t: default: "Contact" }}</a></li>
+                  <li><a href="https://trust.inc/monoscope" target="_blank" rel="noopener noreferrer">{{ "footer.trust-center" | t: default: "Trust Center" }}</a></li>
+                  <li><a href="{{ "/privacy-policy/" | lang_url }}">{{ "footer.privacy-policy" | t: default: "Privacy Policy" }}</a></li>
+                  <li><a href="{{ "/terms-and-conditions/" | lang_url }}">{{ "footer.terms-of-service" | t: default: "Terms of Service" }}</a></li>
+                  <li><button type="button" data-cookie-settings class="footer-link cursor-pointer">{{ "footer.cookie-settings" | t: default: "Cookie settings" }}</button></li>
               </ul>
             </div>
 
             <div class="col-span-2">
-              <h3 class="text-sm font-medium uppercase tracking-wide text-textDisabled mb-4">Latest recommended writeups</h3>
+              <h3 class="text-sm font-medium uppercase tracking-wide text-textDisabled mb-4">{{ "footer.latest-recommended-writeups" | t: default: "Latest recommended writeups" }}</h3>
               <ul class="space-y-2.5 text-base [&_a]:footer-link">
                   <li><a href="/blog/api-trends/">10 Must-Know API trends in 2024</a></li>
                   <li><a href="/blog/api-testing-automation/">Ultimate Guide to API Testing Automation</a></li>
@@ -132,7 +132,7 @@
         </div>
 
         <div class="">
-          <h3 class="text-sm font-medium uppercase tracking-wide text-textDisabled mb-4">Platforms</h3>
+          <h3 class="text-sm font-medium uppercase tracking-wide text-textDisabled mb-4">{{ "footer.platforms" | t: default: "Platforms" }}</h3>
           <div class="grid grid-cols-2 lg:grid-cols-6 gap-x-6 gap-y-2.5 text-base *:col-span-1 [&_a]:footer-link">
             <a href="/blog/database-monitoring/">Database Monitoring</a>
             <a href="/docs/sdks/php">PHP Monitoring</a>
@@ -146,7 +146,7 @@
             <a href="/docs/sdks/golang/">Golang Monitoring</a>
             <a href="/docs/sdks/python/django/">Django Monitoring</a>
           </div>
-          <a href="/docs/sdks/" class="inline-flex items-center gap-1.5 mt-4 text-base footer-link">All SDKs and platforms <svg class="h-3 w-3"><use xlink:href="/assets/deps/sprite.svg#arrow-right"></use></svg></a>
+          <a href="/docs/sdks/" class="inline-flex items-center gap-1.5 mt-4 text-base footer-link">{{ "footer.all-sdks" | t: default: "All SDKs and platforms" }} <svg class="h-3 w-3"><use xlink:href="/assets/deps/sprite.svg#arrow-right"></use></svg></a>
         </div>
 
         <!-- Bottom Bar -->
@@ -159,9 +159,9 @@
                 <div class="flex flex-wrap items-center gap-4">
                 <a href="https://trust.inc/monoscope" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 rounded-lg border border-strokeWeak px-3 py-1.5 text-textStrong hover:border-strokeStrong transition-colors" data-tracking="footer-soc2">
                   <svg class="h-6 w-6 shrink-0 text-textBrand" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-                  <span class="leading-tight"><span class="block text-sm font-semibold">SOC 2 Type II</span><span class="block text-xs text-textWeak">Audit in progress</span></span>
+                  <span class="leading-tight"><span class="block text-sm font-semibold">SOC 2 Type II</span><span class="block text-xs text-textWeak">{{ "footer.audit" | t: default: "Audit in progress" }}</span></span>
                 </a>
-                <div class="flex flex-wrap items-center gap-3" aria-label="Featured on">
+                <div class="flex flex-wrap items-center gap-3" aria-label="{{ "footer.featured-on" | t: default: "Featured on" }}">
                   <a href="https://www.opensourcealternatives.to" target="_blank" rel="noopener"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" height="40" class="h-8 w-auto" loading="lazy"></a>
                   <a href="https://aiagentsdirectory.com" target="_blank" rel="noopener" title="Discover AI Agents Directory"><img src="https://aiagentsdirectory.com/featured-badge.svg?v=2024" alt="Featured on AI Agents Directory" width="160" height="40" class="h-8 w-auto" loading="lazy"></a>
                   <a href="https://uno.directory" target="_blank" rel="noopener"><img src="https://uno.directory/uno-directory.svg" alt="Listed on Uno Directory" width="120" height="30" class="h-8 w-auto" loading="lazy"></a>
@@ -185,18 +185,18 @@
                   <a href="https://bigideasdb.com/launchdb/launches/monoscope?ref=badge" target="_blank" rel="noopener"><img src="https://bigideasdb.com/assets/launchdb/launchdb-badge.png" alt="Featured on LaunchDB" width="250" height="75" class="h-8 w-auto" loading="lazy"></a>
                 </div>
                 <!-- Theme Selector -->
-                <div role="group" aria-label="Color theme" class="tabs tabs-boxed tabs-outline inline-flex self-start">
-                  <button type="button" aria-pressed="false" class="tab" data-theme-option="system" title="System theme">
+                <div role="group" aria-label="{{ "footer.color-theme" | t: default: "Color theme" }}" class="tabs tabs-boxed tabs-outline inline-flex self-start">
+                  <button type="button" aria-pressed="false" class="tab" data-theme-option="system" title="{{ "footer.theme-system" | t: default: "System theme" }}">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
                   </button>
-                  <button type="button" aria-pressed="false" class="tab" data-theme-option="light" title="Light theme">
+                  <button type="button" aria-pressed="false" class="tab" data-theme-option="light" title="{{ "footer.theme-light" | t: default: "Light theme" }}">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                     </svg>
                   </button>
-                  <button type="button" aria-pressed="false" class="tab" data-theme-option="dark" title="Dark theme">
+                  <button type="button" aria-pressed="false" class="tab" data-theme-option="dark" title="{{ "footer.theme-dark" | t: default: "Dark theme" }}">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                     </svg>
@@ -208,11 +208,11 @@
             <div class="flex flex-col md:flex-row md:items-start gap-4 md:gap-8">
                 <a href="https://discord.gg/BSFCaUHxt4" target="_blank" rel="noopener noreferrer" class="group flex items-center text-textWeak hover:text-textBrand nav-link">
                     <svg class="h-5 w-5 mr-2 icon-hover"><use xlink:href="/assets/deps/sprite.svg#discord"></use></svg>
-                    Join the Discord community
+                    {{ "footer.discord" | t: default: "Join the Discord community" }}
                 </a>
                 <div class="flex items-center text-textWeak">
                     <span class="w-2 h-2 bg-green-500 rounded-full mr-2 status-pulse"></span>
-                    Status All systems operational
+                    {{ "footer.status" | t: default: "Status All systems operational" }}
                 </div>
             </div>
         </div>
