@@ -78,7 +78,7 @@ Um cliente de API é uma aplicação ou programa de software que interage com um
 
 Consumo de API é o processo de usar ou integrar uma API dentro de uma aplicação ou sistema, com foco em como os usuários finais ou as aplicações cliente usam os serviços oferecidos pela API.
 
-{#API-Dependency-API-Dependency-refers-to-a-situation-where-an-application-or-service-relies-on-another-external-API-for-its-operations-which-can-impact-the-applications-functionality-if-the-external-API-changes-or-becomes-unavailable}
+{#API-Dependency}
 ## Dependência de API
 
 Dependência de API é a situação em que uma aplicação ou serviço depende de outra API externa para funcionar, o que pode afetar o funcionamento da aplicação se a API externa mudar ou ficar indisponível.

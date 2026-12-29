@@ -7,9 +7,9 @@ menuWeight: 4
 hideToc: false
 ---
 
-# Monoscope MCP Server
+# monoscope MCP Server
 
-Monoscope ships a hosted [Model Context Protocol](https://modelcontextprotocol.io)
+monoscope ships a hosted [Model Context Protocol](https://modelcontextprotocol.io)
 server at `https://api.monoscope.tech/api/v1/mcp`. Any MCP-aware client —
 Claude Code, Claude Desktop, Cursor, Cline, OpenAI Agents SDK, custom
 clients — can talk to it directly. No CLI install, no SDK, no separate
@@ -29,11 +29,11 @@ process.
   - `find_error_patterns` — top established log patterns ranked by current-hour count. Use to answer "what is blowing up right now" without crafting a query.
   - `search_events_nl` — translate a natural-language description into a KQL query (returns the query for the agent to execute via `search_events`).
   - `analyze_issue` — fetch an issue and return both the payload and an LLM-generated diagnosis (probable cause / signals / next steps).
-- **Sign in with OAuth** — add the URL to Claude, ChatGPT, Cursor, VS Code or any MCP client, sign in to Monoscope and pick one project or all of them. No key to copy. Headless agents can still send a project API key instead.
+- **Sign in with OAuth** — add the URL to Claude, ChatGPT, Cursor, VS Code or any MCP client, sign in to monoscope and pick one project or all of them. No key to copy. Headless agents can still send a project API key instead.
 
 ## Quick start
 
-The server URL is `https://api.monoscope.tech/api/v1/mcp`. Clients that support remote MCP servers discover the sign-in flow on their own: you approve the connection on a Monoscope consent page and choose one project, or **All my projects**. The connection acts with your role in each project, so a viewer's assistant can read but not change anything.
+The server URL is `https://api.monoscope.tech/api/v1/mcp`. Clients that support remote MCP servers discover the sign-in flow on their own: you approve the connection on a monoscope consent page and choose one project, or **All my projects**. The connection acts with your role in each project, so a viewer's assistant can read but not change anything.
 
 ### Claude (claude.ai, Desktop, mobile)
 
@@ -69,9 +69,9 @@ VS Code: `code --add-mcp '{"name":"monoscope","type":"http","url":"https://api.m
 
 Pick **All my projects** on the consent page to reach every project you belong to, including ones you join later. Name the project when you ask: `errors in checkout-prod over the last hour`. Every tool then takes a required `project`, a name or an id. `list_projects` shows what the connection reaches.
 
-If some projects belong to another Monoscope login, add that account to the same connection:
+If some projects belong to another monoscope login, add that account to the same connection:
 
-1. Ask your assistant to add another Monoscope account. It calls `add_account` and gives you a page and a code. The code lasts 15 minutes.
+1. Ask your assistant to add another monoscope account. It calls `add_account` and gives you a page and a code. The code lasts 15 minutes.
 2. Open the page and choose **Use a different account** to sign in with the other email.
 3. Enter the code and approve.
 
@@ -157,7 +157,7 @@ curl -s -H "Authorization: Bearer $MONOSCOPE_API_KEY" \
 |---|---|
 | `whoami` | The authenticated identity + scoped project. |
 | `list_projects` | The projects this connection reaches. Only on an **All my projects** connection. |
-| `add_account` | Get a page and code that add another Monoscope account. Only on an **All my projects** connection. |
+| `add_account` | Get a page and code that add another monoscope account. Only on an **All my projects** connection. |
 | `get_project` / `patch_project` | Project read + partial update. |
 | `list_teams` / `get_team` / `create_team` / `update_team` / `patch_team` / `delete_team` / `bulk_teams` | Teams CRUD. |
 | `list_members` / `get_member` / `add_member` / `patch_member` / `remove_member` | Members CRUD. |

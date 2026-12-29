@@ -4,7 +4,7 @@ title: Navegador
 ogTitle: Guia de integração para navegador
 ---
 
-{#Monoscope-Browser-SDK}
+{#monoscope-Browser-SDK}
 # SDK do monoscope para navegador
 
 O **SDK do monoscope para navegador** é uma biblioteca JavaScript leve que adiciona **session replay**, **tracing de performance**, **rastreamento de erros** e **Web Vitals** às suas aplicações web.
@@ -322,28 +322,34 @@ const monoscope = new Monoscope({
 {#Features}
 ## Recursos
 
-{#Session-Replay-Captures-DOM-changes-via-rrweb-to-enable-full-session-replay-Sensitive-inputs-are-masked-by-default}
+{#Session-Replay}
 ### Session replay
+
 Captura as mudanças no DOM com o [rrweb](https://github.com/rrweb-io/rrweb) para permitir o replay completo da sessão. Campos de entrada sensíveis são mascarados por padrão.
 
-{#Error-Tracking-Automatically-captures-windowonerror-unhandled-promise-rejections-and-consoleerror-calls-with-stack-traces-and-breadcrumbs}
+{#Error-Tracking}
 ### Rastreamento de erros
+
 Captura automaticamente `window.onerror`, rejeições de promise não tratadas e chamadas a `console.error`, com stack traces e breadcrumbs.
 
-{#SPA-Navigation-Tracking-Detects-client-side-navigations-pushState-replaceState-popstate-and-emits-navigation-spans}
+{#SPA-Navigation-Tracking}
 ### Rastreamento de navegação em SPA
+
 Detecta navegações do lado do cliente (`pushState`, `replaceState`, `popstate`) e emite spans de navegação.
 
-{#Web-Vitals-Collects-Core-Web-Vitals-CLS-INP-LCP-and-additional-metrics-FCP-TTFB-via-the-web-vitals-library}
+{#Web-Vitals}
 ### Web Vitals
+
 Coleta os Core Web Vitals (CLS, INP, LCP) e métricas adicionais (FCP, TTFB) com a biblioteca [web-vitals](https://github.com/GoogleChrome/web-vitals).
 
-{#Performance-Observers-Reports-long-animation-frames-as-spans-by-default-Set-captureLongTasks-or-captureResourceTiming-to-also-report-long-tasks-and-slow-resource-loads}
+{#Performance-Observers}
 ### Observers de performance
+
 Reporta long animation frames como spans por padrão. Defina `captureLongTasks` ou `captureResourceTiming` para reportar também long tasks e carregamentos lentos de recursos.
 
-{#Session-Management-Sessions-persist-across-page-reloads-via-sessionStorage-and-automatically-rotate-after-30-minutes-of-inactivity}
+{#Session-Management}
 ### Gerenciamento de sessões
+
 As sessões persistem entre recarregamentos de página via `sessionStorage` e são renovadas automaticamente após 30 minutos de inatividade.
 
 {#Next-Steps}

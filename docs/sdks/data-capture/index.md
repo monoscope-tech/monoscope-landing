@@ -8,14 +8,14 @@ menuWeight: 51
 
 # Data Capture and Identity
 
-OpenTelemetry supplies the traces, logs and metrics that Monoscope receives. Framework SDKs add request context, optional payload capture and error-reporting helpers. Configure these features before sending production traffic.
+OpenTelemetry supplies the traces, logs and metrics that monoscope receives. Framework SDKs add request context, optional payload capture and error-reporting helpers. Configure these features before sending production traffic.
 
 ## Choose the Data You Need
 
 | Data | Where it comes from | What to configure |
 |---|---|---|
 | HTTP timing, method and status | HTTP instrumentation | Initialize OpenTelemetry before the application libraries. |
-| Request and response bodies | Monoscope framework SDK | Enable body capture explicitly, then redact sensitive fields. |
+| Request and response bodies | monoscope framework SDK | Enable body capture explicitly, then redact sensitive fields. |
 | Outgoing HTTP payloads | The SDK's HTTP client integration | Configure the supported client wrapper and its redaction options. |
 | User and tenant | Your authentication layer | Call the identity helpers inside the active request. |
 | Browser session correlation | Browser SDK and backend propagation | Preserve W3C baggage and trace context between services. |

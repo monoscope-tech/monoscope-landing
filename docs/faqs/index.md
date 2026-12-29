@@ -21,7 +21,7 @@ faqs:
   - q: How do I keep sensitive data out of monoscope?
     a: Remove or mask sensitive fields in your application or in the OpenTelemetry Collector before data leaves your servers. Several SDKs have options to redact headers and body fields. See the guide for your <a href="/docs/sdks/">SDK</a>. To keep user names and emails out of Slack alerts, turn off <b>Include affected user identity in alerts</b> on the <a href="/docs/dashboard/settings-pages/integrations/">Integrations</a> page.
   - q: Where is my data stored?
-    a: monoscope Cloud stores data in the EU by default. If you connect your own S3 bucket, data is stored in your bucket, in the region that you choose.
+    a: monoscope Cloud stores your data in the US or the EU; you choose the region when you create a project. If you connect your own S3 bucket, data is stored in your bucket, in the region that you choose.
   - q: Do you have SOC 2 or ISO 27001?
     a: Not yet. If you need a security review, email <a href="mailto:hello@monoscope.tech">hello@monoscope.tech</a>.
   - q: How is monoscope different from other observability tools?

@@ -30,7 +30,7 @@ applies its playbook.
 | **triage** | "do an on-call sweep", "ack the noisy issues for X", "clear the alert queue" | Reviews open issues, log patterns, and monitors. Acknowledges, archives, mutes, or resolves with the right granularity. |
 | **manage** | "alert me when checkout errors pass 50", "create a dashboard for the payments service", "add a widget" | Creates and changes monitors and dashboards as code with the CLI, so you can keep them in version control. |
 | **instrument** | "add tracing to this app", "send my logs to monoscope", "set up OpenTelemetry" | Adds OpenTelemetry to your application and configures the exporter to send traces, logs and metrics to monoscope. |
-| **kql-reference** | Any time another skill needs to write KQL | Operator/function reference for Monoscope's KQL dialect (also on this site as the [query language reference](/docs/dashboard/dashboard-pages/query-language/)). Rarely invoked directly — other skills pull it in for query construction. |
+| **kql-reference** | Any time another skill needs to write KQL | Operator/function reference for monoscope's KQL dialect (also on this site as the [query language reference](/docs/dashboard/dashboard-pages/query-language/)). Rarely invoked directly — other skills pull it in for query construction. |
 
 The skills are open-source and live at
 [github.com/monoscope-tech/skills](https://github.com/monoscope-tech/skills).

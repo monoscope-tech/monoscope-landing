@@ -95,7 +95,7 @@ opentelemetry-instrument gunicorn server:app
 </div>
 ```
 
-{#Monoscope-Flask-Configuration}
+{#monoscope-Flask-Configuration}
 ## Configuración de monoscope para Flask
 
 Inicializa monoscope en el punto de entrada de tu aplicación (por ejemplo, `app.py`). Registra sus hooks `beforeRequest` y `afterRequest`:

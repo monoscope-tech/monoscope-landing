@@ -7,7 +7,7 @@ menuWeight: 11
 
 # Query Language Reference
 
-Monoscope uses a subset of the Kusto Query Language (KQL) to search and aggregate logs, traces, and metrics. The same dialect runs in the Explorer, dashboard widgets, alert monitors, the [CLI](/docs/ai/cli/commands/), and the [MCP server](/docs/ai/mcp/).
+monoscope uses a subset of the Kusto Query Language (KQL) to search and aggregate logs, traces, and metrics. The same dialect runs in the Explorer, dashboard widgets, alert monitors, the [CLI](/docs/ai/cli/commands/), and the [MCP server](/docs/ai/mcp/).
 
 For complete investigations, start with the [query cookbook](/docs/dashboard/dashboard-pages/query-cookbook/).
 

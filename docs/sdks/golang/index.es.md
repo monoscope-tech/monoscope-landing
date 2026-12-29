@@ -22,7 +22,7 @@ pages:
     icon: /assets/img/framework-logos/go-logo.svg
 ---
 
-{#Golang-SDKs}
+{#Go-SDKs}
 # SDK de Golang
 
 ```=html

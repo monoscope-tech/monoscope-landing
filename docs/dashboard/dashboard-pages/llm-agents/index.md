@@ -8,7 +8,7 @@ menuWeight: 8
 
 # LLM and Agents
 
-Open **LLM & Agents** to inspect model calls and tool use across an agent conversation. Monoscope groups compatible GenAI telemetry into conversations and shows transcripts, cost, tokens and what went wrong.
+Open **LLM & Agents** to inspect model calls and tool use across an agent conversation. monoscope groups compatible GenAI telemetry into conversations and shows transcripts, cost, tokens and what went wrong.
 
 First, [instrument your application](/docs/sdks/llm-observability/). The setup guide covers supported frameworks, conversation identifiers and content-capture options.
 
@@ -69,7 +69,7 @@ Use **Open trace** to inspect the related HTTP, database and queue spans. Use **
 
 ## Read Cost and Token Totals
 
-An SDK-reported cost takes precedence. Otherwise Monoscope can estimate cost from model pricing and recorded token usage, including available cache counts.
+An SDK-reported cost takes precedence. Otherwise monoscope can estimate cost from model pricing and recorded token usage, including available cache counts.
 
 An unpriced call has no usable reported or estimated cost. A partial total does not establish the full provider bill. Make sure that the instrumentation records the model and usage fields before comparing costs.
 
@@ -124,7 +124,7 @@ Read the individual calls before you change anything. Repeated calls can be inte
    - **Is not true** is for a requirement, such as "The answer follows our refund policy."
 4. Click **Create eval**.
 
-Monoscope checks today's conversations first, then new ones every hour. To check sooner, click **Run now**. Each conversation is checked once, after it has been quiet for 10 minutes, so the agent has time to finish. When the model is unsure, the conversation is not flagged.
+monoscope checks today's conversations first, then new ones every hour. To check sooner, click **Run now**. Each conversation is checked once, after it has been quiet for 10 minutes, so the agent has time to finish. When the model is unsure, the conversation is not flagged.
 
 Each result from a model, your code or a person counts as one event towards your plan. Built-in evals do not.
 
@@ -185,7 +185,7 @@ Expected answers often describe a right answer, such as "Gives a shipping cost",
 {% render "docs/components/shot", name: "llm-experiment", alt: "An experiment on prompt v3 compared with prompt v2: two cases improved, and the policy check rose from 67% to 100%" %}
 ```
 
-Monoscope compares the run with the previous one on the same dataset. Cases that got worse come first. To compare with a different run, use **Compare with**. A change in a number is shown as a difference, because a higher number is not always better.
+monoscope compares the run with the previous one on the same dataset. Cases that got worse come first. To compare with a different run, use **Compare with**. A change in a number is shown as a difference, because a higher number is not always better.
 
 Your code runs the experiment and sends the result as OpenTelemetry spans, so it works with any language or evaluation library:
 
@@ -198,7 +198,7 @@ Your code runs the experiment and sends the result as OpenTelemetry spans, so it
 
 ## Version Your Prompts
 
-Keep a prompt in Monoscope to change it without a deploy, and to see how each version performs.
+Keep a prompt in monoscope to change it without a deploy, and to see how each version performs.
 
 1. Open **Prompts** and create a prompt. Its first version goes live.
 2. Save each change as a new version. A saved version never changes.

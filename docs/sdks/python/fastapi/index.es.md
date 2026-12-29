@@ -95,7 +95,7 @@ opentelemetry-instrument gunicorn -c gunicorn.conf.py main:app
 </div>
 ```
 
-{#Monoscope-FastAPI-Configuration}
+{#monoscope-FastAPI-Configuration}
 ## Configuración de monoscope para FastAPI
 
 Inicializa monoscope en el punto de entrada de tu aplicación (por ejemplo, `main.py`):

@@ -6,7 +6,7 @@ updatedDate: 2026-11-19
 menuWeight: 2
 ---
 
-# Monoscope Browser SDK
+# monoscope Browser SDK
 
 The **monoscope browser SDK** is a lightweight JavaScript library for adding **session replay**, **performance tracing**, **error tracking**, and **web vitals** to your web applications.
 
@@ -300,21 +300,27 @@ const monoscope = new Monoscope({
 ## Features
 
 ### Session Replay
+
 Captures DOM changes via [rrweb](https://github.com/rrweb-io/rrweb) to enable full session replay. Sensitive inputs are masked by default.
 
 ### Error Tracking
+
 Automatically captures `window.onerror`, unhandled promise rejections, and `console.error` calls with stack traces and breadcrumbs.
 
 ### SPA Navigation Tracking
+
 Detects client-side navigations (`pushState`, `replaceState`, `popstate`) and emits navigation spans.
 
 ### Web Vitals
+
 Collects Core Web Vitals (CLS, INP, LCP) and additional metrics (FCP, TTFB) via the [web-vitals](https://github.com/GoogleChrome/web-vitals) library.
 
 ### Performance Observers
+
 Reports long animation frames as spans by default. Set `captureLongTasks` or `captureResourceTiming` to also report long tasks and slow resource loads.
 
 ### Session Management
+
 Sessions persist across page reloads via `sessionStorage` and automatically rotate after 30 minutes of inactivity.
 
 ## Next Steps

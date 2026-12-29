@@ -4,7 +4,7 @@ title: "SDK Golang"
 ---
 
 
-{#Golang-SDKs}
+{#Go-SDKs}
 # SDK Golang
 
 ```=html

@@ -50,7 +50,7 @@ monoscope creates your first project and opens the project setup.
 The setup has five short steps. You can change every answer later in **Settings**.
 
 1. **About you.** Enter your name, your company and the size of your team.
-2. **Configure your project.** Select where monoscope stores your data (USA, EU or Asia). Then select the features that you plan to use.
+2. **Configure your project.** Select where monoscope stores your data (US or EU). Then select the features that you plan to use.
 3. **Notifications.** Connect Slack or Discord, or enter email addresses and a phone number for alerts. You can also invite team members from this step. This step is optional.
 4. **Instrument your apps or servers.** This step shows your API key and setup guides for each stack. Keep this page open for [step 4](#connect-your-application).
 5. **Pick a plan.** Select the free plan or a paid plan.

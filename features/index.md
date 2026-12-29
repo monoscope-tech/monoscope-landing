@@ -7,7 +7,7 @@ tone: brand
 h1: "The AI SRE that keeps its own evidence"
 pitch: "monoscope keeps every API request and response, yours and your suppliers', next to your logs, traces and metrics. Its AI reads that record to investigate, answer in Slack and open the fix."
 hero_preview: alerts
-preview_alt: "Monoscope reports a breaking supplier API change in Slack and links to PR #491 and the 41 affected requests."
+preview_alt: "monoscope reports a breaking supplier API change in Slack and links to PR #491 and the 41 affected requests."
 hero_demo: /assets/demos/fix-b.html?v=3
 hero_frame: "Slack · app.monoscope.tech / ai / routines"
 art_focus: 15%

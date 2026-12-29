@@ -9,7 +9,7 @@ menuWeight: 4
 
 # Proofs for Pull Requests
 
-A proof records a command, test, API request or browser interaction on two pinned revisions. Monoscope runs the same setup and demonstration on the merge base and the pull request head, in separate virtual machines. The result shows the behavior before and after the change.
+A proof records a command, test, API request or browser interaction on two pinned revisions. monoscope runs the same setup and demonstration on the merge base and the pull request head, in separate virtual machines. The result shows the behavior before and after the change.
 
 Proofs are part of [production impact reviews](/docs/ai/impact-reviews/). Production telemetry describes the deployed service. A proof describes the code exercised in the review environment.
 

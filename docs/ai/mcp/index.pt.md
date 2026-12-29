@@ -3,7 +3,7 @@ sourceHash: a37166dcb9ff53e1d44c2d60777425189acd2b79
 title: Servidor MCP
 ---
 
-{#Monoscope-MCP-Server}
+{#monoscope-MCP-Server}
 # Servidor MCP do monoscope
 
 O monoscope oferece um servidor [Model Context Protocol](https://modelcontextprotocol.io)

@@ -9,7 +9,7 @@ h1: "An AI SRE that reads the actual request"
 pitch: "It investigates with the failing request and response in front of it, checks production on a schedule, answers in Slack and opens the fix. No second tool underneath deciding what it gets to see."
 playground: ai/routines
 hero_preview: alerts
-preview_alt: "Monoscope reports a breaking supplier API change in Slack and links to PR #491 and the 41 affected requests."
+preview_alt: "monoscope reports a breaking supplier API change in Slack and links to PR #491 and the 41 affected requests."
 hero_demo: /assets/demos/fix-b.html?v=3
 hero_frame: "Slack · app.monoscope.tech / ai / routines"
 art: page-ai-sre.webp

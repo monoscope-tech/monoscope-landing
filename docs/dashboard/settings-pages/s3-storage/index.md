@@ -8,7 +8,7 @@ menuWeight: 6
 
 # Storage: Your Own S3 Bucket
 
-Connect your own S3 or S3-compatible bucket and Monoscope uses it as the database for your project. Every request and response payload, log, span, metric and session replay is written to your bucket, and Monoscope queries it from there.
+Connect your own S3 or S3-compatible bucket and monoscope uses it as the database for your project. Every request and response payload, log, span, metric and session replay is written to your bucket, and monoscope queries it from there.
 
 The data is stored as open [Delta Lake](https://delta.io/) tables of Parquet files. The bucket is yours: you control access, encryption and retention, and you can query the data directly with DuckDB, Spark, Polars or your own code.
 
@@ -25,7 +25,7 @@ Your own bucket is a paid plan of $199/month, in place of the $29 Cloud plan. Se
 
 ## Supported Providers
 
-Monoscope works with AWS S3 and any S3-compatible object storage:
+monoscope works with AWS S3 and any S3-compatible object storage:
 
 - **AWS S3** (native support)
 - **MinIO** (self-hosted)
@@ -117,9 +117,9 @@ Open **Settings** → **Storage** in your project. A project editor can configur
 </div>
 ```
 
-### Step 4: Configure in Monoscope
+### Step 4: Configure in monoscope
 
-1. Go to your project in Monoscope
+1. Go to your project in monoscope
 2. Open **Settings** → **Storage**
 3. Enter your credentials:
    - Access Key ID
@@ -128,7 +128,7 @@ Open **Settings** → **Storage** in your project. A project editor can configur
    - Bucket Name
 4. Click **Validate & Save**
 
-Monoscope checks that it can reach the bucket before it saves the configuration. If the check passes, the page shows **Connected**.
+monoscope checks that it can reach the bucket before it saves the configuration. If the check passes, the page shows **Connected**.
 
 ## Setup for Other Providers
 
@@ -218,10 +218,10 @@ The status at the top of the **Storage** page shows:
 
 ## Removing S3 Configuration
 
-To revert to Monoscope's default storage:
+To revert to monoscope's default storage:
 
 1. Open **Settings** → **Storage**
 2. Click **Remove bucket**
 3. Confirm the removal
 
-Your existing data in your S3 bucket will remain intact but Monoscope will stop writing new data there.
+Your existing data in your S3 bucket will remain intact but monoscope will stop writing new data there.

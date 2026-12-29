@@ -124,7 +124,7 @@ Abra **Settings** → **Storage** no seu projeto. Um editor do projeto pode conf
 </div>
 ```
 
-{#Step-4-Configure-in-Monoscope}
+{#Step-4-Configure-in-monoscope}
 ### Passo 4: configure no monoscope
 
 1. Acesse o seu projeto no monoscope

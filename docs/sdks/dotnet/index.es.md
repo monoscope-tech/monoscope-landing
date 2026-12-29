@@ -7,7 +7,7 @@ pages:
     icon: /assets/img/framework-logos/netcore-logo.png
 ---
 
-{#Net-SDKs}
+{#NET-SDKs}
 # SDK de .Net
 
 ```=html

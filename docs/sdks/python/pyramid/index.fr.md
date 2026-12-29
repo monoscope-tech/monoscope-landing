@@ -88,7 +88,7 @@ opentelemetry-instrument python3 myapp.py
 </div>
 ```
 
-{#Monoscope-Pyramid-Configuration}
+{#monoscope-Pyramid-Configuration}
 ## Configuration de monoscope pour Pyramid
 
 Ajoutez les options monoscope à votre dict de settings ou à votre fichier `development.ini` ou `production.ini` :

@@ -174,7 +174,7 @@ fastifyServer.addHook("preHandler", async (req) => {
 });
 ```
 
-Both helpers skip undefined/null fields, so partial info is fine. They must run inside a request handled by the monoscope hooks — calls outside that scope are log a warning and do nothing.
+Both helpers skip undefined/null fields, so partial info is fine. They must run inside a request handled by the monoscope hooks — calls outside that scope log a warning and do nothing.
 
 ## Tracking Sessions
 

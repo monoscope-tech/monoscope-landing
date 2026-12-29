@@ -1,5 +1,5 @@
 ---
-title: Nodejs SDKs
+title: Node.js SDKs
 date: 2022-03-23
 updatedDate: 2024-05-04
 menuWeight: 5
@@ -23,7 +23,7 @@ pages:
     icon: /assets/img/framework-logos/next-icon.svg
 ---
 
-# Nodejs SDKs
+# Node.js SDKs
 
 ```=html
 <div id="sdk-images" class="mt-12 grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-8 text-center items-center align-center">

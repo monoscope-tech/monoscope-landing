@@ -8,7 +8,7 @@ menuWeight: 3
 
 # Flask SDK Guide
 
-In this guide, you’ll learn how to integrate OpenTelemetry into your Flask application and install the Monoscope SDK to enhance its functionalities. By combining OpenTelemetry’s robust tracing and metrics capabilities with the Monoscope SDK, you’ll be able to monitor incoming and outgoing requests, report errors, and gain deeper insights into your application’s performance. This setup provides comprehensive observability, helping you track requests and troubleshoot issues effectively.
+In this guide, you’ll learn how to integrate OpenTelemetry into your Flask application and install the monoscope SDK to enhance its functionalities. By combining OpenTelemetry’s robust tracing and metrics capabilities with the monoscope SDK, you’ll be able to monitor incoming and outgoing requests, report errors, and gain deeper insights into your application’s performance. This setup provides comprehensive observability, helping you track requests and troubleshoot issues effectively.
 
 ```=html
 <hr>
@@ -92,7 +92,7 @@ opentelemetry-instrument gunicorn server:app
 </div>
 ```
 
-## Monoscope Flask Configuration
+## monoscope Flask Configuration
 
 Initialize monoscope in your application's entry point (for example, `app.py`). Register its `beforeRequest` and `afterRequest` hooks:
 
@@ -145,7 +145,7 @@ if __name__ == "__main__":
   <p><code>authorization</code>, <code>cookie</code>, <code>set-cookie</code> and <code>proxy-authorization</code> headers are always redacted, on requests and responses and on outgoing calls, whatever you configure. Header names match case-insensitively.</p>
 </div>
 
-If you have fields that are sensitive and should not be sent to Monoscope servers, you can mark those fields to be redacted (the fields will never leave your servers).
+If you have fields that are sensitive and should not be sent to monoscope servers, you can mark those fields to be redacted (the fields will never leave your servers).
 
 To mark a field for redacting via this SDK, you need to add some additional fields to the `monoscope` configuration object with paths to the fields that should be redacted. There are three variables you can provide to configure what gets redacted, namely:
 
@@ -193,8 +193,8 @@ Examples of valid JSONPath expressions would be:
 :::
 | JSONPath | Description |
 | -------- | ----------- |
-| `$.user.addresses[*].zip` | In this case, Monoscope will replace the `zip` field in all the objects of the `addresses` list inside the `user` object with the string `[CLIENT_REDACTED]`. |
-| `$.user.credit_card` | In this case, Monoscope will replace the entire `credit_card` object inside the `user` object with the string `[CLIENT_REDACTED]`. |
+| `$.user.addresses[*].zip` | In this case, monoscope will replace the `zip` field in all the objects of the `addresses` list inside the `user` object with the string `[CLIENT_REDACTED]`. |
+| `$.user.credit_card` | In this case, monoscope will replace the entire `credit_card` object inside the `user` object with the string `[CLIENT_REDACTED]`. |
 :::
 
 ```=html
@@ -254,7 +254,7 @@ if __name__ == "__main__":
 
 ## Error Reporting
 
-With Monoscope, you can track and report different unhandled or uncaught errors, API issues, and anomalies at different parts of your application. This will help you associate more detail and context from your backend with any failing customer request.
+With monoscope, you can track and report different unhandled or uncaught errors, API issues, and anomalies at different parts of your application. This will help you associate more detail and context from your backend with any failing customer request.
 
 To manually report specific errors at different parts of your application, use the `report_error()` function from the `monoscope_flask` module, passing in the `request` and `error`, like so:
 
@@ -313,11 +313,11 @@ def attach_identity():
     set_tenant({"id": user.org_id, "name": user.org_name})
 ```
 
-Both helpers skip missing fields, so partial info is fine. They must run inside a request handled by the Monoscope middleware — calls outside that scope are silent no-ops.
+Both helpers skip missing fields, so partial info is fine. They must run inside a request handled by the monoscope middleware — calls outside that scope are silent no-ops.
 
 ## Tracking sessions
 
-If you ship the [Monoscope Browser SDK](/docs/sdks/Javascript/browser/){target="\_blank"} on your frontend, **`session.id` is propagated and tagged automatically** — no Flask code required. The browser SDK injects the W3C `baggage` header on every outbound fetch/XHR, and the Monoscope middleware extracts it and tags the request span under the standard OTel `session.id` attribute.
+If you ship the [monoscope Browser SDK](/docs/sdks/Javascript/browser/){target="\_blank"} on your frontend, **`session.id` is propagated and tagged automatically** — no Flask code required. The browser SDK injects the W3C `baggage` header on every outbound fetch/XHR, and the monoscope middleware extracts it and tags the request span under the standard OTel `session.id` attribute.
 
 For server-only sessions, set the session ID alongside user and tenant on the active request span. The three together — **who**, **which org**, **which session** — are what makes a trace searchable and replayable in the dashboard:
 
@@ -335,11 +335,11 @@ def attach_identity():
         set_session(session.sid)
 ```
 
-`set_session` writes the standard `session.id` attribute to the active request span. Calls outside the Monoscope middleware scope are silent no-ops.
+`set_session` writes the standard `session.id` attribute to the active request span. Calls outside the monoscope middleware scope are silent no-ops.
 
 ## Monitoring HTTPX requests
 
-Outgoing requests are external API calls you make from your API. By default, Monoscope monitors all requests users make from your application and they will all appear in the [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"} page. To see only outgoing requests, open the **Outgoing** tab of the [API Catalog](/docs/dashboard/dashboard-pages/api-catalog/). Each outgoing request links to the incoming request that triggered it.
+Outgoing requests are external API calls you make from your API. By default, monoscope monitors every outgoing request your application makes and they will all appear in the [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"} page. To see only outgoing requests, open the **Outgoing** tab of the [API Catalog](/docs/dashboard/dashboard-pages/api-catalog/). Each outgoing request links to the incoming request that triggered it.
 
 To monitor outgoing HTTP requests from your application, use the `observe_request()` function from the `monoscope_flask` module, passing in the `request` argument, like so:
 

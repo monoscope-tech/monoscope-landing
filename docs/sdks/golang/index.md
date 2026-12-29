@@ -1,5 +1,5 @@
 ---
-title: Golang SDKs
+title: Go SDKs
 date: 2022-03-23
 updatedDate: 2024-05-04
 menuWeight: 3
@@ -26,7 +26,7 @@ pages:
     icon: /assets/img/framework-logos/go-logo.svg
 ---
 
-# Golang SDKs
+# Go SDKs
 
 ```=html
 <div id="sdk-images" class="mt-12 grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-8 text-center items-center align-center">

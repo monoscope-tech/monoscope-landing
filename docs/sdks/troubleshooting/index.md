@@ -41,7 +41,7 @@ If the exporter reports connection failures, inspect DNS, outbound port access a
 
 ## Check Authentication and Service Identity
 
-Monoscope accepts the project key as a resource attribute:
+monoscope accepts the project key as a resource attribute:
 
 ```sh
 export OTEL_RESOURCE_ATTRIBUTES="x-api-key=YOUR_API_KEY"
@@ -64,7 +64,7 @@ If the SDK uses programmatic resource configuration, make sure that it preserves
 
 ## Traces Arrive, but Logs or Metrics Do Not
 
-Traces, logs and metrics use separate OpenTelemetry providers and exporters. Pointing a trace exporter at Monoscope does not create the other signals.
+Traces, logs and metrics use separate OpenTelemetry providers and exporters. Pointing a trace exporter at monoscope does not create the other signals.
 
 - For application logs, configure the logging bridge or appender and the log exporter.
 - For metrics, configure the meter provider, instruments and an exporting metric reader.
@@ -76,7 +76,7 @@ Traces, logs and metrics use separate OpenTelemetry providers and exporters. Poi
 
 Initialize OpenTelemetry before importing the libraries it must instrument. For Node.js, load the instrumentation entry point before Express, HTTP clients and database drivers. For Python, export the environment before starting `opentelemetry-instrument`.
 
-Register the Monoscope framework middleware or route wrapper as shown in its guide. Restart the process after changing startup configuration. Avoid initializing two independent providers for the same signal.
+Register the monoscope framework middleware or route wrapper as shown in its guide. Restart the process after changing startup configuration. Avoid initializing two independent providers for the same signal.
 
 If HTTP requests work but jobs are absent, instrument the worker process too. An HTTP middleware does not cover a separate queue consumer.
 
