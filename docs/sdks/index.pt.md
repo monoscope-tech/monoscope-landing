@@ -1,14 +1,14 @@
 ---
-sourceHash: 039f0f9e0bfdbf7e008c5953960e734eaae987e0
+sourceHash: 71bde97679b688080ec7ca592e2f322218cef32f
 title: Guias de SDK
 pages:
-  - title: SDKs .Net
+  - title: SDKs .NET
     slug: /docs/sdks/dotnet
     icon: /assets/img/sdk-icons/dotnet.svg
   - title: SDKs Elixir
     slug: /docs/sdks/elixir
     icon: /assets/img/sdk-icons/elixir.svg
-  - title: SDKs Golang
+  - title: SDKs Go
     slug: /docs/sdks/golang
     icon: /assets/img/sdk-icons/golang.svg
   - title: SDKs Java

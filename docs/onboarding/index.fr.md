@@ -1,5 +1,5 @@
 ---
-sourceHash: ed66d168938667115a08a7922010beef0727b5ad
+sourceHash: 5cf8fc42b284e149fe4244d4776a2f140e3ce719
 title: "Premiers pas"
 ogTitle: "Bien démarrer avec monoscope"
 ---
@@ -47,7 +47,7 @@ monoscope crée votre premier projet et ouvre sa configuration.
 La configuration comporte cinq étapes courtes. Vous pourrez modifier chaque réponse plus tard dans **Settings**.
 
 1. **About you.** Saisissez votre nom, votre entreprise et la taille de votre équipe.
-2. **Configure your project.** Choisissez où monoscope stocke vos données (États-Unis, UE ou Asie). Sélectionnez ensuite les fonctionnalités que vous comptez utiliser.
+2. **Configure your project.** Choisissez où monoscope stocke vos données (États-Unis ou UE). Sélectionnez ensuite les fonctionnalités que vous comptez utiliser.
 3. **Notifications.** Connectez Slack ou Discord, ou saisissez des adresses e-mail et un numéro de téléphone pour les alertes. Vous pouvez aussi inviter des membres de l’équipe depuis cette étape. Cette étape est facultative.
 4. **Instrument your apps or servers.** Cette étape affiche votre clé d’API et des guides de configuration pour chaque stack. Gardez cette page ouverte pour l’[étape 4](#connect-your-application).
 5. **Pick a plan.** Sélectionnez l’offre gratuite ou une offre payante.

@@ -1,9 +1,9 @@
 ---
-sourceHash: a37166dcb9ff53e1d44c2d60777425189acd2b79
+sourceHash: ae389f6891966c814aaea01368aa8207ef3453dd
 title: "Serveur MCP"
 ---
 
-{#Monoscope-MCP-Server}
+{#monoscope-MCP-Server}
 # Serveur MCP monoscope
 
 monoscope fournit un serveur [Model Context Protocol](https://modelcontextprotocol.io) hébergé à l’adresse `https://api.monoscope.tech/api/v1/mcp`. Tout client compatible MCP (Claude Code, Claude Desktop, Cursor, Cline, OpenAI Agents SDK, clients sur mesure) peut lui parler directement. Pas de CLI à installer, pas de SDK, pas de processus séparé.

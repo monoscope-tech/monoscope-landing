@@ -70,6 +70,7 @@ An API client refers to a software application or program that interacts with an
 API Consumption refers to the process of using or integrating an API within an application or system, focusing on how end-users or client applications utilize the services provided by the API.
 
 ## API Dependency
+
 API Dependency refers to a situation where an application or service relies on another external API for its operations, which can impact the application's functionality if the external API changes or becomes unavailable.
 
 ## API Documentation
@@ -222,7 +223,7 @@ JSONPath is a query language used to select and extract data from JSON files. It
 
 ## KQL (Kusto Query Language)
 
-KQL is a pipe-based query language for logs and metrics. Monoscope uses a subset of KQL in the Explorer, dashboards, monitors, the CLI, and the MCP server. See the [query language reference](/docs/dashboard/dashboard-pages/query-language/).
+KQL is a pipe-based query language for logs and metrics. monoscope uses a subset of KQL in the Explorer, dashboards, monitors, the CLI, and the MCP server. See the [query language reference](/docs/dashboard/dashboard-pages/query-language/).
 
 ## Latency
 

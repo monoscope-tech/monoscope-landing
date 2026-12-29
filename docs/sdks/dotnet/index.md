@@ -1,5 +1,5 @@
 ---
-title: .Net SDKs
+title: .NET SDKs
 date: 2022-03-23
 updatedDate: 2024-05-04
 menuWeight: 1
@@ -11,7 +11,7 @@ pages:
     icon: /assets/img/framework-logos/netcore-logo.png
 ---
 
-# .Net SDKs
+# .NET SDKs
 
 ```=html
 <div id="sdk-images" class="mt-12 grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-8 text-center items-center align-center">

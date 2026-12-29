@@ -1,5 +1,5 @@
 ---
-sourceHash: 962af39d7736e0a96f4ab57d369c67e163c629f9
+sourceHash: ef788895e26e49ca0d424a32780f4bc08e08ec90
 title: Lenguaje de consultas
 ---
 

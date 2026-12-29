@@ -1,5 +1,5 @@
 ---
-sourceHash: f28ad867823a1f77db9f62d192d6ed7cff219638
+sourceHash: 8f9b3ce2bcf3721e5392665320632f712f6b5ad6
 title: FastAPI
 ogTitle: Guia do SDK para FastAPI
 ---
@@ -95,7 +95,7 @@ opentelemetry-instrument gunicorn -c gunicorn.conf.py main:app
 </div>
 ```
 
-{#Monoscope-FastAPI-Configuration}
+{#monoscope-FastAPI-Configuration}
 ## Configuração do monoscope para FastAPI
 
 Inicialize o monoscope no ponto de entrada da sua aplicação (por exemplo, `main.py`):
@@ -316,7 +316,7 @@ async def attach_identity(request: Request, user = Depends(get_current_user)):
 {#Monitoring-HTTPX-requests}
 ## Monitoramento de requisições HTTPX
 
-Requisições de saída são as chamadas a APIs externas que a sua API faz. Por padrão, o monoscope monitora todas as requisições feitas a partir da sua aplicação, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
+Requisições de saída são as chamadas a APIs externas que a sua API faz. Por padrão, o monoscope monitora todas as requisições de saída que a sua aplicação faz, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
 
 Para monitorar as requisições HTTP de saída da sua aplicação, use a função `observe_request()` do módulo `monoscope_fastapi`, passando o argumento `request`, assim:
 

@@ -7,7 +7,7 @@ tone: brand
 h1: "The AI SRE that keeps its own evidence"
 pitch: "monoscope keeps every API request and response, yours and your suppliers', next to your logs, traces and metrics. Its AI reads that record to investigate, answer in Slack and open the fix."
 hero_preview: alerts
-preview_alt: "Monoscope reports a breaking supplier API change in Slack and links to PR #491 and the 41 affected requests."
+preview_alt: "monoscope reports a breaking supplier API change in Slack and links to PR #491 and the 41 affected requests."
 hero_demo: /assets/demos/fix-b.html?v=3
 hero_frame: "Slack · app.monoscope.tech / ai / routines"
 art_focus: 15%
@@ -97,7 +97,7 @@ faqs:
   - q: "Where is my data stored?"
     a: "On monoscope Cloud in the US or the EU, in your own S3 bucket, or on your own servers with the open-source edition (AGPL 3.0)."
   - q: "Are you SOC 2 certified?"
-    a: "Our SOC 2 Type II audit is in progress. Follow it in our <a href=\"https://trust.inc/monoscope\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-textBrand underline underline-offset-2\">trust center</a>. Meanwhile, we sign DPAs, host in the EU, redact in the SDK before data leaves your app, and the code that handles your data is open source."
+    a: "Our SOC 2 Type II audit is in progress. Follow it in our <a href=\"https://trust.inc/monoscope\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-textBrand underline underline-offset-2\">trust center</a>. Meanwhile, we sign DPAs, host in the US or the EU, redact in the SDK before data leaves your app, and the code that handles your data is open source."
   - q: "Do I need to replace my current tools first?"
     a: "No. Point an OpenTelemetry exporter at monoscope, run it next to Datadog or Sentry for a week or two, and compare what each one catches."
 ---

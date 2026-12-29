@@ -1,14 +1,14 @@
 ---
-sourceHash: f19fc24b07011c3dc858f782894a12efca9048ed
-title: SDK de .Net
+sourceHash: 45afc2277ed9c4108953f5149b82b81e5f835c4d
+title: SDK de .NET
 pages:
   - title: ".Net Core"
     slug: /docs/sdks/dotnet/dotnetcore
     icon: /assets/img/framework-logos/netcore-logo.png
 ---
 
-{#Net-SDKs}
-# SDK de .Net
+{#NET-SDKs}
+# SDK de .NET
 
 ```=html
 <div id="sdk-images" class="mt-12 grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-8 text-center items-center align-center">

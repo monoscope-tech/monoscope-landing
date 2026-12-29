@@ -7,19 +7,19 @@ menuWeight: 2
 pageFullWidth: true
 hideToc: true
 pages:
-  - title: .Net SDKs
+  - title: .NET SDKs
     slug: /docs/sdks/dotnet
     icon: /assets/img/sdk-icons/dotnet.svg
   - title: Elixir SDKs
     slug: /docs/sdks/elixir
     icon: /assets/img/sdk-icons/elixir.svg
-  - title: Golang SDKs
+  - title: Go SDKs
     slug: /docs/sdks/golang
     icon: /assets/img/sdk-icons/golang.svg
   - title: Java SDKs
     slug: /docs/sdks/java
     icon: /assets/img/sdk-icons/java.svg
-  - title: Nodejs SDKs
+  - title: Node.js SDKs
     slug: /docs/sdks/nodejs
     icon: /assets/img/sdk-icons/nodejs.svg
   - title: Javascript (Browser)
@@ -50,7 +50,7 @@ pages:
 
 # SDK Guides
 
-Each guide shows how to send logs, traces and metrics from your stack to monoscope with OpenTelemetry. The Monoscope SDKs for Node.js, Python, Go, PHP, Java and .NET add optional request and response bodies, error reporting and supported outgoing HTTP clients. The [Phoenix guide](/docs/sdks/elixir/phoenix/) distinguishes the legacy request client from an OpenTelemetry integration.
+Each guide shows how to send logs, traces and metrics from your stack to monoscope with OpenTelemetry. The monoscope SDKs for Node.js, Python, Go, PHP, Java and .NET add optional request and response bodies, error reporting and supported outgoing HTTP clients. The [Phoenix guide](/docs/sdks/elixir/phoenix/) distinguishes the legacy request client from an OpenTelemetry integration.
 
 For a language without a monoscope SDK, use [OpenTelemetry](/docs/sdks/opentelemetry/) directly. To let your coding agent do the setup, read [Get started](/docs/onboarding/#connect-your-application).
 

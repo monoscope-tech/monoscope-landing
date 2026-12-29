@@ -1,5 +1,5 @@
 ---
-sourceHash: 8f76848dc36fd61a5beaf2f460b2899841f32f55
+sourceHash: decde80661a430c4bb13a871474503532e112283
 title: "Capture des données et identité"
 ogTitle: "Capturer les payloads, masquer les champs et identifier les utilisateurs"
 ---

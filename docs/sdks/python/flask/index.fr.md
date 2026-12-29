@@ -1,5 +1,5 @@
 ---
-sourceHash: 70daf700efab63aad2e08932562074be5d1cb591
+sourceHash: 917a0f5afffb30a204854374692eeeedfb441f1e
 title: Flask
 ogTitle: Guide du SDK Flask
 ---
@@ -95,7 +95,7 @@ opentelemetry-instrument gunicorn server:app
 </div>
 ```
 
-{#Monoscope-Flask-Configuration}
+{#monoscope-Flask-Configuration}
 ## Configuration de monoscope pour Flask
 
 Initialisez monoscope dans le point d’entrée de votre application (par exemple `app.py`). Enregistrez ses hooks `beforeRequest` et `afterRequest` :
@@ -348,7 +348,7 @@ def attach_identity():
 {#Monitoring-HTTPX-requests}
 ## Surveiller les requêtes HTTPX
 
-Les requêtes sortantes sont les appels d’API externes que fait votre API. Par défaut, monoscope surveille toutes les requêtes que les utilisateurs font depuis votre application, et elles apparaissent toutes sur la page [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Pour ne voir que les requêtes sortantes, ouvrez l’onglet **Outgoing** du [catalogue d’API](/docs/dashboard/dashboard-pages/api-catalog/). Chaque requête sortante renvoie vers la requête entrante qui l’a déclenchée.
+Les requêtes sortantes sont les appels d’API externes que fait votre API. Par défaut, monoscope surveille chaque requête sortante de votre application, et elles apparaissent toutes sur la page [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Pour ne voir que les requêtes sortantes, ouvrez l’onglet **Outgoing** du [catalogue d’API](/docs/dashboard/dashboard-pages/api-catalog/). Chaque requête sortante renvoie vers la requête entrante qui l’a déclenchée.
 
 Pour surveiller les requêtes HTTP sortantes de votre application, utilisez la fonction `observe_request()` du module `monoscope_flask`, en lui passant l’argument `request`, comme ceci :
 

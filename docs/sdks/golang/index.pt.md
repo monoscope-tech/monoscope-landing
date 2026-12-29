@@ -1,10 +1,10 @@
 ---
-sourceHash: 229194f19b2081e2235b613afab5380c83f9f43d
+sourceHash: e1e621ff13f1245e84583ba15cc1ede3d6918289
 title: "SDKs para Go"
 ---
 
 
-{#Golang-SDKs}
+{#Go-SDKs}
 # SDKs para Go
 
 ```=html

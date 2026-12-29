@@ -203,8 +203,8 @@ onboarding:
 security:
   - title: SOC 2 Type II
     body: Audit in progress. Track our controls in the Trust Center.
-  - title: GDPR & EU hosting
-    body: Keep telemetry in the EU. DPA available on request.
+  - title: GDPR, US and EU hosting
+    body: Keep telemetry in the US or the EU. DPA available on request.
   - title: Single sign-on
     body: Enterprise plans include SAML and OIDC.
   - title: Field redaction

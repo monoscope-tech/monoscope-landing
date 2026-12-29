@@ -182,7 +182,7 @@ async function handler() {
 export const GET = withMonoscopeAppRouter(handler);
 ```
 
-Both helpers skip undefined/null fields, so partial info is fine. They must run inside a handler wrapped by `withMonoscopeAppRouter`/`withMonoscopePagesRouter` — calls outside that scope are log a warning and do nothing.
+Both helpers skip undefined/null fields, so partial info is fine. They must run inside a handler wrapped by `withMonoscopeAppRouter`/`withMonoscopePagesRouter` — calls outside that scope log a warning and do nothing.
 
 ## Tracking Sessions
 

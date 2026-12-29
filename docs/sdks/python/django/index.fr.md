@@ -1,5 +1,5 @@
 ---
-sourceHash: 4da777e19263b85272194516649649a140037d8b
+sourceHash: d013df54e5bfaf15e9bdd3dad39e857ca335e98c
 title: Django
 ogTitle: Guide du SDK Django
 ---
@@ -344,7 +344,7 @@ class AttachIdentityMiddleware:
 {#Monitoring-HTTPX-requests}
 ## Surveiller les requêtes HTTPX
 
-Les requêtes sortantes sont les appels d’API externes que fait votre API. Par défaut, monoscope surveille toutes les requêtes que les utilisateurs font depuis votre application, et elles apparaissent toutes sur la page [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Pour ne voir que les requêtes sortantes, ouvrez l’onglet **Outgoing** du [catalogue d’API](/docs/dashboard/dashboard-pages/api-catalog/). Chaque requête sortante renvoie vers la requête entrante qui l’a déclenchée.
+Les requêtes sortantes sont les appels d’API externes que fait votre API. Par défaut, monoscope surveille chaque requête sortante de votre application, et elles apparaissent toutes sur la page [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Pour ne voir que les requêtes sortantes, ouvrez l’onglet **Outgoing** du [catalogue d’API](/docs/dashboard/dashboard-pages/api-catalog/). Chaque requête sortante renvoie vers la requête entrante qui l’a déclenchée.
 
 Pour surveiller les requêtes HTTP sortantes de votre application, utilisez la fonction `observe_request` du module `monoscope_django`, en lui passant l’argument `request`, comme ceci :
 

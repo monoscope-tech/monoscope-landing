@@ -1,5 +1,5 @@
 ---
-sourceHash: 382ae22409ae608b40b80fa48e140ed74ef0dce3
+sourceHash: 02a2e1875d9e5749bd816b8364c6b3ec30592be3
 title: "Stockage"
 ogTitle: "Configurer votre propre bucket S3 - monoscope"
 ---
@@ -124,7 +124,7 @@ Ouvrez **Settings** → **Storage** dans votre projet. Un éditeur du projet peu
 </div>
 ```
 
-{#Step-4-Configure-in-Monoscope}
+{#Step-4-Configure-in-monoscope}
 ### Étape 4 : configurer dans monoscope
 
 1. Allez dans votre projet sur monoscope

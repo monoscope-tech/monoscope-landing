@@ -1,5 +1,5 @@
 ---
-sourceHash: f84904b57c5e315458183067ce861dca3d44b40c
+sourceHash: 4391eaaaee623a2534e7f641e28d864128601e6d
 title: NextJs
 ogTitle: Guía de integración de NextJs
 ---

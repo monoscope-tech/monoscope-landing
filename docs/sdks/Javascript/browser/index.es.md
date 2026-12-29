@@ -1,10 +1,10 @@
 ---
-sourceHash: 5bd27d8367a534204f0453f1b497755386cb35e0
+sourceHash: 2e1481a543cb88fa7c7abf1935129ffc40bd8466
 title: Navegador
 ogTitle: Guía de integración para el navegador
 ---
 
-{#Monoscope-Browser-SDK}
+{#monoscope-Browser-SDK}
 # SDK de navegador de monoscope
 
 El **SDK de navegador de monoscope** es una librería de JavaScript ligera que agrega **session replay**, **tracing de rendimiento**, **seguimiento de errores** y **web vitals** a tus aplicaciones web.
@@ -322,28 +322,34 @@ const monoscope = new Monoscope({
 {#Features}
 ## Funcionalidades
 
-{#Session-Replay-Captures-DOM-changes-via-rrweb-to-enable-full-session-replay-Sensitive-inputs-are-masked-by-default}
+{#Session-Replay}
 ### Session replay
+
 Captura los cambios del DOM con [rrweb](https://github.com/rrweb-io/rrweb) para ofrecer session replay completo. Los inputs sensibles se enmascaran de forma predeterminada.
 
-{#Error-Tracking-Automatically-captures-windowonerror-unhandled-promise-rejections-and-consoleerror-calls-with-stack-traces-and-breadcrumbs}
+{#Error-Tracking}
 ### Seguimiento de errores
+
 Captura automáticamente `window.onerror`, los rechazos de promesas no manejados y las llamadas a `console.error`, con stack traces y breadcrumbs.
 
-{#SPA-Navigation-Tracking-Detects-client-side-navigations-pushState-replaceState-popstate-and-emits-navigation-spans}
+{#SPA-Navigation-Tracking}
 ### Seguimiento de navegación en SPA
+
 Detecta las navegaciones del lado del cliente (`pushState`, `replaceState`, `popstate`) y emite spans de navegación.
 
-{#Web-Vitals-Collects-Core-Web-Vitals-CLS-INP-LCP-and-additional-metrics-FCP-TTFB-via-the-web-vitals-library}
+{#Web-Vitals}
 ### Web Vitals
+
 Recopila las Core Web Vitals (CLS, INP, LCP) y métricas adicionales (FCP, TTFB) con la librería [web-vitals](https://github.com/GoogleChrome/web-vitals).
 
-{#Performance-Observers-Reports-long-animation-frames-as-spans-by-default-Set-captureLongTasks-or-captureResourceTiming-to-also-report-long-tasks-and-slow-resource-loads}
+{#Performance-Observers}
 ### Performance observers
+
 Reporta los long animation frames como spans de forma predeterminada. Activa `captureLongTasks` o `captureResourceTiming` para reportar también las tareas largas y las cargas lentas de recursos.
 
-{#Session-Management-Sessions-persist-across-page-reloads-via-sessionStorage-and-automatically-rotate-after-30-minutes-of-inactivity}
+{#Session-Management}
 ### Gestión de sesiones
+
 Las sesiones se mantienen al recargar la página gracias a `sessionStorage` y se renuevan automáticamente tras 30 minutos de inactividad.
 
 {#Next-Steps}

@@ -9,7 +9,7 @@ menuWeight: 3
 
 # Production Impact Reviews
 
-A production impact review connects a pull request to the services it changes. Monoscope reads the diff and production telemetry, then reports concrete reliability, performance and observability risks. When a change needs a demonstration, it can also [record the behavior on both revisions](/docs/ai/proofs/).
+A production impact review connects a pull request to the services it changes. monoscope reads the diff and production telemetry, then reports concrete reliability, performance and observability risks. When a change needs a demonstration, it can also [record the behavior on both revisions](/docs/ai/proofs/).
 
 For example, a pull request adds retries to payment capture. A review can inspect recent timeout traffic and identify a retry that changes the idempotency key. Production observations show how often the relevant condition occurs. A local proof can show what the proposed code does under that condition.
 
@@ -101,7 +101,7 @@ A review with no findings can still have unknown coverage. Read the coverage sec
 
 **Production evidence in GitHub** has two settings:
 
-- **Links only**, the default, links to evidence in Monoscope.
+- **Links only**, the default, links to evidence in monoscope.
 - **Aggregates and links** also includes production counts and the observation period in the GitHub comment.
 
 Choose the setting for everyone who can read the repository. Proof recordings show the commands, output or application state exercised during the review. Use synthetic fixtures in proof recipes.
@@ -115,7 +115,7 @@ Review and proof runs use metered AI resources. See [pricing](/pricing/) and the
 | **Link a named service** | Add a service mapping and make sure that its name matches incoming telemetry. |
 | **Link source context through the GitHub App** | A token connection alone does not enable automatic reviews. Connect the repository through the App. |
 | **Activate or resume the routine** | Open the linked routine and enable it. Repository trigger settings do not replace routine activation. |
-| **Automatic reviews are unavailable** | Ask your Monoscope administrator to finish the review worker or GitHub App setup named in the panel. |
+| **Automatic reviews are unavailable** | Ask your monoscope administrator to finish the review worker or GitHub App setup named in the panel. |
 | No automatic review on a draft | Select **Drafts and ready pull requests**, or request a review with a comment. |
 | A run is superseded | Read the run for the latest commit. |
 | Incomplete or failed review | Read the failure message. After fixing the cause, use **Rerun review** on the latest revision. |

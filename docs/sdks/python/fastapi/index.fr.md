@@ -1,5 +1,5 @@
 ---
-sourceHash: f28ad867823a1f77db9f62d192d6ed7cff219638
+sourceHash: 8f9b3ce2bcf3721e5392665320632f712f6b5ad6
 title: FastAPI
 ogTitle: Guide du SDK FastAPI
 ---
@@ -95,7 +95,7 @@ opentelemetry-instrument gunicorn -c gunicorn.conf.py main:app
 </div>
 ```
 
-{#Monoscope-FastAPI-Configuration}
+{#monoscope-FastAPI-Configuration}
 ## Configuration de monoscope pour FastAPI
 
 Initialisez monoscope dans le point d’entrée de votre application (par exemple `main.py`) :
@@ -316,7 +316,7 @@ async def attach_identity(request: Request, user = Depends(get_current_user)):
 {#Monitoring-HTTPX-requests}
 ## Surveiller les requêtes HTTPX
 
-Les requêtes sortantes sont les appels d’API externes que fait votre API. Par défaut, monoscope surveille toutes les requêtes que les utilisateurs font depuis votre application, et elles apparaissent toutes sur la page [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Pour ne voir que les requêtes sortantes, ouvrez l’onglet **Outgoing** du [catalogue d’API](/docs/dashboard/dashboard-pages/api-catalog/). Chaque requête sortante renvoie vers la requête entrante qui l’a déclenchée.
+Les requêtes sortantes sont les appels d’API externes que fait votre API. Par défaut, monoscope surveille chaque requête sortante de votre application, et elles apparaissent toutes sur la page [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Pour ne voir que les requêtes sortantes, ouvrez l’onglet **Outgoing** du [catalogue d’API](/docs/dashboard/dashboard-pages/api-catalog/). Chaque requête sortante renvoie vers la requête entrante qui l’a déclenchée.
 
 Pour surveiller les requêtes HTTP sortantes de votre application, utilisez la fonction `observe_request()` du module `monoscope_fastapi`, en lui passant l’argument `request`, comme ceci :
 

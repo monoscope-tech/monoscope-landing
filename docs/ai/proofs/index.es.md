@@ -1,5 +1,5 @@
 ---
-sourceHash: a2625bc8d331130dc47603f19f79d23e897e9ea0
+sourceHash: 991ade3b4d4de5fb2261f08510e37ac84027960b
 title: Demostraciones para pull requests
 ogTitle: Registra el comportamiento de un pull request en la base y en el head
 ---

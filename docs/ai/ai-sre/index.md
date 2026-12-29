@@ -57,7 +57,7 @@ Open **Repositories** in the sidebar to connect the repositories behind your ser
 When a repository is connected:
 
 - **Source context**: the AI and the issue page read the failing code from the paths in a stack trace.
-- **[Production impact reviews](/docs/ai/impact-reviews/)**: Monoscope reviews changed code with production evidence from mapped services. Enable the GitHub App connection and review routine. [Proofs](/docs/ai/proofs/) can record the behavior on both revisions.
+- **[Production impact reviews](/docs/ai/impact-reviews/)**: monoscope reviews changed code with production evidence from mapped services. Enable the GitHub App connection and review routine. [Proofs](/docs/ai/proofs/) can record the behavior on both revisions.
 - **Configuration sync**: dashboards can be kept as YAML files in the repository. See [Dashboards as code](/docs/dashboard/dashboard-pages/dashboard/#Dashboards-as-Code).
 
 ## Use the AI from Your Coding Agent

@@ -1,5 +1,5 @@
 ---
-sourceHash: 2999bd381615467ca06abd36e66ad75baea166f4
+sourceHash: 0e64771f64ce82369d7b1d91c0e8837b55fb01e6
 title: AI SRE pour l’analyse de cause racine à partir de la vraie requête
 description: 'Un AI SRE qui trouve la cause racine à partir de la requête et de la réponse complètes, ouvre le correctif en pull request, vérifie les PR face à la production et répond dans Slack.'
 eyebrow: AI SRE

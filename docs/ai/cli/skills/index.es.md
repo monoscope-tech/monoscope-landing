@@ -1,5 +1,5 @@
 ---
-sourceHash: a72b268b947ec035cb75d5368ac3a60ce32a2ab4
+sourceHash: 43dbbf6fe02d306b91c8f9626156aba0a82ea13f
 title: Skills de Claude Code
 ---
 

@@ -1,5 +1,5 @@
 ---
-sourceHash: c8702cc1f964f005f9a3af7518a2e8ffce542a7e
+sourceHash: 44cd30309f39a3805f8c33f2aec1bbf4482327db
 title: .Net Core
 ogTitle: Guia do SDK .Net Core
 ---
@@ -309,7 +309,7 @@ app.MapGet("/error-tracking", async context =>
 {#Monitoring-Outgoing-Requests}
 ## Monitorando requisições de saída
 
-Requisições de saída são chamadas a APIs externas feitas pela sua API. Por padrão, o monoscope monitora todas as requisições que os usuários fazem a partir da sua aplicação, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
+Requisições de saída são chamadas a APIs externas feitas pela sua API. Por padrão, o monoscope monitora todas as requisições de saída que a sua aplicação faz, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
 
 Para monitorar requisições HTTP de saída, use o handler `APIToolkitObservingHandler()`. Veja um exemplo da configuração de requisições de saída com este SDK em um endpoint de exemplo `/monitor-requests`, que faz uma requisição GET assíncrona com `HttpClient` para a URL de um endpoint público de exemplo.
 
