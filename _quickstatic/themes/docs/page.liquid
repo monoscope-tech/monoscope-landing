@@ -840,7 +840,7 @@
             {% if this.translations.size > 1 %}<details class="relative group/lang">
               <summary class="flex items-center gap-1 min-h-8 px-2 rounded-lg cursor-pointer list-none text-xs uppercase text-textWeak hover:text-textStrong hover:bg-fillWeak [&::-webkit-details-marker]:hidden"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>{{ this.lang }}<span class="sr-only">{{ "nav.language" | t: default: "Change language" }}</span></summary>
               <ul class="absolute end-0 top-full mt-2 min-w-36 p-1.5 rounded-xl bg-bgBase border border-strokeWeak shadow-lg z-50">
-                {% for tr in this.translations %}<li><a href="{{ tr.permalink }}" hreflang="{{ tr.locale }}" lang="{{ tr.locale }}" hx-boost="false" class="flex min-h-9 items-center px-3 rounded-lg text-sm hover:bg-fillWeak {% if tr.lang == this.lang %}font-semibold text-textStrong" aria-current="page{% else %}text-textWeak{% endif %}">{{ tr.name }}</a></li>{% endfor %}
+                {% for tr in this.translations %}<li><a href="{{ tr.permalink }}" onclick="document.cookie='lang={{ tr.lang }};path=/;max-age=31536000;samesite=lax'" hreflang="{{ tr.locale }}" lang="{{ tr.locale }}" hx-boost="false" class="flex min-h-9 items-center px-3 rounded-lg text-sm hover:bg-fillWeak {% if tr.lang == this.lang %}font-semibold text-textStrong" aria-current="page{% else %}text-textWeak{% endif %}">{{ tr.name }}</a></li>{% endfor %}
               </ul>
             </details>{% endif %}
             <a
