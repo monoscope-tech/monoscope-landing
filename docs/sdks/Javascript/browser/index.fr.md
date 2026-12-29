@@ -1,5 +1,5 @@
 ---
-sourceHash: 5bd27d8367a534204f0453f1b497755386cb35e0
+sourceHash: 2e1481a543cb88fa7c7abf1935129ffc40bd8466
 title: Navigateur
 ogTitle: Guide d’intégration navigateur
 ---

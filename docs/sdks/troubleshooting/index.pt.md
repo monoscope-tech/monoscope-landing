@@ -1,5 +1,5 @@
 ---
-sourceHash: ebebf65e3adb8e8793435edb535eb682cd9daaa3
+sourceHash: 9005853bc994b90f0ebc9d386dea400bb3f98d80
 title: Solução de problemas de integração
 ogTitle: Resolva a falta de logs, traces e métricas
 ---

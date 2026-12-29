@@ -1,5 +1,5 @@
 ---
-sourceHash: 8c1f106d2a20b910b1169bb6d15290acf5dc010c
+sourceHash: c253a6b56eb0a019455a4626d100b2802db7a351
 title: Springboot
 ogTitle: Guide du SDK Springboot
 ---
@@ -281,7 +281,7 @@ public class DemoApplication {
 {#Monitoring-Outgoing-Requests}
 ## Surveiller les requêtes sortantes
 
-Les requêtes sortantes sont les appels d’API externes que fait votre API. Par défaut, monoscope surveille toutes les requêtes que les utilisateurs font depuis votre application, et elles apparaissent toutes sur la page [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Pour ne voir que les requêtes sortantes, ouvrez l’onglet **Outgoing** du [catalogue d’API](/docs/dashboard/dashboard-pages/api-catalog/). Chaque requête sortante renvoie vers la requête entrante qui l’a déclenchée.
+Les requêtes sortantes sont les appels d’API externes que fait votre API. Par défaut, monoscope surveille chaque requête sortante de votre application, et elles apparaissent toutes sur la page [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Pour ne voir que les requêtes sortantes, ouvrez l’onglet **Outgoing** du [catalogue d’API](/docs/dashboard/dashboard-pages/api-catalog/). Chaque requête sortante renvoie vers la requête entrante qui l’a déclenchée.
 
 Pour surveiller les requêtes sortantes faites avec le client HTTP Apache, utilisez la classe `ObserveRequest`. Créez une instance, puis appelez `createHttpClient()` avec la `request` en cours et un modèle de chemin d’URL facultatif (pour les URL avec des paramètres de chemin) :
 

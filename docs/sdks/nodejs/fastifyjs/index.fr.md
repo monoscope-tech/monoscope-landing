@@ -1,5 +1,5 @@
 ---
-sourceHash: 1f549031617e1fefcf4659344e8874db55647613
+sourceHash: 78b459ab5ad2d59466a5c54ec36ffbd0fe050000
 title: FastifyJs
 ogTitle: Guide d’intégration FastifyJs
 ---

@@ -323,9 +323,9 @@ home:
     field-redaction:
       body: "Los SDK eliminan los campos sensibles antes de que los datos salgan de tu aplicación."
       title: "Enmascaramiento de campos"
-    gdpr-eu-hosting:
-      body: "Mantén tu telemetría en la UE. DPA disponible si lo solicitas."
-      title: "RGPD y alojamiento en la UE"
+    gdpr-us-and-eu-hosting:
+      body: "Mantén tu telemetría en EE. UU. o en la UE. DPA disponible si lo solicitas."
+      title: "RGPD y alojamiento en EE. UU. y la UE"
     open-source:
       body: "Revisa el código fuente bajo la licencia AGPL-3.0."
       title: "Open source"

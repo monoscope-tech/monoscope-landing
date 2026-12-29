@@ -1,5 +1,5 @@
 ---
-sourceHash: c8702cc1f964f005f9a3af7518a2e8ffce542a7e
+sourceHash: 44cd30309f39a3805f8c33f2aec1bbf4482327db
 title: ".Net Core"
 ogTitle: "Guide du SDK .Net Core"
 ---
@@ -310,7 +310,7 @@ app.MapGet("/error-tracking", async context =>
 {#Monitoring-Outgoing-Requests}
 ## Surveiller les requêtes sortantes
 
-Les requêtes sortantes sont les appels d’API externes que fait votre API. Par défaut, monoscope surveille toutes les requêtes que les utilisateurs font depuis votre application, et elles apparaissent toutes dans la page [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Pour ne voir que les requêtes sortantes, ouvrez l’onglet **Outgoing** du [catalogue d’API](/docs/dashboard/dashboard-pages/api-catalog/). Chaque requête sortante est liée à la requête entrante qui l’a déclenchée.
+Les requêtes sortantes sont les appels d’API externes que fait votre API. Par défaut, monoscope surveille chaque requête sortante de votre application, et elles apparaissent toutes dans la page [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Pour ne voir que les requêtes sortantes, ouvrez l’onglet **Outgoing** du [catalogue d’API](/docs/dashboard/dashboard-pages/api-catalog/). Chaque requête sortante est liée à la requête entrante qui l’a déclenchée.
 
 Pour surveiller les requêtes HTTP sortantes, utilisez le handler `APIToolkitObservingHandler()`. Voici un exemple de configuration des requêtes sortantes avec ce SDK, sur un endpoint d’exemple `/monitor-requests` qui envoie une requête GET asynchrone avec `HttpClient` vers l’URL d’un endpoint public d’exemple.
 

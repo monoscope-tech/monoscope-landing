@@ -1,5 +1,5 @@
 ---
-sourceHash: 70daf700efab63aad2e08932562074be5d1cb591
+sourceHash: 917a0f5afffb30a204854374692eeeedfb441f1e
 title: Flask
 ogTitle: Guia do SDK para Flask
 ---
@@ -348,7 +348,7 @@ def attach_identity():
 {#Monitoring-HTTPX-requests}
 ## Monitoramento de requisições HTTPX
 
-Requisições de saída são as chamadas a APIs externas que a sua API faz. Por padrão, o monoscope monitora todas as requisições feitas a partir da sua aplicação, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
+Requisições de saída são as chamadas a APIs externas que a sua API faz. Por padrão, o monoscope monitora todas as requisições de saída que a sua aplicação faz, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
 
 Para monitorar as requisições HTTP de saída da sua aplicação, use a função `observe_request()` do módulo `monoscope_flask`, passando o argumento `request`, assim:
 

@@ -1,5 +1,5 @@
 ---
-sourceHash: c8702cc1f964f005f9a3af7518a2e8ffce542a7e
+sourceHash: 44cd30309f39a3805f8c33f2aec1bbf4482327db
 title: .Net Core
 ogTitle: Guía del SDK de .Net Core
 ---
@@ -309,7 +309,7 @@ app.MapGet("/error-tracking", async context =>
 {#Monitoring-Outgoing-Requests}
 ## Monitorea las solicitudes salientes
 
-Las solicitudes salientes son las llamadas a APIs externas que haces desde tu API. Por defecto, monoscope monitorea todas las solicitudes que los usuarios hacen desde tu aplicación y todas aparecen en la página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver solo las solicitudes salientes, abre la pestaña **Outgoing** del [API Catalog](/docs/dashboard/dashboard-pages/api-catalog/). Cada solicitud saliente enlaza con la solicitud entrante que la originó.
+Las solicitudes salientes son las llamadas a APIs externas que haces desde tu API. Por defecto, monoscope monitorea cada solicitud saliente que hace tu aplicación y todas aparecen en la página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver solo las solicitudes salientes, abre la pestaña **Outgoing** del [API Catalog](/docs/dashboard/dashboard-pages/api-catalog/). Cada solicitud saliente enlaza con la solicitud entrante que la originó.
 
 Para monitorear las solicitudes HTTP salientes, usa el handler `APIToolkitObservingHandler()`. Este es un ejemplo de configuración de solicitudes salientes con este SDK en un endpoint de ejemplo `/monitor-requests`, que hace una solicitud GET asíncrona con `HttpClient` a la URL de un endpoint público de ejemplo.
 

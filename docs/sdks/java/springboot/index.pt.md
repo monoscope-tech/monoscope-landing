@@ -1,5 +1,5 @@
 ---
-sourceHash: 8c1f106d2a20b910b1169bb6d15290acf5dc010c
+sourceHash: c253a6b56eb0a019455a4626d100b2802db7a351
 title: Spring Boot
 ogTitle: Guia do SDK para Spring Boot
 ---
@@ -281,7 +281,7 @@ public class DemoApplication {
 {#Monitoring-Outgoing-Requests}
 ## Monitoramento de requisições de saída
 
-Requisições de saída são as chamadas a APIs externas que a sua API faz. Por padrão, o monoscope monitora todas as requisições feitas a partir da sua aplicação, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
+Requisições de saída são as chamadas a APIs externas que a sua API faz. Por padrão, o monoscope monitora todas as requisições de saída que a sua aplicação faz, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
 
 Para monitorar requisições de saída feitas com o cliente HTTP do Apache, use a classe `ObserveRequest`. Crie uma instância e chame `createHttpClient()` com a `request` atual e um padrão de caminho de URL opcional (para URLs com parâmetros de caminho):
 

@@ -1,5 +1,5 @@
 ---
-sourceHash: ed66d168938667115a08a7922010beef0727b5ad
+sourceHash: 5cf8fc42b284e149fe4244d4776a2f140e3ce719
 title: Primeiros passos
 ogTitle: Comece a usar o monoscope
 ---
@@ -47,7 +47,7 @@ O monoscope cria o seu primeiro projeto e abre a configuração do projeto.
 A configuração tem cinco passos curtos. Você pode mudar todas as respostas depois em **Settings**.
 
 1. **About you.** Informe o seu nome, a sua empresa e o tamanho do seu time.
-2. **Configure your project.** Selecione onde o monoscope armazena os seus dados (EUA, UE ou Ásia). Depois selecione os recursos que você pretende usar.
+2. **Configure your project.** Selecione onde o monoscope armazena os seus dados (EUA ou UE). Depois selecione os recursos que você pretende usar.
 3. **Notifications.** Conecte o Slack ou o Discord, ou informe endereços de e-mail e um número de telefone para os alertas. Você também pode convidar membros do time neste passo. Este passo é opcional.
 4. **Instrument your apps or servers.** Este passo mostra a sua API key e guias de configuração para cada stack. Deixe esta página aberta para o [passo 4](#connect-your-application).
 5. **Pick a plan.** Selecione o plano gratuito ou um plano pago.

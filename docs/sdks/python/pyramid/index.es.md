@@ -1,5 +1,5 @@
 ---
-sourceHash: 72a1b80f2904d981caba56998ed4e6e660f997e5
+sourceHash: f738a937b6e10f0539487331324575e8319ed1e8
 title: Pyramid
 ogTitle: Guía del SDK de Pyramid
 ---
@@ -363,7 +363,7 @@ def me_view(request):
 {#Monitoring-HTTPX-requests}
 ## Monitoreo de solicitudes con HTTPX
 
-Las solicitudes salientes son las llamadas a APIs externas que haces desde tu API. De forma predeterminada, monoscope monitorea todas las solicitudes que se hacen desde tu aplicación y todas aparecen en la página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver solo las solicitudes salientes, abre la pestaña **Outgoing** del [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada solicitud saliente enlaza con la solicitud entrante que la originó.
+Las solicitudes salientes son las llamadas a APIs externas que haces desde tu API. De forma predeterminada, monoscope monitorea cada solicitud saliente que hace tu aplicación y todas aparecen en la página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver solo las solicitudes salientes, abre la pestaña **Outgoing** del [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada solicitud saliente enlaza con la solicitud entrante que la originó.
 
 Para monitorear las solicitudes HTTP salientes de tu aplicación, usa la función `observe_request()` del módulo `monoscope_pyramid` y pásale el argumento `request`, así:
 

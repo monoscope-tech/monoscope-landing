@@ -1,5 +1,5 @@
 ---
-sourceHash: 72a1b80f2904d981caba56998ed4e6e660f997e5
+sourceHash: f738a937b6e10f0539487331324575e8319ed1e8
 title: Pyramid
 ogTitle: Guia do SDK para Pyramid
 ---
@@ -363,7 +363,7 @@ def me_view(request):
 {#Monitoring-HTTPX-requests}
 ## Monitoramento de requisições HTTPX
 
-Requisições de saída são as chamadas a APIs externas que a sua API faz. Por padrão, o monoscope monitora todas as requisições feitas a partir da sua aplicação, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
+Requisições de saída são as chamadas a APIs externas que a sua API faz. Por padrão, o monoscope monitora todas as requisições de saída que a sua aplicação faz, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
 
 Para monitorar as requisições HTTP de saída da sua aplicação, use a função `observe_request()` do módulo `monoscope_pyramid`, passando o argumento `request`, assim:
 

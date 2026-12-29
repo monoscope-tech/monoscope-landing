@@ -1,5 +1,5 @@
 ---
-sourceHash: d2fe604040dbdbe1ca83d8c8b1b2250fe46b0608
+sourceHash: a4fcad75e38967e61048eef4b9f564c04a48014f
 title: AI SRE
 ogTitle: AI SRE - Investiga incidentes con la IA de monoscope
 ---

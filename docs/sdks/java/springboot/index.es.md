@@ -1,5 +1,5 @@
 ---
-sourceHash: 8c1f106d2a20b910b1169bb6d15290acf5dc010c
+sourceHash: c253a6b56eb0a019455a4626d100b2802db7a351
 title: Springboot
 ogTitle: Guía del SDK de Springboot
 ---
@@ -281,7 +281,7 @@ public class DemoApplication {
 {#Monitoring-Outgoing-Requests}
 ## Monitoreo de solicitudes salientes
 
-Las solicitudes salientes son las llamadas a APIs externas que haces desde tu API. De forma predeterminada, monoscope monitorea todas las solicitudes que se hacen desde tu aplicación y todas aparecen en la página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver solo las solicitudes salientes, abre la pestaña **Outgoing** del [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada solicitud saliente enlaza con la solicitud entrante que la originó.
+Las solicitudes salientes son las llamadas a APIs externas que haces desde tu API. De forma predeterminada, monoscope monitorea cada solicitud saliente que hace tu aplicación y todas aparecen en la página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver solo las solicitudes salientes, abre la pestaña **Outgoing** del [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada solicitud saliente enlaza con la solicitud entrante que la originó.
 
 Para monitorear las solicitudes salientes hechas con el cliente HTTP de Apache, usa la clase `ObserveRequest`. Crea una instancia y luego llama a `createHttpClient()` con el `request` actual y un patrón de ruta de URL opcional (para URLs con parámetros de ruta):
 

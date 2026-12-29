@@ -1,5 +1,5 @@
 ---
-sourceHash: 4da777e19263b85272194516649649a140037d8b
+sourceHash: d013df54e5bfaf15e9bdd3dad39e857ca335e98c
 title: Django
 ogTitle: Guia do SDK para Django
 ---
@@ -344,7 +344,7 @@ class AttachIdentityMiddleware:
 {#Monitoring-HTTPX-requests}
 ## Monitoramento de requisições HTTPX
 
-Requisições de saída são as chamadas a APIs externas que a sua API faz. Por padrão, o monoscope monitora todas as requisições feitas a partir da sua aplicação, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
+Requisições de saída são as chamadas a APIs externas que a sua API faz. Por padrão, o monoscope monitora todas as requisições de saída que a sua aplicação faz, e todas aparecem na página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver só as requisições de saída, abra a aba **Outgoing** do [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada requisição de saída aponta para a requisição de entrada que a disparou.
 
 Para monitorar as requisições HTTP de saída da sua aplicação, use a função `observe_request` do módulo `monoscope_django`, passando o argumento `request`, assim:
 

@@ -1,5 +1,5 @@
 ---
-sourceHash: 1d9b4243858a55af3dccc2a7ebf7df10b918021b
+sourceHash: 725072ba6959e8c94f7ec179fec3e6cd379fba2f
 title: "Produit : un AI SRE adossé à une observabilité qui conserve la requête"
 description: 'monoscope conserve chaque requête et chaque réponse d’API à côté de vos logs, traces et métriques, et son AI SRE lit cet historique pour enquêter et ouvrir le correctif.'
 eyebrow: Produit
@@ -51,7 +51,7 @@ faqs:
   - q: "Où sont stockées mes données ?"
     a: 'Sur monoscope Cloud aux États-Unis ou dans l’UE, dans votre propre bucket S3, ou sur vos propres serveurs avec l’édition open source (AGPL 3.0).'
   - q: "Êtes-vous certifiés SOC 2 ?"
-    a: 'Notre audit SOC 2 Type II est en cours. Suivez-le dans notre <a href="https://trust.inc/monoscope" target="_blank" rel="noopener noreferrer" class="text-textBrand underline underline-offset-2">Trust Center</a>. En attendant, nous signons des DPA, hébergeons dans l’UE, masquons les données dans le SDK avant qu’elles quittent votre application, et le code qui traite vos données est open source.'
+    a: 'Notre audit SOC 2 Type II est en cours. Suivez-le dans notre <a href="https://trust.inc/monoscope" target="_blank" rel="noopener noreferrer" class="text-textBrand underline underline-offset-2">Trust Center</a>. En attendant, nous signons des DPA, hébergeons aux États-Unis ou dans l’UE, masquons les données dans le SDK avant qu’elles quittent votre application, et le code qui traite vos données est open source.'
   - q: "Dois-je d’abord remplacer mes outils actuels ?"
     a: 'Non. Pointez un exporter OpenTelemetry vers monoscope, faites-le tourner à côté de Datadog ou Sentry pendant une ou deux semaines, et comparez ce que chacun détecte.'
 ---

@@ -1,11 +1,11 @@
 ---
-sourceHash: 229194f19b2081e2235b613afab5380c83f9f43d
-title: "SDK Golang"
+sourceHash: e1e621ff13f1245e84583ba15cc1ede3d6918289
+title: "SDK Go"
 ---
 
 
 {#Go-SDKs}
-# SDK Golang
+# SDK Go
 
 ```=html
 <div id="sdk-images" class="mt-12 grid grid-cols-1 md:grid-cols-4 lg:grid-cols-4 gap-8 text-center items-center align-center">

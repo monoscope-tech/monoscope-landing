@@ -1,5 +1,5 @@
 ---
-sourceHash: c69eb2a422f7346de86ff44134241a435c23ea5a
+sourceHash: bcd137b61691d54b9fc6d7c9d1cefea776220a0a
 title: Perguntas frequentes
 faqs:
   - q: Quais linguagens e frameworks são suportados?
@@ -15,7 +15,7 @@ faqs:
   - q: Como mantenho dados sensíveis fora do monoscope?
     a: Remova ou mascare os campos sensíveis na sua aplicação ou no OpenTelemetry Collector antes que os dados saiam dos seus servidores. Vários SDKs têm opções para mascarar headers e campos do body. Veja o guia do seu <a href="/docs/sdks/">SDK</a>. Para manter nomes e e-mails de usuários fora dos alertas do Slack, desative <b>Include affected user identity in alerts</b> na página <a href="/docs/dashboard/settings-pages/integrations/">Integrações</a>.
   - q: Onde os meus dados ficam armazenados?
-    a: O monoscope Cloud armazena os dados na UE por padrão. Se você conectar o seu próprio bucket S3, os dados ficam no seu bucket, na região que você escolher.
+    a: O monoscope Cloud armazena os seus dados nos EUA ou na UE; você escolhe a região ao criar um projeto. Se você conectar o seu próprio bucket S3, os dados ficam no seu bucket, na região que você escolher.
   - q: Vocês têm SOC 2 ou ISO 27001?
     a: Ainda não. Se você precisa de uma revisão de segurança, escreva para <a href="mailto:hello@monoscope.tech">hello@monoscope.tech</a>.
   - q: Em que o monoscope é diferente de outras ferramentas de observabilidade?

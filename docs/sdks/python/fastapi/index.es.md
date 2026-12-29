@@ -1,5 +1,5 @@
 ---
-sourceHash: f28ad867823a1f77db9f62d192d6ed7cff219638
+sourceHash: 8f9b3ce2bcf3721e5392665320632f712f6b5ad6
 title: FastAPI
 ogTitle: Guía del SDK de FastAPI
 ---
@@ -316,7 +316,7 @@ async def attach_identity(request: Request, user = Depends(get_current_user)):
 {#Monitoring-HTTPX-requests}
 ## Monitoreo de solicitudes con HTTPX
 
-Las solicitudes salientes son las llamadas a APIs externas que haces desde tu API. De forma predeterminada, monoscope monitorea todas las solicitudes que se hacen desde tu aplicación y todas aparecen en la página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver solo las solicitudes salientes, abre la pestaña **Outgoing** del [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada solicitud saliente enlaza con la solicitud entrante que la originó.
+Las solicitudes salientes son las llamadas a APIs externas que haces desde tu API. De forma predeterminada, monoscope monitorea cada solicitud saliente que hace tu aplicación y todas aparecen en la página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver solo las solicitudes salientes, abre la pestaña **Outgoing** del [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada solicitud saliente enlaza con la solicitud entrante que la originó.
 
 Para monitorear las solicitudes HTTP salientes de tu aplicación, usa la función `observe_request()` del módulo `monoscope_fastapi` y pásale el argumento `request`, así:
 

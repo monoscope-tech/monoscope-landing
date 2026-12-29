@@ -1,5 +1,5 @@
 ---
-sourceHash: 4da777e19263b85272194516649649a140037d8b
+sourceHash: d013df54e5bfaf15e9bdd3dad39e857ca335e98c
 title: Django
 ogTitle: Guía del SDK de Django
 ---
@@ -344,7 +344,7 @@ class AttachIdentityMiddleware:
 {#Monitoring-HTTPX-requests}
 ## Monitoreo de solicitudes con HTTPX
 
-Las solicitudes salientes son las llamadas a APIs externas que haces desde tu API. De forma predeterminada, monoscope monitorea todas las solicitudes que se hacen desde tu aplicación y todas aparecen en la página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver solo las solicitudes salientes, abre la pestaña **Outgoing** del [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada solicitud saliente enlaza con la solicitud entrante que la originó.
+Las solicitudes salientes son las llamadas a APIs externas que haces desde tu API. De forma predeterminada, monoscope monitorea cada solicitud saliente que hace tu aplicación y todas aparecen en la página [Explorer](/docs/dashboard/dashboard-pages/api-log-explorer/){target="\_blank"}. Para ver solo las solicitudes salientes, abre la pestaña **Outgoing** del [catálogo de APIs](/docs/dashboard/dashboard-pages/api-catalog/). Cada solicitud saliente enlaza con la solicitud entrante que la originó.
 
 Para monitorear las solicitudes HTTP salientes de tu aplicación, usa la función `observe_request` del módulo `monoscope_django` y pásale el argumento `request`, así:
 

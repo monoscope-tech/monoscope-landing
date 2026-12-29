@@ -1,5 +1,5 @@
 ---
-sourceHash: a2625bc8d331130dc47603f19f79d23e897e9ea0
+sourceHash: 991ade3b4d4de5fb2261f08510e37ac84027960b
 title: Provas para pull requests
 ogTitle: Registre o comportamento do pull request na base e no head
 ---

@@ -1,5 +1,5 @@
 ---
-sourceHash: 2999bd381615467ca06abd36e66ad75baea166f4
+sourceHash: 0e64771f64ce82369d7b1d91c0e8837b55fb01e6
 title: "AI SRE para el análisis de causa raíz a partir de la solicitud real"
 description: "Un AI SRE que encuentra la causa raíz a partir de la solicitud y la respuesta completas, abre la corrección como pull request, revisa los PRs contra producción y responde en Slack."
 eyebrow: AI SRE
