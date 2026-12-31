@@ -317,7 +317,7 @@ main_nav:
     dropdown:
       - { title: Resource library, url: /resources/, sprite: layout, description: "Workshops, recordings, posts and comparisons" }
       - { title: Blog, url: /blog/, sprite: rss, description: "Debugging production, APIs, logs and traces" }
-      - { title: Changelog, url: /changelog/, sprite: repeat, description: "What shipped, month by month" }
+      - { title: Changelog, url: /changelog/, sprite: repeat, description: "New features and fixes" }
       - { title: Events, url: /events/, sprite: calendar, description: "Changelog Live, community calls and talks" }
       - { title: Workshops, url: /workshops/, sprite: book-open, description: Hands-on guides at your own pace }
       - { title: Customers, url: /customers/, sprite: users, description: Results from teams on monoscope }
