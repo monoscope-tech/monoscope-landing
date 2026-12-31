@@ -1,14 +1,16 @@
 ---
 title: "2026 in Monoscope"
-featured_image: cover.png
-ogImage: https://monoscopehq.com/blog/2026-in-review/cover.png
+featured_image: commits.png
+ogImage: https://monoscopehq.com/blog/2026-in-review/commits.png
 date: 2026-12-31T12:00:00+00:00
-description: "We merged 1,192 pull requests in 2026. Watch Monoscope open a fix, show what changed on screen, and flag an attempted refund outside the return window."
+description: "3,243 commits, 1,192 merged pull requests and 2,326 GitHub stars. Watch Monoscope open a fix, show what changed on screen, and flag an attempted refund outside the return window."
 author: anthony
 category: company
 ---
 
-We merged [1,192 pull requests](https://github.com/monoscope-tech/monoscope/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-01-01..2026-12-31) in the main Monoscope repo this year. Each square above is one PR. We merged 829 of them in the last two months.
+We made [3,243 commits](https://github.com/monoscope-tech/monoscope/commits/master/?since=2026-01-01&until=2026-12-31) and merged [1,192 pull requests](https://github.com/monoscope-tech/monoscope/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-01-01..2026-12-31) in the main Monoscope repo this year. September was our busiest month, with 687 commits.
+
+[Monoscope on GitHub](https://github.com/monoscope-tech/monoscope) grew to 2,326 stars. Of the people who've starred the repo, 1,932 did it this year. Thank you.
 
 My favorite part of reviewing a PR now is that I can press play.
 
