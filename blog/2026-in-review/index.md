@@ -12,13 +12,52 @@ We made [3,243 commits](https://github.com/monoscope-tech/monoscope/commits/mast
 
 [Monoscope on GitHub](https://github.com/monoscope-tech/monoscope) grew to 2,326 stars. Of the people who've starred the repo, 1,932 did it this year. Thank you.
 
-My favorite part of reviewing a PR now is that I can press play.
+## Monoscope in Person
+
+“The problem isn’t runbooks. It’s us.” That was one of my slides this year. When an alert wakes you up at 3 a.m., how much of the runbook could a script have done before you even opened your laptop?
+
+```=html
+<style>
+  .year-photos { display: grid; grid-template-columns: 1.78fr 1fr; gap: clamp(6px, 1vw, 14px); margin: 1.5rem 0; }
+  .year-photos img { display: block; width: 100%; min-width: 0; height: 100%; object-fit: cover; margin: 0; border-radius: 10px; }
+  .year-photos .wide { grid-column: 1 / -1; height: auto; }
+  .year-photos.trio { grid-template-columns: repeat(3, 1fr); }
+  .year-photos.trio img:not(.wide) { aspect-ratio: 3/4; height: auto; }
+</style>
+<div class="year-photos">
+  <img class="wide" loading="lazy" src="runbooks.webp" alt="Anthony presenting the runbooks slide.">
+  <img loading="lazy" src="bit-summit.webp" alt="Anthony pointing to Monoscope on GitHub at bit summit in Hamburg.">
+  <img loading="lazy" src="speaker.webp" alt="Anthony in a striped shirt speaking into a handheld microphone on stage.">
+</div>
+```
+
+In September, I ended my [bit summit](https://bit-summit.com/) talk in Hamburg by pointing everyone to [Monoscope on GitHub](https://github.com/monoscope-tech/monoscope). In October, we set up a booth at GopherCon Africa in Nairobi.
+
+```=html
+<div class="year-photos">
+  <img loading="lazy" src="nairobi.webp" alt="On stage together at GopherCon Africa in Nairobi.">
+  <img loading="lazy" src="booth.webp" alt="A conversation at the Monoscope booth at GopherCon Africa.">
+</div>
+```
+
+Thanks to everyone who stopped by the booth, pulled up a chair after a talk or showed us how you debug production issues.
+
+```=html
+<div class="year-photos trio">
+  <img class="wide" loading="lazy" src="discussion.webp" alt="Developers sitting in a circle for a discussion after the talk.">
+  <img loading="lazy" src="roundtable.webp" alt="A wider view of the discussion around the coffee tables.">
+  <img loading="lazy" src="audience.webp" alt="The closing slide seen from the back of the room.">
+  <img loading="lazy" src="talk.webp" alt="Anthony presenting from his laptop.">
+</div>
+```
 
 ## Auto Prove
 
-In [PR #1617](https://github.com/monoscope-tech/monoscope/pull/1617), we added a command to run an LLM dataset from the terminal. There was one detail I wanted to check before merging. When you opened the runner, was the command the first thing you saw?
+My favorite part of reviewing a PR now is that I can press play.
 
-Auto Prove opened the same dataset on both branches. Before the change, the runner opened on Python. Afterward, it opened on Command line, with the command ready to copy.
+Auto Prove runs the same steps on both branches and leaves a comment on the GitHub pull request. In this one, we wanted to check that the dataset runner opened on the Command line tab instead of Python.
+
+Here's an excerpt from the bot's comment with both recordings.
 
 ```=html
 <style>
@@ -26,15 +65,40 @@ Auto Prove opened the same dataset on both branches. Before the change, the runn
   .year-proof img, .year-proof video { display: block; width: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
   .year-proof details { border-top: 1px solid #30363d; }
   .year-proof summary { cursor: pointer; padding: .75rem 1rem; font-size: 1rem; color: #79c0ff; }
+  .year-pr { font: 14px/1.5 -apple-system, BlinkMacSystemFont, sans-serif; }
+  .year-pr .pr-link, .year-pr .pr-author { display: flex; align-items: center; gap: 8px; padding: 12px 16px; }
+  .year-pr .pr-link { color: #79c0ff; text-decoration: none; }
+  .year-pr .pr-link:hover { text-decoration: underline; }
+  .year-pr .pr-author { background: #151b23; border-block: 1px solid #30363d; color: #adbac7; flex-wrap: wrap; }
+  .year-pr .pr-author img { width: 24px; height: 24px; border-radius: 50%; }
+  .year-pr .pr-author b { color: #f0f6fc; }
+  .year-pr .pr-author span { border: 1px solid #484f58; padding: 0 6px; border-radius: 12px; font-size: 12px; }
+  .year-pr .pr-result { padding: 16px; }
+  .year-pr .pr-result b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .year-pr .pr-result small { display: block; color: #7ee787; margin-bottom: 10px; font-size: 14px; }
+  .year-pr .pr-clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 12px; padding: 0 16px; }
+  .year-pr .pr-clips video { margin-top: 6px; border-radius: 6px; }
 </style>
-<div class="year-proof">
-  <a href="https://github.com/monoscope-tech/monoscope/pull/1617#issuecomment-8147945614"><img src="cli-proof.png" alt="Monoscope’s GitHub review shows Python selected before the change and Command line selected after it."></a>
-  <details open><summary>Watch the PR · Command line opens first</summary>
-    <video controls muted playsinline preload="metadata" aria-label="After the change, the dataset runner opens on Command line" poster="after.webp" src="after.mp4"></video>
-  </details>
-  <details><summary>Watch the original · Python opens first</summary>
-    <video controls muted playsinline preload="none" aria-label="Before the change, the dataset runner opens on Python" poster="before.webp" src="before.mp4"></video>
-  </details>
+<div class="year-proof year-pr">
+  <a class="pr-link" href="https://github.com/monoscope-tech/monoscope/pull/1617">GitHub · monoscope-tech/monoscope #1617</a>
+  <div class="pr-author">
+    <img src="monoscope-bot.jpg" alt="" width="24" height="24">
+    <b>monoscope-bot</b> <span>Bot</span> commented on Dec 28, 2026
+  </div>
+  <div class="pr-result">
+    <b>Command line tab appears first</b>
+    <small>● Merge risk: low</small>
+    The dataset runner now opens with Command line and shows the monoscope llm-datasets run examples; Python, TypeScript, and Other language remain available.
+  </div>
+  <div class="pr-clips">
+    <div>Before · Merge-base
+      <video controls muted playsinline preload="metadata" aria-label="Before the change, the dataset runner opens on Python" poster="before.webp" src="before.mp4"></video>
+    </div>
+    <div>After · This PR
+      <video controls muted playsinline preload="metadata" aria-label="After the change, the dataset runner opens on Command line" poster="after.webp" src="after.mp4"></video>
+    </div>
+  </div>
+  <a class="pr-link" href="https://github.com/monoscope-tech/monoscope/pull/1617#issuecomment-8147945614">Read the full comment on GitHub ↗</a>
 </div>
 ```
 
@@ -110,44 +174,5 @@ That's an hour of queries over the PostgreSQL wire protocol. The orange line is 
 We use Monoscope to watch TimeFusion itself. In the bottom left, the red line shows about 1,200 rows coming in every second. The yellow spikes show TimeFusion writing batches to storage roughly every five minutes. During this hour, the engine reported zero restarts and query p95 stayed below 212 ms.
 
 ![TimeFusion dashboard showing steady ingestion, periodic flushes, zero restarts and query p95 below 212 ms.](/blog/2026-in-review/timefusion.png)
-
-## Monoscope in Person
-
-“The problem isn’t runbooks. It’s us.” That was one of my slides this year. When an alert wakes you up at 3 a.m., how much of the runbook could a script have done before you even opened your laptop?
-
-```=html
-<style>
-  .year-photos { display: grid; grid-template-columns: 1.78fr 1fr; gap: clamp(6px, 1vw, 14px); margin: 1.5rem 0; }
-  .year-photos img { display: block; width: 100%; min-width: 0; height: 100%; object-fit: cover; margin: 0; border-radius: 10px; }
-  .year-photos .wide { grid-column: 1 / -1; height: auto; }
-  .year-photos.trio { grid-template-columns: repeat(3, 1fr); }
-  .year-photos.trio img:not(.wide) { aspect-ratio: 3/4; height: auto; }
-</style>
-<div class="year-photos">
-  <img class="wide" loading="lazy" src="runbooks.webp" alt="Anthony presenting the runbooks slide.">
-  <img loading="lazy" src="bit-summit.webp" alt="Anthony pointing to Monoscope on GitHub at bit summit in Hamburg.">
-  <img loading="lazy" src="speaker.webp" alt="Anthony in a striped shirt speaking into a handheld microphone on stage.">
-</div>
-```
-
-In September, I ended my [bit summit](https://bit-summit.com/) talk in Hamburg by pointing everyone to [Monoscope on GitHub](https://github.com/monoscope-tech/monoscope). In October, we set up a booth at GopherCon Africa in Nairobi.
-
-```=html
-<div class="year-photos">
-  <img loading="lazy" src="nairobi.webp" alt="On stage together at GopherCon Africa in Nairobi.">
-  <img loading="lazy" src="booth.webp" alt="A conversation at the Monoscope booth at GopherCon Africa.">
-</div>
-```
-
-Thanks to everyone who stopped by the booth, pulled up a chair after a talk or showed us how you debug production issues.
-
-```=html
-<div class="year-photos trio">
-  <img class="wide" loading="lazy" src="discussion.webp" alt="Developers sitting in a circle for a discussion after the talk.">
-  <img loading="lazy" src="roundtable.webp" alt="A wider view of the discussion around the coffee tables.">
-  <img loading="lazy" src="audience.webp" alt="The closing slide seen from the back of the room.">
-  <img loading="lazy" src="talk.webp" alt="Anthony presenting from his laptop.">
-</div>
-```
 
 Thanks for building with us. Happy New Year! 🥂
