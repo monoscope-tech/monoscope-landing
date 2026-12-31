@@ -113,8 +113,41 @@ We use Monoscope to watch TimeFusion itself. In the bottom left, the red line sh
 
 ## Monoscope in Person
 
-In September, I ended my [bit summit](https://bit-summit.com/) talk in Hamburg by pointing everyone to [Monoscope on GitHub](https://github.com/monoscope-tech/monoscope). In October, we set up a booth at GopherCon Africa in Nairobi. Thanks to everyone who stopped by, asked questions or showed us how you debug production issues.
+“The problem isn’t runbooks. It’s us.” That was one of my slides this year. When an alert wakes you up at 3 a.m., how much of the runbook could a script have done before you even opened your laptop?
 
-![Anthony Alaribe on stage at bit summit in Hamburg, pointing to the Monoscope GitHub repository on his closing slide.](./bit-summit.webp)
+```=html
+<style>
+  .year-photos { display: grid; grid-template-columns: 1.78fr 1fr; gap: clamp(6px, 1vw, 14px); margin: 1.5rem 0; }
+  .year-photos img { display: block; width: 100%; min-width: 0; height: 100%; object-fit: cover; margin: 0; border-radius: 10px; }
+  .year-photos .wide { grid-column: 1 / -1; height: auto; }
+  .year-photos.trio { grid-template-columns: repeat(3, 1fr); }
+  .year-photos.trio img:not(.wide) { aspect-ratio: 3/4; height: auto; }
+</style>
+<div class="year-photos">
+  <img class="wide" loading="lazy" src="runbooks.webp" alt="Anthony presenting the runbooks slide.">
+  <img loading="lazy" src="bit-summit.webp" alt="Anthony pointing to Monoscope on GitHub at bit summit in Hamburg.">
+  <img loading="lazy" src="speaker.webp" alt="Anthony in a striped shirt speaking into a handheld microphone on stage.">
+</div>
+```
+
+In September, I ended my [bit summit](https://bit-summit.com/) talk in Hamburg by pointing everyone to [Monoscope on GitHub](https://github.com/monoscope-tech/monoscope). In October, we set up a booth at GopherCon Africa in Nairobi.
+
+```=html
+<div class="year-photos">
+  <img loading="lazy" src="nairobi.webp" alt="On stage together at GopherCon Africa in Nairobi.">
+  <img loading="lazy" src="booth.webp" alt="A conversation at the Monoscope booth at GopherCon Africa.">
+</div>
+```
+
+Thanks to everyone who stopped by the booth, pulled up a chair after a talk or showed us how you debug production issues.
+
+```=html
+<div class="year-photos trio">
+  <img class="wide" loading="lazy" src="discussion.webp" alt="Developers sitting in a circle for a discussion after the talk.">
+  <img loading="lazy" src="roundtable.webp" alt="A wider view of the discussion around the coffee tables.">
+  <img loading="lazy" src="audience.webp" alt="The closing slide seen from the back of the room.">
+  <img loading="lazy" src="talk.webp" alt="Anthony presenting from his laptop.">
+</div>
+```
 
 Thanks for building with us. Happy New Year! 🥂
