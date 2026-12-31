@@ -16,19 +16,61 @@ My favorite part of reviewing a PR now is that I can press play.
 
 ## Auto Prove
 
-Take a PR that says team members can now open the People page. I'd like to see someone sign in as a member and open it.
+In [PR #1617](https://github.com/monoscope-tech/monoscope/pull/1617), we added a command to run an LLM dataset from the terminal. There was one detail I wanted to check before merging. When you opened the runner, was the command the first thing you saw?
 
-Auto Prove runs the change and posts the evidence on GitHub. For a UI change, you can watch a recording or compare screenshots side by side. For a slow endpoint, you can compare timings on the same request before and after the patch.
+Auto Prove opened the same dataset on both branches. Before the change, the runner opened on Python. Afterward, it opened on Command line, with the command ready to copy.
 
-![Monoscope's GitHub bot compares the People page, API responses, performance and CLI output before and after a change.](/events/changelog-live-2026-12/proofs.gif)
+```=html
+<style>
+  .year-proof { color-scheme: dark; background: #0d1117; color: #e6edf3; border: 1px solid #30363d; border-radius: 12px; overflow: hidden; margin: 1.5rem 0; }
+  .year-proof img, .year-proof video { display: block; width: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .year-proof details { border-top: 1px solid #30363d; }
+  .year-proof summary { cursor: pointer; padding: .75rem 1rem; font-size: 1rem; color: #79c0ff; }
+</style>
+<div class="year-proof">
+  <a href="https://github.com/monoscope-tech/monoscope/pull/1617#issuecomment-8147945614"><img src="cli-proof.png" alt="Monoscope’s GitHub review shows Python selected before the change and Command line selected after it."></a>
+  <details open><summary>Watch the PR · Command line opens first</summary>
+    <video controls muted playsinline preload="metadata" aria-label="After the change, the dataset runner opens on Command line" poster="after.webp" src="after.mp4"></video>
+  </details>
+  <details><summary>Watch the original · Python opens first</summary>
+    <video controls muted playsinline preload="none" aria-label="Before the change, the dataset runner opens on Python" poster="before.webp" src="before.mp4"></video>
+  </details>
+</div>
+```
 
-## Autofix and Auto Improve
+## Autofix
 
-In our demo store, a shopper clicks Place Order and gets a JSON error. The [trace tells a different story](/blog/a-shopper-clicked-place-order/). The shipping service failed to return a quote, and the browser tried to parse a plain-text error as JSON.
+We also put Monoscope to work on its own error logs. A temporary failure writing a replay to storage triggered the same critical alert as a permanent failure. The replay was still queued for another attempt.
 
-Autofix follows the issue back through the trace to the code and opens a pull request for review. Auto Improve looks for recurring problems in production, like a slow query that runs on every checkout. It can benchmark a proposed fix and put the results in the PR.
+Monoscope traced the alert to the code that saves replays. Our storage client already knew which failures were worth retrying. The bot [opened PR #1435](https://github.com/monoscope-tech/monoscope/pull/1435) to use that same check when deciding how loudly to alert us.
 
-![A shipping error becomes an issue and a fix PR, followed by four proposed improvements from a weekly run.](/events/changelog-live-2026-12/autofix.gif)
+```=html
+<div class="year-proof">
+  <a href="https://github.com/monoscope-tech/monoscope/pull/1435"><img loading="lazy" src="autofix.png" alt="Monoscope bot’s pull request explains the replay storage error, its cause, the patch and the failing and passing regression test."></a>
+  <details><summary>See the bot’s before and after test results</summary>
+    <a href="https://github.com/monoscope-tech/monoscope/pull/1435#issuecomment-7920153341"><img loading="lazy" src="replay-proof.png" alt="The regression test fails on the merge base and passes on the PR. The bot also checked that permanent failures still need attention."></a>
+  </details>
+  <details><summary>Watch the regression test</summary>
+    <video controls muted playsinline preload="none" aria-label="Terminal recording of the replay storage regression test" src="replay.mp4"></video>
+  </details>
+</div>
+```
+
+We merged it. Temporary failures now log a warning. Permanent failures still get our attention.
+
+The bot also [opened a fix for Log Explorer](https://github.com/monoscope-tech/monoscope/pull/1628#issuecomment-8182231820). Its test showed a read recovering after three failed attempts. The review also listed two cases it couldn't verify.
+
+## Auto Improve
+
+A page can return 200 every time and still run the same database query once per row. That's the kind of problem we wanted Monoscope to find before anyone filed an issue.
+
+Every Monday, Auto Improve compares the last seven days of production traces and logs with the week before. It looks for one recurring problem, checks the code and reports which requests and users it affected. If you've enabled autonomous mode for both Auto Improve and Autofix, a verified finding can lead to a draft PR.
+
+How do you check a claim like “this query is twice as fast”? We [built a benchmark runner](https://github.com/monoscope-tech/monoscope/pull/1434) that runs the same workload on both revisions. It warms each one up twice, times 15 runs and checks that the results agree. The runner measures the time independently of the agent that wrote the patch.
+
+[![The GitHub PR that introduced fixed workloads, independent timing and correctness checks for Auto Improve.](./benchmark.png)](https://github.com/monoscope-tech/monoscope/pull/1434)
+
+That tells us what got faster in the test. After deployment, we check the same operation in production to see whether users felt the difference.
 
 ## An MCP Server and a CLI
 
