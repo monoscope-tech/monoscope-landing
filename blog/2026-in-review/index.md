@@ -63,4 +63,8 @@ One way we sped up [TimeFusion](https://github.com/monoscope-tech/timefusion), o
 
 That's an hour of queries over the PostgreSQL wire protocol. The orange line is p99. It stayed under 500 ms for most of the hour and peaked at 589 ms.
 
+We use Monoscope to watch TimeFusion itself. In the bottom left, the red line shows about 1,200 rows coming in every second. The yellow spikes show TimeFusion writing batches to storage roughly every five minutes. During this hour, the engine reported zero restarts and query p95 stayed below 212 ms.
+
+![TimeFusion dashboard showing steady ingestion, periodic flushes, zero restarts and query p95 below 212 ms.](/blog/2026-in-review/timefusion.png)
+
 Thanks for building with us. Happy New Year! 🥂
