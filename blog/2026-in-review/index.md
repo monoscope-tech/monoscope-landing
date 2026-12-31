@@ -111,4 +111,10 @@ We use Monoscope to watch TimeFusion itself. In the bottom left, the red line sh
 
 ![TimeFusion dashboard showing steady ingestion, periodic flushes, zero restarts and query p95 below 212 ms.](/blog/2026-in-review/timefusion.png)
 
+## Monoscope in Person
+
+In September, I ended my [bit summit](https://bit-summit.com/) talk in Hamburg by pointing everyone to [Monoscope on GitHub](https://github.com/monoscope-tech/monoscope). In October, we set up a booth at GopherCon Africa in Nairobi. Thanks to everyone who stopped by, asked questions or showed us how you debug production issues.
+
+![Anthony Alaribe on stage at bit summit in Hamburg, pointing to the Monoscope GitHub repository on his closing slide.](./bit-summit.webp)
+
 Thanks for building with us. Happy New Year! 🥂
