@@ -39,7 +39,7 @@
       gtag('consent', 'update', modes(v));
       dl.push({ event: 'consent_update', consent: v });
       if (c.granted && c.idle) run('script[data-later][data-consent]');
-      if (was && !c.granted) { window.posthog?.opt_out_capturing?.(); window.amplitude?.setOptOut?.(true); }
+      if (was && !c.granted) { window.posthog?.opt_out_capturing?.(); window.amplitude?.setOptOut?.(true); window.Reo?.unload?.(); }
       dispatchEvent(new CustomEvent('ms:consent', { detail: v }));
     };
 

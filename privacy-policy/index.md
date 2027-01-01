@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 date: 2022-08-21
-updatedDate: 2026-12-04
+updatedDate: 2027-01-02
 ---
 
 ```=html
@@ -70,6 +70,7 @@ When you visit our website, we collect:
 - **Analytics data**: Usage patterns and interactions via Posthog
 - **Contact information**: Name, email, and message content when you contact us or subscribe to our newsletter
 - **Cookie data**: Preferences and session information
+- **Visitor identification data**: We use Reo.dev to recognize which companies and developers are interested in Monoscope. It collects pages visited, text copied from our pages, details you submit in forms (not passwords), IP address, and a browser fingerprint, and may match these to a business profile. In the EEA, UK and Switzerland it runs only if you accept cookies. Elsewhere it runs unless you reject them under Cookie settings in the footer
 
 ### Customer Accounts
 
@@ -208,6 +209,7 @@ We use the following sub-processors:
 | Cloudflare R2 | Object storage               | Global (EU primary)  |
 | Lemonsqueezy  | Payment processing           | US                   |
 | GitHub        | Code hosting, issue tracking | US                   |
+| Reo.dev       | Website visitor identification and sales insights | US |
 | OpenAI        | AI features (AI SRE answers, investigations) | US       |
 
 We will notify customers of material changes to sub-processors.
@@ -292,9 +294,10 @@ We use cookies for:
 
 - **Essential cookies**: Required for the website and application to function
 - **Analytics cookies**: To understand how visitors use our site (Posthog)
+- **Marketing cookies**: To measure our ads and identify interested companies and developers (including Reo.dev)
 - **Preference cookies**: To remember your settings
 
-You can manage cookies through your browser settings. Disabling certain cookies may affect website functionality.
+You can change your choice at any time under Cookie settings in the footer, or manage cookies through your browser settings. Disabling certain cookies may affect website functionality.
 
 ---
 
