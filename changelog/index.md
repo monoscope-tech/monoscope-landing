@@ -1,4 +1,4 @@
 ---
 title: "Changelog"
-description: "What we shipped in monoscope, month by month: new features, fixes and speedups."
+description: "New features, fixes and speedups in monoscope."
 ---
