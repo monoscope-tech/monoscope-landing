@@ -1,0 +1,14 @@
+<!-- First-party visit signals for our own GTM system; waits for consent where consent is required -->
+<script type="text/plain" data-later data-consent>
+  (() => {
+    const c = window.msConsent;
+    if (!c || !navigator.sendBeacon || !crypto.randomUUID) return;
+    const id = (document.cookie.match(/(?:^|; )ms_vid=([\w-]{36})/) || [])[1] || crypto.randomUUID();
+    c.cookie('ms_vid', id, 31536000);
+    const send = (kind, extra) => c.granted && navigator.sendBeacon('/signal', JSON.stringify({ visitor: id, kind, path: location.pathname, ...extra }));
+    send('page');
+    document.addEventListener('copy', () => send('copy', { detail: String(getSelection()).slice(0, 160) }));
+    document.addEventListener('submit', e => { const email = e.target.querySelector?.('input[type=email]')?.value; email && send('form', { email }); }, true);
+    addEventListener('ms:consent', e => e.detail == 'denied' && c.cookie('ms_vid', '', 0));
+  })();
+</script>

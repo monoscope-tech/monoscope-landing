@@ -71,6 +71,7 @@ When you visit our website, we collect:
 - **Contact information**: Name, email, and message content when you contact us or subscribe to our newsletter
 - **Cookie data**: Preferences and session information
 - **Visitor identification data**: We use Reo.dev to recognize which companies and developers are interested in Monoscope. It collects pages visited, text copied from our pages, details you submit in forms (not passwords), IP address, and a browser fingerprint, and may match these to a business profile. In the EEA, UK and Switzerland it runs only if you accept cookies. Elsewhere it runs unless you reject them under Cookie settings in the footer
+- **Our own visit record**: Under the same choice, we keep a random visitor ID, the pages you visit, text you copy from them, an email address you submit in a form, and the country and network name Cloudflare derives from your IP address. We do not store the IP address in this record. We use it to see which companies are interested in Monoscope, and delete visit records after 90 days
 
 ### Customer Accounts
 
